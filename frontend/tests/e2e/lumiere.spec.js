@@ -55,7 +55,8 @@ test.describe("Customer account and COD", () => {
     await page.getByRole("button", { name: "ĐĂNG KÝ" }).click();
     await expect(page).toHaveURL(/\/pages\/login\.html$/);
     await login(page, { email, password });
-    await expect(page).toHaveURL(/\/pages\/account\.html$/);
+    await expect(page).toHaveURL(/\/index\.html$/);
+    await page.goto("/pages/account.html");
     await page.locator('#logout-main').click();
     await expect(page).toHaveURL(/\/pages\/login\.html$/);
   });
@@ -64,12 +65,12 @@ test.describe("Customer account and COD", () => {
     test.skip(!credentials.email || !credentials.password,
       "BLOCKED: thiếu tài khoản Customer thử nghiệm.");
     await login(page, credentials);
-    await expect(page).toHaveURL(/\/pages\/account\.html$/);
+    await expect(page).toHaveURL(/\/index\.html$/);
 
     await page.goto("/pages/products.html");
     await expect(page.locator("#catalog-results .catalog-card").first()).toBeVisible();
     const firstCard = page.locator("#catalog-results .catalog-card")
-      .filter({ has: page.locator("[data-add]:not([disabled])") }).first();
+      .filter({ has: page.locator("[data-quick-add]:not([disabled])") }).first();
     // This isolated fixture account may already have favorites from a prior run.
     // Establish the add precondition without changing application toggle behavior.
     const productId = Number(await firstCard.locator('[data-favorite]').getAttribute('data-favorite'));
@@ -85,7 +86,7 @@ test.describe("Customer account and COD", () => {
     expect((await favoriteSaved).ok()).toBeTruthy();
     const cartSaved = page.waitForResponse(response =>
       new URL(response.url()).pathname === apiPath('/cart/items') && response.request().method() === 'POST');
-    await firstCard.locator("[data-add]").click();
+    await firstCard.locator("[data-quick-add]").click();
     expect((await cartSaved).ok()).toBeTruthy();
 
     await page.goto("/pages/cart.html");
@@ -98,7 +99,7 @@ test.describe("Customer account and COD", () => {
     await page.locator('#payment-method').selectOption('cod');
     const createdResponse = page.waitForResponse(response =>
       new URL(response.url()).pathname === apiPath('/orders') && response.request().method() === 'POST');
-    await page.getByRole("button", { name: "ĐẶT HÀNG", exact: true }).click();
+    await page.getByRole("button", { name: "XÁC NHẬN ĐẶT HÀNG", exact: true }).click();
     const created = await createdResponse;
     expect(created.ok()).toBeTruthy();
     const order = await created.json();
@@ -186,9 +187,25 @@ for (const role of ["admin", "staff"]) {
       await page.goto(`/pages/${role === "admin" ? "admin" : "staff"}/orders.html`);
       const confirm = page.locator(`button[data-cod="${orderId}"]`);
       await expect(confirm).toBeEnabled();
-      page.once("dialog", dialog => dialog.accept(`E2E-COLLECTION-${role}-${orderId}`));
       await confirm.click();
-      await expect(page.locator(`button[data-cod="${orderId}"]`)).toBeDisabled();
+      const dialog = page.getByRole('dialog', { name: 'Xác nhận thu COD', exact: true });
+      await expect(dialog).toBeVisible();
+      const reference = `E2E-COLLECTION-${role}-${orderId}`;
+      await dialog.locator('#cod-reference').fill(reference);
+      const collectedResponse = page.waitForResponse(response =>
+        new URL(response.url()).pathname === apiPath(`/${role}/orders/${orderId}/cod/confirm`)
+        && response.request().method() === 'POST');
+      await dialog.getByRole('button', { name: 'Xác nhận đã thu', exact: true }).click();
+      const collected = await collectedResponse;
+      expect(collected.ok()).toBeTruthy();
+      expect(collected.request().postDataJSON()).toEqual({ collection_reference: reference });
+      const payment = await collected.json();
+      expect(payment.order_id).toBe(Number(orderId));
+      expect(payment.provider).toBe('cod');
+      expect(payment.status).toBe('succeeded');
+      await expect(dialog).toHaveCount(0);
+      await expect(page.locator(`button[data-cod="${orderId}"]`)).toHaveCount(0);
+      await expect(page.locator(`tr[data-order-code="E2E-${orderId}"]`)).toHaveAttribute('data-payment', 'paid');
     });
   });
 }
