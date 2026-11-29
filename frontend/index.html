@@ -1,0 +1,370 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="LUMIÈRE — cửa hàng trang sức mẫu xây dựng bằng HTML, CSS và JavaScript thuần." />
+  <title>LUMIÈRE — Trang sức & dấu ấn riêng</title>
+
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="./assets/css/customer-ai.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+
+  <!-- Dữ liệu sản phẩm -->
+  <script defer src="./assets/js/products.js"></script>
+
+  <!-- NEW: Bảng ánh xạ 500 ảnh theo SKU -->
+  <script defer src="./assets/js/product-image-map.js"></script>
+
+  <!-- Giữ nguyên API và các chức năng hiện tại -->
+  <script defer src="./assets/js/api.js"></script>
+  <script defer src="./assets/js/customer-ai.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+  <script defer src="./assets/js/home-auth.js"></script>
+  <script defer src="./assets/js/header-search.js"></script>
+  <script defer src="./assets/js/site.js"></script>
+</head>
+
+<body data-page="home" data-area="shop" data-root="./">
+  <header class="site-header lumiere-shell-header" id="site-header">
+    <div class="container header-inner">
+      <button
+        class="icon-btn mobile-only"
+        id="menu-toggle"
+        aria-label="Mở menu"
+        aria-expanded="false"
+      >☰</button>
+
+      <a href="#home" class="logo" aria-label="Lumière trang chủ">
+        LUMIÈRE<span>FINE JEWELRY</span>
+      </a>
+
+      <div class="header-contact">
+
+          <div class="header-contact-item">
+              <svg viewBox="0 0 24 24" fill="none"
+                  aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                          19.79 19.79 0 0 1-8.63-3.07
+                          19.5 19.5 0 0 1-6-6
+                          19.79 19.79 0 0 1-3.07-8.67
+                          A2 2 0 0 1 4.11 2h3
+                          a2 2 0 0 1 2 1.72
+                          c.13.96.36 1.9.69 2.81
+                          a2 2 0 0 1-.45 2.11L8.09 9.91
+                          a16 16 0 0 0 6 6l1.27-1.27
+                          a2 2 0 0 1 2.11-.45
+                          c.91.33 1.85.56 2.81.69
+                          A2 2 0 0 1 22 16.92z"/>
+              </svg>
+
+              <span>09 2210 2110</span>
+          </div>
+
+          <div class="header-contact-item">
+              <svg viewBox="0 0 24 24" fill="none"
+                  aria-hidden="true">
+                  <rect x="3" y="5" width="18"
+                        height="14" rx="2"/>
+                  <path d="m3 7 9 6 9-6"/>
+              </svg>
+
+              <span>contact@lumiere.vn</span>
+          </div>
+
+      </div>
+
+
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <a href="#home" data-nav="home">Trang chủ</a>
+        <a href="./pages/products.html" data-mega-products>
+            Sản phẩm
+        </a>
+        <a href="#about" data-nav="about">Về chúng tôi</a>
+        <a href="./pages/contact.html">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-search-mount"></div>
+
+        <a
+          href="./pages/login.html"
+          class="icon-btn account-link"
+          id="account-link"
+          title="Tài khoản"
+          aria-label="Tài khoản"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="7.6" r="3.4"/>
+            <path d="M4.7 21c.4-5.1 3-7.5 7.3-7.5s7 2.4 7.3 7.5"/>
+          </svg>
+        </a>
+        <details class="shell-account-menu" id="home-account-menu" hidden>
+          <summary class="icon-btn" aria-label="Menu tài khoản"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.6" r="3.4"/><path d="M4.7 21c.4-5.1 3-7.5 7.3-7.5s7 2.4 7.3 7.5"/></svg></summary>
+          <div class="shell-account-panel">
+            <span class="shell-account-name" id="home-account-name"></span>
+            <div class="shell-account-options">
+              <a href="./pages/account.html">Thông tin cá nhân</a>
+              <a href="./pages/orders.html">Đơn hàng của tôi</a>
+              <a href="./pages/reviews.html">Đánh giá của tôi</a>
+            </div>
+            <button type="button" id="home-logout">Đăng xuất</button>
+            <span id="home-logout-error" role="status"></span>
+          </div>
+        </details>
+
+        <button
+          class="icon-btn hide-sm"
+          id="open-wishlist"
+          title="Yêu thích"
+          aria-label="Yêu thích"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M20.7 8.4c0 5-8.7 11-8.7 11s-8.7-6-8.7-11A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.7 2.1Z"/>
+          </svg>
+          <span class="count-bubble" id="wishlist-count" hidden>0</span>
+        </button>
+
+        <button
+          class="icon-btn"
+          id="open-cart"
+          title="Giỏ hàng"
+          aria-label="Giỏ hàng"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 8h16l-1.3 12H5.3L4 8Z"/>
+            <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
+          </svg>
+          <span class="count-bubble" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+
+      <div class="container hero-content">
+        <span class="eyebrow">THE ART OF FINE JEWELRY</span>
+        <h1>Vẻ đẹp vượt<br><em>thời gian</em></h1>
+        <p>
+          Khám phá những thiết kế trang sức tinh tế,
+          tôn vinh vẻ đẹp và dấu ấn riêng của bạn.
+        </p>
+        <a class="button button-dark" href="#shop">
+          KHÁM PHÁ NGAY <span>↗</span>
+        </a>
+      </div>
+
+    </section>
+
+    <!-- CAM KẾT -->
+    <section class="service-line" aria-label="Cam kết dịch vụ">
+      <div class="container service-grid">
+        <span>✧ Thiết kế tinh tế</span>
+        <span>✧ Tư vấn AI cá nhân hóa</span>
+        <span>✧ Chất lượng được chọn lọc</span>
+        <span>✧ Hỗ trợ khách hàng</span>
+      </div>
+    </section>
+
+    <!-- BỘ SƯU TẬP -->
+    <section id="collections" class="section container">
+      <div class="section-head">
+        <div class="eyebrow">DISCOVER YOUR STYLE</div>
+        <h2>Khám phá trang sức</h2>
+        <p>Tìm kiếm thiết kế phù hợp với phong cách của riêng bạn.</p>
+      </div>
+      
+
+      <div class="collection-grid">
+        <a href="#shop" class="collection-card" data-category="Nhẫn">
+          <img
+            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=900&q=85"
+            alt="Bộ sưu tập nhẫn"
+          />
+          <span>
+            <small>THE CLASSICS</small>
+            <strong>Nhẫn</strong>
+            <b>Khám phá ↗</b>
+          </span>
+        </a>
+
+        <a href="#shop" class="collection-card" data-category="Dây chuyền">
+          <img
+            src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=900&q=85"
+            alt="Bộ sưu tập dây chuyền"
+          />
+          <span>
+            <small>EVERYDAY ELEGANCE</small>
+            <strong>Dây chuyền</strong>
+            <b>Khám phá ↗</b>
+          </span>
+        </a>
+
+        <a href="#shop" class="collection-card" data-category="Bông tai">
+          <img
+            src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=900&q=85"
+            alt="Bộ sưu tập bông tai"
+          />
+          <span>
+            <small>ICONIC DETAILS</small>
+            <strong>Bông tai</strong>
+            <b>Khám phá ↗</b>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- DANH SÁCH SẢN PHẨM -->
+    <section id="shop" class="section shop-section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">CURATED FOR YOU</div>
+          <h2>Trang sức được yêu thích</h2>
+          <p>
+            Khám phá các thiết kế nổi bật từ bộ sưu tập LUMIÈRE.
+          </p>
+        </div>
+
+        <div class="shop-tools">
+          <div class="filters" role="group" aria-label="Lọc loại trang sức">
+            <button class="filter-chip active" data-filter="Tất cả">Tất cả</button>
+            <button class="filter-chip" data-filter="Nhẫn">Nhẫn</button>
+            <button class="filter-chip" data-filter="Dây chuyền">Dây chuyền</button>
+            <button class="filter-chip" data-filter="Bông tai">Bông tai</button>
+            <button class="filter-chip" data-filter="Vòng tay">Vòng tay</button>
+            <button class="filter-chip" data-filter="Lắc tay">Lắc tay</button>
+            <button class="filter-chip" data-filter="Charm">Charm</button>
+          </div>
+
+          <div class="shop-sort">
+            <label for="sort-products">Sắp xếp</label>
+            <select id="sort-products">
+              <option value="featured">Nổi bật</option>
+              <option value="price-asc">Giá thấp → cao</option>
+              <option value="price-desc">Giá cao → thấp</option>
+              <option value="name">Tên A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+
+        <div class="shop-footer">
+          <p id="product-count" aria-live="polite"></p>
+          <button
+            id="show-more"
+            class="button button-outline"
+            type="button"
+          >
+            XEM THÊM SẢN PHẨM <span>↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIỚI THIỆU -->
+    <section class="story-split" id="about">
+      <div
+        class="story-picture"
+        role="img"
+        aria-label="Trang sức vàng trên nền nhung"
+      ></div>
+
+      <div class="story-text">
+        <div class="eyebrow">OUR PHILOSOPHY</div>
+        <h2>Mỗi món trang sức,<br><em>một câu chuyện.</em></h2>
+        <p>
+          Không chỉ là phụ kiện, trang sức là cách lưu giữ cảm xúc,
+          đánh dấu những hành trình và thể hiện cá tính riêng.
+        </p>
+        <p>
+          LUMIÈRE mang đến không gian khám phá trang sức
+          đầy cảm hứng, nơi vẻ đẹp tinh tế kết hợp cùng
+          phong cách và dấu ấn riêng của mỗi người.
+        </p>
+        <a href="#shop" class="text-link">
+          KHÁM PHÁ BỘ SƯU TẬP <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- AI CUSTOMER: GIỮ NGUYÊN -->
+    <section class="ai-feature">
+      <div class="container ai-feature-inner">
+        <div class="ai-sparkle">✧</div>
+        <div class="eyebrow">PERSONALIZED WITH AI</div>
+        <h2>Vẻ đẹp dành riêng <em>cho bạn</em></h2>
+        <p>
+          Chia sẻ phong cách, chất liệu hay ngân sách mong muốn.
+          Trợ lý AI sẽ giúp bạn khám phá món trang sức phù hợp.
+        </p>
+        <button
+          class="button button-dark"
+          id="open-chat-section"
+          hidden
+        >
+          TRÒ CHUYỆN VỚI AI <span>↗</span>
+        </button>
+
+      </div>
+    </section>
+  </main>
+  <!-- SHARED FOOTER -->
+  <div id="site-footer"></div>
+
+  <!-- OVERLAY -->
+  <div id="overlay" class="overlay" hidden></div>
+
+  <!-- GIỎ HÀNG -->
+  <aside
+    id="drawer"
+    class="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Bảng thao tác"
+    hidden
+  >
+    <div class="drawer-head">
+      <h2 id="drawer-title">Giỏ hàng</h2>
+      <button
+        id="drawer-close"
+        class="close-btn"
+        aria-label="Đóng"
+      >×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- MODAL CHI TIẾT SẢN PHẨM -->
+  <div
+    id="product-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Chi tiết sản phẩm"
+    hidden
+  >
+    <button
+      class="close-btn modal-close"
+      id="modal-close"
+      aria-label="Đóng"
+    >×</button>
+    <div id="modal-content"></div>
+  </div>
+
+
+  <!-- THÔNG BÁO -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+</body>
+</html>

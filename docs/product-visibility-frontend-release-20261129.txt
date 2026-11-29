@@ -1,0 +1,110 @@
+LUMIÈRE — KẾT QUẢ LẦN TRIỂN KHAI FRONTEND ĐƯỢC DUYỆT
+Ngày: 29/11/2026, Asia/Bangkok
+Workspace: D:/LUMIERE-FINAL-TEST
+
+KẾT QUẢ THỰC TẾ
+
+CHƯA triển khai frontend. Đã dừng tại preflight đăng nhập tài khoản QA mới vì
+POST /api/auth/login trả 401 thay vì 200. Lỗi xảy ra TRƯỚC lệnh copy vào container.
+Không coi lần này là triển khai hoặc acceptance thành công.
+
+Đã tuân thủ điều kiện người dùng: khi kiểm thử thất bại thì dừng triển khai.
+Không chạy lại live sau lỗi; không chuyển sang nhiệm vụ mới.
+
+SAO LƯU FRONTEND
+
+Thư mục hồ sơ riêng, không ghi đè hồ sơ lần trước:
+.local-tmp/product-visibility-deploy/frontend-20261129T150521Z-eb626d64/
+
+Đã đọc runtime bằng docker cp ra stdout, lưu nội dung gốc của đúng sáu file trong
+runtime-before/, đóng băng payload nguồn trong staged/ và lưu SHA-256 trong manifest.json:
+- assets/js/backend-console.js
+- assets/js/site.js
+- assets/js/product-editor.js
+- assets/js/product-management.js
+- assets/css/product-management.css
+- pages/admin/products.html
+
+Backup runtime khớp trạng thái rollback đã biết; payload nguồn khớp bản đã duyệt.
+Không có lệnh docker cp ghi vào container nào được thực hiện trong lượt này.
+Không chạy migration 0013, restart/start/up, rebuild, prune hoặc rollback database.
+
+NGUYÊN NHÂN LỖI PREFLIGHT
+
+Đây là lỗi trong kịch bản QA mới do agent chuẩn bị, không phải bằng chứng lỗi đăng nhập
+hay tìm kiếm sản phẩm của ứng dụng:
+
+1. Mã run có timestamp dạng 20261129T150521Z-eb626d64.
+2. Helper tạo trực tiếp ba tài khoản QA mới trong database bằng prefix chứa chữ T/Z
+   viết hoa. Đường tạo trực tiếp này chưa áp dụng chuẩn hóa email của ứng dụng.
+3. backend/app/routers/auth.py:145 luôn strip().lower() email trước khi tìm tài khoản.
+4. Truy vấn email phân biệt hoa/thường nên không tìm được hàng QA đã tạo và trả 401.
+
+Kiểm chứng chỉ đọc: cả ba email QA đều khác lower(email); số tài khoản khớp email sau
+chuẩn hóa là 0. Không sửa email hoặc kích hoạt lại các tài khoản để tiếp tục kiểm thử.
+
+Đã sửa cục bộ prefix email thành chữ thường trong generator acceptance và kiểm tra
+syntax/chuẩn hóa. Chưa chạy lại đăng nhập live hoặc triển khai sau sửa. Không sửa mã
+runtime của frontend/backend để xử lý lỗi fixture này.
+
+Có thêm một lỗi báo cáo trong harness: bước verify cuối dùng checksum payload mới
+dù preflight đã dừng trước copy. Vì vậy acceptance.json gốc có integrity_failure rỗng
+từ AssertionError checksum. Đã sửa nhánh kiểm tra cục bộ để dùng checksum cũ nếu chưa
+áp dụng payload. Audit chỉ đọc độc lập stop-audit.json đã xác nhận checksum cũ khớp.
+Giữ nguyên log/acceptance.json lần chạy thất bại, không chỉnh thành kết quả thành công.
+
+DỮ LIỆU QA VÀ AN TOÀN SAU DỪNG
+
+- Tạo đúng ba tài khoản mới, ID 32 (admin), 33 (staff), 34 (customer).
+- Cả ba đã vô hiệu hóa; không có session của ba tài khoản này.
+- Không tạo sản phẩm, giỏ/wishlist QA hoặc đơn hàng QA mới trong lượt này.
+- Không tạo phiên VietQR, không gửi webhook và không phát sinh giao dịch tiền thật.
+- Không xóa tài khoản hoặc dữ liệu có sẵn; giữ ba hàng tài khoản QA để lưu dấu vết.
+- So fingerprint 24 bảng với snapshot trước QA, loại riêng dữ liệu thuộc ba ID QA mới:
+  toàn bộ dữ liệu có sẵn khớp, bao gồm order_code_counters; không reset counter/sequence.
+- Database thật vẫn lumiere_test_original_data, revision 20261129_0013.
+- Catalog vẫn 503 sản phẩm, 2 hàng QA cũ ẩn; không đổi trạng thái hàng cũ.
+
+ROLLBACK / HIỆN TRẠNG CUỐI
+
+Không cần copy rollback vì chưa có file runtime nào bị thay thế. Đã kiểm tra độc lập:
+- Cả sáu file runtime khớp SHA-256 bản sao trước triển khai.
+- Header/Footer/Sidebar/chatbot/payment/CSS được bảo vệ vẫn khớp manifest.
+- Image và StartedAt của tất cả container được theo dõi giữ nguyên so với đầu lượt.
+- /health/live, /api/health/ready, /ai/health/ready đều HTTP 200.
+
+Frontend vẫn là bản cũ sau rollback lần trước. Backend/AI guards visibility và migration
+0013 giữ nguyên. Không có thay đổi runtime của ứng dụng trong lượt này.
+
+ACCEPTANCE CHƯA HOÀN TẤT
+
+Lượt này chỉ qua bước snapshot/backup/checksum và audit sau dừng. Chưa đi tới:
+- Tìm ID/SKU/tên trên UI mới qua Docker bằng helper chờ response và DOM đã sửa.
+- KPI, bộ lọc/tab/phân trang và responsive sáu độ rộng của UI mới live.
+- Sửa sản phẩm, upload/thay ảnh, ẩn/hiện và phân quyền qua UI/API live.
+- Giỏ hàng/wishlist, selective checkout, đơn COD và phiên VietQR QA qua UI live.
+- Chatbot Admin/Customer và recommendation thực tế trong lượt phát hành này.
+
+Kết quả kiểm thử của các lượt trước vẫn được ghi riêng trong báo cáo tương ứng;
+không dùng các kết quả đó để tuyên bố acceptance Docker lần này thành công.
+
+HỒ SƠ
+
+Trong thư mục run nêu trên:
+manifest.json: sáu backup/payload checksum và container state trước triển khai.
+database-before.json, database-after.json: snapshot fingerprint chỉ đọc.
+acceptance.json: failure 401, ID QA và cleanup; giữ nguyên bằng chứng lỗi harness.
+stop-audit.json: xác nhận độc lập runtime, database, tài khoản QA và health sau dừng.
+runtime-before/, staged/: bản sao frontend cũ và payload đã chuẩn bị.
+
+Log: .local-tmp/product-visibility-deploy/frontend-acceptance-latest.log
+Harness riêng đã chuẩn bị và sửa cục bộ:
+.local-tmp/product-visibility-deploy/frontend_release.py
+.local-tmp/product-visibility-deploy/frontend_acceptance.py
+.local-tmp/product-visibility-deploy/prepare_frontend_acceptance.py
+Không gọi deploy.py hoặc acceptance.py cũ; không có đường migration/restart trong
+module triển khai frontend mới. Helper chờ debounce nằm trong
+scripts/product_visibility_browser_helpers.py.
+
+Dừng ở trạng thái frontend cũ an toàn. Cần người dùng cho phép một lượt triển khai
+lại nếu muốn tiếp tục; không tự chạy lại sau lỗi của lượt này.

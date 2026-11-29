@@ -1,0 +1,1607 @@
+{
+  "updated_utc": "2026-11-23T06:21:10.629978+00:00",
+  "branch": "rebuild/lumiere-demo-20261122",
+  "complete_project": false,
+  "source_state": "Demo branch; exact source/CI commits recorded separately; no production activation",
+  "acceptance_checklist": "12-acceptance-status.md",
+  "backend_regression": {
+    "passed": 683,
+    "subtests_passed": 833,
+    "warnings": 19,
+    "duration_seconds": 528.55,
+    "log": ".local-tmp\\knowledge-routing-backend-tests.log",
+    "log_sha256": "6bd1f3e9e7e83a8463dbae2df80e6e1ee3ae114991ef5057eae6f740632246d4",
+    "scope": "guarded offline runner: SQLite memory only, external network blocked",
+    "unique_scenarios_not_claimed": true
+  },
+  "offline_ai_tests": {
+    "tests_run": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "successful": true,
+    "graph_integration": "not_run_requires_isolated_server",
+    "qdrant": "actual_in_memory_engine_with_synthetic_vectors",
+    "real_model_quality": "not_evaluated",
+    "passed": 135,
+    "report": "model-cache-safety-tests-20261123.json"
+  },
+  "docker_browser_integration": {
+    "successful": true,
+    "browser": "actual installed Chrome",
+    "target": "actual frontend/proxy/business/AI/PostgreSQL containers",
+    "base_url": "http://127.0.0.1:18080",
+    "api_prefix": "/api",
+    "stats": {
+      "startTime": "2026-11-22T00:51:31.748Z",
+      "duration": 212015.287,
+      "expected": 18,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "production_accessed": false,
+    "public_deployment": false,
+    "selection": "full configured suite",
+    "optional_dense_graph": "actual Compose graph/vector and pinned model",
+    "monitoring_case": "actual Compose Grafana browser",
+    "artifacts": ".local-tmp\\compose-release-full-browser-20261122",
+    "report": "compose-release-full-browser-20261122.json",
+    "scope_note": "18/18 with actual graph/vector/model, worker and Grafana; five synthetic products"
+  },
+  "compose_semantic": {
+    "successful": true,
+    "project": "lumiere-rebuild-test",
+    "production_accessed": false,
+    "scope": "read-only verification of actual Compose with five synthetic products and pinned model",
+    "backup_guard": {
+      "verified": true,
+      "database_name": "lumiere_test_rebuild",
+      "backup_sha256": "345baa7f17dc32c5c06e7904681434c616a86f03dcca1f00e9b2934534d252ea"
+    },
+    "sync_status": {
+      "enabled": true,
+      "states": {
+        "done": 5
+      },
+      "last_success": "2026-11-22T00:12:31.028027+00:00",
+      "oldest_pending_seconds": null
+    },
+    "retrieval": {
+      "successful": true,
+      "sources": [
+        "lexical",
+        "dense",
+        "graph"
+      ],
+      "returned_ids": [
+        1,
+        2,
+        3
+      ],
+      "live_price_stock_verified": true,
+      "verified_graph_paths": true,
+      "graph_products": 5,
+      "graph_edges": 25,
+      "qdrant_points": 5,
+      "vector_dimension": 384,
+      "model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "readiness_attempts": 1,
+      "quality_benchmark": false
+    },
+    "verified_utc": "2026-11-22T00:17:19.013685+00:00"
+  },
+  "compose_operations": {
+    "prometheus_targets": [
+      {
+        "instance": "business-api:8001",
+        "health": "up"
+      },
+      {
+        "instance": "ai-api:8000",
+        "health": "up"
+      },
+      {
+        "instance": "index-worker:9101",
+        "health": "up"
+      }
+    ],
+    "catalog_products": 5,
+    "business_graph_stock_match": true,
+    "current_stock_product_1": 94,
+    "projection_jobs": [
+      {
+        "product_id": 1,
+        "generation": 2,
+        "delivered_generation": 2,
+        "status": "done"
+      },
+      {
+        "product_id": 2,
+        "generation": 1,
+        "delivered_generation": 1,
+        "status": "done"
+      },
+      {
+        "product_id": 3,
+        "generation": 1,
+        "delivered_generation": 1,
+        "status": "done"
+      },
+      {
+        "product_id": 4,
+        "generation": 1,
+        "delivered_generation": 1,
+        "status": "done"
+      },
+      {
+        "product_id": 5,
+        "generation": 1,
+        "delivered_generation": 1,
+        "status": "done"
+      }
+    ],
+    "successful": true,
+    "production_accessed": false,
+    "scope": "single warm demo episode, not load/SLA benchmark"
+  },
+  "github_ci_baseline": {
+    "successful": true,
+    "commit": "c8faea9e18ea7027b9f246f000cab206c3551024",
+    "branch": "rebuild/lumiere-demo-20261122",
+    "runs": [
+      {
+        "name": "Isolated PostgreSQL synchronization",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/NhungHuyen2110/DATN/actions/runs/45114964904"
+      },
+      {
+        "name": "Graph and retrieval tests",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/NhungHuyen2110/DATN/actions/runs/45114964896"
+      },
+      {
+        "name": "Independent service builds",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/NhungHuyen2110/DATN/actions/runs/45114965002"
+      },
+      {
+        "name": "Backend regression",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/NhungHuyen2110/DATN/actions/runs/45114964910"
+      },
+      {
+        "name": "Frontend browser and source API integration",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/NhungHuyen2110/DATN/actions/runs/45114964918"
+      }
+    ],
+    "source": "GitHub Actions public API",
+    "full_llm_or_hosting_acceptance": false
+  },
+  "hosting_catalog_bootstrap_rehearsal": {
+    "successful": true,
+    "mode": "apply",
+    "products": 500,
+    "source_sha256": "1233ae8d83c503fb38c65d29716119aac5d2a84a71281dc4f7e2165096686786",
+    "production_accessed": false,
+    "empty_database_backup_sha256": "897264610dafc2f6969612cdb0b8d7ef9dfba1489ccbb52985b6a131ea658945",
+    "demo_users": 3,
+    "orders": 0,
+    "existing_rows_overwritten": false,
+    "credentials_printed": false,
+    "independent_sql_counts": "500|3|0",
+    "seeded_database_backup_sha256": "060c2c607d402e5a2b61cd47c21b1e7f0c3821c273c1875c55da5ae9344fcc5a",
+    "previous_five_product_database_preserved": true,
+    "credentials_file": ".local-tmp\\recovery\\hosting-bootstrap-20261122\\demo-accounts.json",
+    "note": "No graph/vector activation; use separate hosting project volumes for this catalog",
+    "completed_utc": "2026-11-22T00:28:04.691658+00:00"
+  },
+  "frontend_caption_smoke": {
+    "successful": true,
+    "browser": "actual installed Chrome",
+    "target": "actual frontend/proxy/business/AI/PostgreSQL containers",
+    "base_url": "http://127.0.0.1:18080",
+    "api_prefix": "/api",
+    "stats": {
+      "startTime": "2026-11-22T01:04:33.262Z",
+      "duration": 59201.506,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "production_accessed": false,
+    "public_deployment": false,
+    "selection": "public recommendations",
+    "optional_dense_graph": "actual Compose graph/vector and pinned model",
+    "monitoring_case": "skipped; native evidence separate",
+    "artifacts": ".local-tmp\\compose-public-copy-browser-20261122"
+  },
+  "docker_storage": {
+    "successful": true,
+    "verified_utc": "2026-11-21T17:32:00.376683+00:00",
+    "server_version": "28.5.1",
+    "logical_path": "C:\\Users\\Admin\\AppData\\Local\\Docker\\wsl\\disk",
+    "physical_path": "D:\\LUMIERE-FINAL-TEST\\.local-tmp\\docker-desktop-data\\disk",
+    "same_file_identity_through_junction": true,
+    "container_ids_preserved": 9,
+    "image_ids_preserved": 13,
+    "volume_names_preserved": 13,
+    "running_container_state_preserved": true,
+    "independent_backup": "D:\\LUMIERE-FINAL-TEST\\.local-tmp\\docker-recovery\\20261122\\docker_data.before-move.vhdx",
+    "original_c_directory_retained_for_final_cleanup": true,
+    "method": "NTFS directory junction; Docker logical setting remains C, actual data VHD is D",
+    "old_c_copy_removed_after_verified_hash": true,
+    "cleanup_report": "docker-storage-cleanup-20261122.json",
+    "active_data_do_not_delete": ".local-tmp/docker-desktop-data"
+  },
+  "docker_ai_fault": {
+    "project": "lumiere-rebuild-test",
+    "service": "ai-api",
+    "applied": true,
+    "limitation": "Actual container AI outage with synthetic login/COD/role guard; not all dependency faults or quality evaluation",
+    "baseline": {
+      "/": 200,
+      "/api/health/live": 200,
+      "/api/health/ready": 200,
+      "/api/products?page_size=1": 200,
+      "/ai/health/live": 200
+    },
+    "during_failure": {
+      "/": 200,
+      "/api/health/live": 200,
+      "/api/health/ready": 200,
+      "/api/products?page_size=1": 200,
+      "/ai/health/live": 0
+    },
+    "isolation_passed": true,
+    "business_transaction_probe": {
+      "passed": true,
+      "customer_login": 200,
+      "cod_checkout": 201,
+      "own_order_read": 200,
+      "customer_admin_access": 403,
+      "order_id": 221,
+      "production_accessed": false
+    },
+    "recovered_product_live_price_stock_verified": true,
+    "ai_recovered_with_verified_product": true,
+    "recovered": true,
+    "recovery_seconds": 11.256851600001028,
+    "report": "compose-semantic-ai-fault-20261122.json",
+    "scope_note": "Single synthetic lab episode on bounded-source image; not an SLA"
+  },
+  "docker_browser_latest_subset": {
+    "successful": true,
+    "browser": "actual installed Chrome",
+    "target": "actual frontend/proxy/business/AI/PostgreSQL containers",
+    "base_url": "http://127.0.0.1:18080",
+    "api_prefix": "/api",
+    "stats": {
+      "startTime": "2026-11-22T00:51:31.748Z",
+      "duration": 212015.287,
+      "expected": 18,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "production_accessed": false,
+    "public_deployment": false,
+    "selection": "full configured suite",
+    "optional_dense_graph": "actual Compose graph/vector and pinned model",
+    "monitoring_case": "actual Compose Grafana browser",
+    "artifacts": ".local-tmp\\compose-release-full-browser-20261122",
+    "report": "compose-release-full-browser-20261122.json",
+    "scope_note": "Supersedes failed earlier subsets; full dependency/cold-start/load matrix still pending"
+  },
+  "runtime_open_issue": "Latest browser semantic-readiness precondition failed; knowledge routing API passed separately; Qwen generation and hosting acceptance remain open",
+  "runtime_resources": {
+    "report": "runtime-memory-pressure-20261122.json",
+    "native_graph_lab_running": false,
+    "original_user_applications_closed": false
+  },
+  "browser_integration": {
+    "passed": 18,
+    "skipped": 0,
+    "flaky": 0,
+    "unexpected": 0,
+    "schema_setup": "alembic upgrade head on empty test database",
+    "report": "native-public-recommendation-browser-final-20261121.json"
+  },
+  "csv_to_graph": {
+    "catalog_products": 500,
+    "catalog_relationships": 2500,
+    "imports_executed": 2,
+    "uniqueness_constraints": 6,
+    "historical_import_report": "neo4j-catalog-import-second.json",
+    "note": "Additional synthetic fixtures exist; do not mistake historical counts for current global counts"
+  },
+  "real_live_catalog_smoke": {
+    "successful": true,
+    "catalog": "actual HTTP Business API backed by PostgreSQL with 500 CSV seed fixtures",
+    "qdrant": "actual memory engine",
+    "model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "concurrent_change_candidate_excluded": true,
+    "quality_benchmark": false,
+    "report": "live-business-model-graph-retrieval-final-20261121.json"
+  },
+  "product_index_sync": {
+    "postgres_checks_passed": 7,
+    "enabled_on_current_business_database": true,
+    "migration_applied_to_current_database": true,
+    "network_qdrant_real_model_worker_verified": true,
+    "full_compose_worker_verified": true,
+    "enabled_on_isolated_compose_demo": true,
+    "reports": [
+      "postgres-worker-metrics-integration.json",
+      "qdrant-named-volume-real-model-worker-20261122.json"
+    ]
+  },
+  "observability": {
+    "successful": true,
+    "prometheus_targets_up": [
+      "127.0.0.1:18000",
+      "127.0.0.1:18001"
+    ],
+    "grafana_dashboard_uid": "lumiere-runtime",
+    "grafana_datasource_query_verified": true,
+    "source": "actual source APIs and PostgreSQL synthetic fixtures, lexical AI fallback",
+    "production_accessed": false,
+    "native_not_docker": true,
+    "enabled_on_existing_serving_processes": false,
+    "screenshot": "figures/grafana-native-20261121.png",
+    "worker_queue_verified": true
+  },
+  "compose_monitoring": {
+    "targets": [
+      {
+        "instance": "business-api:8001",
+        "health": "up"
+      },
+      {
+        "instance": "ai-api:8000",
+        "health": "up"
+      },
+      {
+        "instance": "index-worker:9101",
+        "health": "up"
+      }
+    ],
+    "screenshot": "figures/grafana-compose-20261122.png",
+    "browser_verified": true
+  },
+  "native_fault_injection": {
+    "actual_ai_process_unavailable": true,
+    "business_readiness": 200,
+    "catalog": 200,
+    "customer_login": 200,
+    "customer_cod_checkout": 201,
+    "customer_order_read": 200,
+    "customer_admin_access": 403,
+    "guest_browser_catalog": "passed",
+    "scope": "actual native source processes, not a container failure test",
+    "production_accessed": false,
+    "ai_recovered_with_verified_product": true,
+    "recovery_seconds": 9.428329100017436
+  },
+  "backup_restore": {
+    "successful": true,
+    "table_count": 22,
+    "migration_head": "20261121_0009",
+    "production_accessed": false,
+    "worker_backup_guard": {
+      "verified": true,
+      "database_name": "lumiere_test_browser_10",
+      "backup_sha256": "293ff6981b77caf4f0306e3587f3cebf35133471cb373aada53a22175a3bf6a4"
+    },
+    "report": "backup-restore-guard-final-20261121.json"
+  },
+  "deployment_packaging": {
+    "services": 11,
+    "independent_builds": [
+      "frontend",
+      "business-api",
+      "ai-api",
+      "index-worker"
+    ],
+    "compose_parse": "passed",
+    "images_built": [
+      "frontend",
+      "business-api",
+      "ai-api",
+      "index-worker"
+    ],
+    "worker_image_built": true,
+    "worker_build_attempt": {
+      "successful": true,
+      "service": "index-worker",
+      "exit_code": 0,
+      "completed_utc": "2026-11-22T00:48:36.511545+00:00",
+      "dockerfile_sha256": "67c346596e8f8d44a8504d9d1d8b6449282512c6bf003733db84924b8b6dbd7c",
+      "log": ".local-tmp\\docker-worker-bootstrap-image-20261122.log",
+      "log_sha256": "41aa19b94b0085fa79b44ddf0c938f85d7daae11fade6bf8804b80d6d0283ace",
+      "source_state": "uncommitted local changes; image is not a published release",
+      "pushed": false,
+      "containers_started": false,
+      "production_database_accessed": false,
+      "image_id": "sha256:e3c8325eed0e71dfbea40102c07c6c9651990a3e207782fcd4d29be396c80e74"
+    },
+    "core_containers_started": [
+      "postgres",
+      "business-api",
+      "frontend",
+      "reverse-proxy",
+      "ai-api"
+    ],
+    "core_runtime_report": "compose-core-runtime-20261122.json",
+    "core_optional_graph_dense": "actual Compose graph/dense/model verified",
+    "running_demo_services": 10,
+    "ollama_enabled": false,
+    "container_ai_fault_test_executed": true,
+    "full_fault_matrix_executed": false,
+    "github_workflows_executed": true,
+    "docker_data_vhd_physically_on_d": true,
+    "public_deployment": false
+  },
+  "evaluation": {
+    "draft_queries": 105,
+    "human_reviewed_queries": 0,
+    "smoke_predictions": 525,
+    "quality_metrics_computed": false,
+    "controlled_latency_comparison": false,
+    "note": "Historical CSV-seed smoke, not final original-catalog/anchor relevance evaluation",
+    "report": "ablation-smoke-20261121/summary.json"
+  },
+  "remaining": [
+    "Full per-file semantic audit",
+    "Evidence-backed Audience/Style facts and human-reviewed benchmark",
+    "Remaining dependency fault matrix; controlled cold-start/concurrency/load acceptance",
+    "500-catalog full hosting semantic acceptance; 105-query SQL ablation",
+    "LLM narrative/grounding evaluation",
+    "Full CI/CD scans/staging/approved hosting/HTTPS",
+    "Host/container exporters, alerts and complete DATN diagrams/report"
+  ],
+  "active_dataset": {
+    "successful": true,
+    "verified_utc": "2026-11-22T20:14:35.243644+00:00",
+    "scope": "read-only original-project copy; not full role/browser acceptance or relevance benchmark",
+    "source_database": "lumiere_backend_test",
+    "active_database": "lumiere_test_original_data",
+    "serving_application_switched": true,
+    "original_source_still_stopped": true,
+    "existing_tables_row_digests_preserved": 19,
+    "original_counts": {
+      "alembic_version": 1,
+      "brands": 4,
+      "cart_items": 1,
+      "carts": 4,
+      "categories": 6,
+      "collections": 5,
+      "contact_messages": 5,
+      "coupon_usages": 2,
+      "coupons": 2,
+      "gemstones": 6,
+      "materials": 5,
+      "order_items": 15,
+      "orders": 12,
+      "password_reset_tokens": 1,
+      "payment_transactions": 9,
+      "product_reviews": 1,
+      "products": 500,
+      "roles": 3,
+      "user_sessions": 14,
+      "users": 11,
+      "wishlist_items": 1
+    },
+    "original_id_sequences_preserved": 13,
+    "interactive_session_lifecycle": {
+      "source_rows": 14,
+      "current_rows": 14,
+      "unchanged_surviving_rows": 13,
+      "removed_rows": 1,
+      "added_rows": 1,
+      "baseline_restore_all_sessions_preserved": true
+    },
+    "public_catalog_products": 500,
+    "original_sku_images_http_bytes_verified": 500,
+    "transient_http_retry_statuses": [],
+    "accounts_reset": false,
+    "public_deployment": false,
+    "private_rows_exported": false,
+    "report": "original-project-reviewed-facts-20261123-r3.json",
+    "browser": {
+      "successful": true,
+      "browser": "actual installed Chrome",
+      "catalog_products": 500,
+      "all_catalog_sku_images_mapped": true,
+      "catalog_first_image_decoded": true,
+      "detail_images_decoded": 2,
+      "authentication_tested": false,
+      "private_rows_accessed": false,
+      "writes_performed": false
+    },
+    "prior_18_case_suite_scope": "historical synthetic five-product DB; not rerun against original accounts",
+    "semantic_verification": {
+      "successful": true,
+      "verified_utc": "2026-11-22T02:29:23.280360+00:00",
+      "scope": "read-only original-project copy; not full role/browser acceptance or relevance benchmark",
+      "source_database": "lumiere_backend_test",
+      "active_database": "lumiere_test_original_data",
+      "serving_application_switched": true,
+      "original_source_still_stopped": true,
+      "existing_tables_row_digests_preserved": 19,
+      "original_counts": {
+        "alembic_version": 1,
+        "brands": 4,
+        "cart_items": 1,
+        "carts": 4,
+        "categories": 6,
+        "collections": 5,
+        "contact_messages": 5,
+        "coupon_usages": 2,
+        "coupons": 2,
+        "gemstones": 6,
+        "materials": 5,
+        "order_items": 15,
+        "orders": 12,
+        "password_reset_tokens": 1,
+        "payment_transactions": 9,
+        "product_reviews": 1,
+        "products": 500,
+        "roles": 3,
+        "user_sessions": 14,
+        "users": 11,
+        "wishlist_items": 1
+      },
+      "original_id_sequences_preserved": 13,
+      "interactive_session_lifecycle": {
+        "source_rows": 14,
+        "current_rows": 14,
+        "unchanged_surviving_rows": 13,
+        "removed_rows": 1,
+        "added_rows": 1,
+        "baseline_restore_all_sessions_preserved": true
+      },
+      "public_catalog_products": 500,
+      "original_sku_images_http_bytes_verified": 500,
+      "transient_http_retry_statuses": [],
+      "accounts_reset": false,
+      "public_deployment": false,
+      "private_rows_exported": false,
+      "sync_status": {
+        "enabled": true,
+        "states": {
+          "done": 500
+        },
+        "last_success": "2026-11-22T02:08:57.342977+00:00",
+        "oldest_pending_seconds": null
+      },
+      "semantic": {
+        "successful": true,
+        "sources": [
+          "lexical",
+          "dense",
+          "graph"
+        ],
+        "returned_ids": [
+          2,
+          79,
+          114
+        ],
+        "live_price_stock_verified": true,
+        "verified_graph_paths": true,
+        "graph_products": 500,
+        "graph_edges": 2500,
+        "qdrant_points": 500,
+        "vector_dimension": 384,
+        "model_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+        "readiness_attempts": 5,
+        "quality_benchmark": false
+      }
+    },
+    "shopping_advice_smoke": {
+      "warmup_http_status": 200,
+      "cases": [
+        {
+          "query": "Lễ tình nhân tặng gì?",
+          "http": 200,
+          "advice_intent": "gift_advice",
+          "status": "ok",
+          "returned_products": 3,
+          "live_price_stock_verified": true,
+          "advice_verified": true
+        },
+        {
+          "query": "Muốn chọn một món quà trang sức cho người thương, tư vấn giúp mình",
+          "http": 200,
+          "advice_intent": "gift_advice",
+          "status": "ok",
+          "returned_products": 3,
+          "live_price_stock_verified": true,
+          "advice_verified": true
+        },
+        {
+          "query": "Top 3 nhẫn dưới 8 triệu",
+          "http": 200,
+          "advice_intent": "product_search",
+          "status": "ok",
+          "returned_products": 3,
+          "live_price_stock_verified": true,
+          "advice_verified": true
+        }
+      ],
+      "successful": true,
+      "real_model": true,
+      "quality_benchmark": false,
+      "private_rows_accessed": false,
+      "writes_performed": false,
+      "ai_image_id": "sha256:f628ee9eb034e66f9d9347bb57dd6ed4a892edeea5a08bb796b9a4bc2ef75b10"
+    },
+    "shopping_advice_browser": {
+      "successful": true,
+      "browser": "actual installed Chrome",
+      "base_url": "http://127.0.0.1:18080",
+      "query": "Lễ tình nhân tặng gì?",
+      "advice_intent": "gift_advice",
+      "visible_advice": true,
+      "linked_product_cards": 3,
+      "mocked_api_responses": false,
+      "injected_runtime_config": false,
+      "quality_benchmark": false,
+      "authenticated": false,
+      "writes_performed": false
+    }
+  },
+  "conversation_regression": {
+    "successful": true,
+    "browser": "actual installed Chrome",
+    "cases": [
+      "customer why refers to original IDs and creates no new product cards",
+      "customer correction produces no new search or product cards",
+      "general exchange is not automatically product search",
+      "admin browser keeps authenticated conversation and explains prior aggregate",
+      "staff browser keeps authenticated conversation and explains prior aggregate"
+    ],
+    "passed": 5,
+    "customer_target": "serving original-data copy on 18080",
+    "management_target": "private QA copy on 18081",
+    "mocked_api_responses": false,
+    "injected_runtime_config": false,
+    "serving_original_accounts_modified": false,
+    "natural_llm_live_verified": false,
+    "scope": "context regression; does not claim ChatGPT-like general dialogue",
+    "real_model_readiness_attempts": 14,
+    "qa_readiness_attempts": 1,
+    "real_model_readiness_timeouts": 0,
+    "readiness_budget_seconds": 180
+  },
+  "natural_dialogue_llm": {
+    "isolated_qa": {
+      "successful": false,
+      "suite": "dialogue",
+      "paused_services": [
+        "ai-api",
+        "grafana",
+        "index-worker",
+        "neo4j",
+        "prometheus",
+        "qdrant"
+      ],
+      "stage": "dialogue_normal",
+      "model_cache_preparation": {
+        "successful": true,
+        "model": "qwen2.5:3b",
+        "blobs_copied": 5,
+        "blobs_reused": 0,
+        "bytes_verified": 1929912432,
+        "manifest_sha256": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "source_modified": false,
+        "downloaded": false
+      },
+      "failure_type": "RuntimeError",
+      "paused_services_restored_running": true,
+      "docker_engine_retries": []
+    },
+    "report": "qwen-dialogue-acceptance-20261123-r2.json",
+    "live_verified": false,
+    "local_enabled": false,
+    "full_hybrid_llm_stack_tested": false,
+    "needs": [
+      "actual normal generation across all roles",
+      "simultaneous stack resource acceptance",
+      "human dialogue and product grounding evaluation"
+    ]
+  },
+  "dense_anchor_runtime": {
+    "read_only": true,
+    "dataset": "original_full_project_copy",
+    "attempts": [
+      {
+        "attempt": 1,
+        "ready": true,
+        "source_errors": [
+          {},
+          {},
+          {}
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "query": "sinh nhật tặng gì",
+        "status": "ok",
+        "requested_k": 3,
+        "product_ids": [
+          22,
+          80,
+          102
+        ],
+        "dense_candidates": 35,
+        "graph_candidates": 35,
+        "anchor_paths": 8,
+        "live_values_verified": true,
+        "budget_category_verified": null,
+        "source_errors": {},
+        "timings_seconds": {
+          "parse": 0.0035824530004902044,
+          "catalog": 0.391788842999631,
+          "dense": 2.48830103399996,
+          "graph": 2.136294900999019,
+          "fusion": 0.0008751390005272697,
+          "verification": 0.31355204499959655
+        }
+      },
+      {
+        "query": "Top 3 nhẫn dưới 8 triệu",
+        "status": "ok",
+        "requested_k": 3,
+        "product_ids": [
+          2,
+          79,
+          114
+        ],
+        "dense_candidates": 19,
+        "graph_candidates": 19,
+        "anchor_paths": 3,
+        "live_values_verified": true,
+        "budget_category_verified": true,
+        "source_errors": {},
+        "timings_seconds": {
+          "parse": 0.000847026999508671,
+          "catalog": 0.37427679000029457,
+          "dense": 0.32924313500006974,
+          "graph": 0.991043520999483,
+          "fusion": 0.00022109400015324354,
+          "verification": 0.24974490800013882
+        }
+      },
+      {
+        "query": "Top 5 bông tai",
+        "status": "ok",
+        "requested_k": 5,
+        "product_ids": [
+          1,
+          22,
+          31,
+          21,
+          36
+        ],
+        "dense_candidates": 35,
+        "graph_candidates": 35,
+        "anchor_paths": 4,
+        "live_values_verified": true,
+        "budget_category_verified": null,
+        "source_errors": {},
+        "timings_seconds": {
+          "parse": 0.000721313000212831,
+          "catalog": 0.2553966779996699,
+          "dense": 0.22898853700007749,
+          "graph": 0.45580707199951576,
+          "fusion": 0.0005149649996383232,
+          "verification": 0.2769058829999267
+        }
+      }
+    ],
+    "worker": {
+      "enabled": true,
+      "states": {
+        "done": 500
+      },
+      "last_success": "2026-11-22T13:28:06.858434+00:00",
+      "oldest_pending_seconds": null
+    },
+    "checks": {
+      "all_dense_graph_sources_healthy": true,
+      "birthday_has_anchor_paths": true,
+      "top_k_count_unique": true,
+      "live_values_and_budget_verified": true,
+      "public_birthday_has_products": true,
+      "explanation_keeps_previous_ids": true,
+      "correction_does_not_search_products": true,
+      "original_catalog_sync_queue_drained": true
+    },
+    "successful": true,
+    "natural_llm_live_verified": false,
+    "quality_benchmark": "not_evaluated",
+    "report": "post-fault-full-recovery-20261122.json",
+    "failed_cold_probe_report": "dense-anchor-runtime-20261122.json"
+  },
+  "original_data_roles_browser": {
+    "successful": true,
+    "browser": "actual installed Chrome",
+    "base_url": "http://127.0.0.1:18081",
+    "scope": "QA copy of 500 original products and 12 original orders; three synthetic QA accounts",
+    "injected_runtime_config": false,
+    "mocked_api_responses": false,
+    "serving_original_accounts_modified": false,
+    "cases": [
+      "guest denied admin AI",
+      "guest denied staff AI",
+      "admin browser login on original-data QA",
+      "admin chatbot correct /api route, SQL aggregate and visible answer",
+      "staff browser login on original-data QA",
+      "staff denied admin AI",
+      "staff chatbot correct /api route, SQL aggregate and visible answer",
+      "customer browser login on original-data QA",
+      "customer denied admin AI",
+      "customer denied staff AI",
+      "homepage customer AI actual three products and budget/stock",
+      "product widget displays all Top 10 with actual SKU photos, links and stock",
+      "chat network failure gives shopping-safe message and catalog remains visible"
+    ],
+    "passed": 13,
+    "qa_login_session_writes": true,
+    "production_accessed": false
+  },
+  "original_data_dependency_faults": {
+    "ai": {
+      "project": "lumiere-rebuild-test",
+      "service": "ai-api",
+      "applied": true,
+      "recovery_budget_seconds": 120,
+      "limitation": "HTTP isolation smoke only; not login/checkout or semantic fallback quality verification",
+      "baseline": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 200,
+        "/api/products?page_size=1": 200,
+        "/ai/health/live": 200
+      },
+      "during_failure": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 200,
+        "/api/products?page_size=1": 200,
+        "/ai/health/live": 502
+      },
+      "isolation_passed": true,
+      "recovered": true,
+      "recovery_seconds": 28.857610499999282
+    },
+    "qdrant": {
+      "project": "lumiere-rebuild-test",
+      "service": "qdrant",
+      "applied": true,
+      "limitation": "Actual isolated dependency fault with read-only dense/graph fallback and live filters; no checkout or Qwen quality claim",
+      "baseline": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 200,
+        "/api/products?page_size=1": 200,
+        "/ai/health/live": 200
+      },
+      "retrieval_baseline": {
+        "http": 200,
+        "status": "ok",
+        "products": 3,
+        "dense_candidates": 19,
+        "graph_candidates": 19,
+        "source_errors": {},
+        "live_filters_valid": true
+      },
+      "during_failure": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 200,
+        "/api/products?page_size=1": 200,
+        "/ai/health/live": 200
+      },
+      "isolation_passed": true,
+      "retrieval_during_failure": {
+        "http": 200,
+        "status": "degraded",
+        "products": 3,
+        "dense_candidates": 0,
+        "graph_candidates": 19,
+        "source_errors": {
+          "dense": {
+            "error_type": "ResponseHandlingException"
+          }
+        },
+        "live_filters_valid": true
+      },
+      "retrieval_fault_passed": true,
+      "retrieval_recovery_probes": [
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 0,
+          "graph_candidates": 19,
+          "source_errors": {
+            "dense": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 0,
+          "graph_candidates": 19,
+          "source_errors": {
+            "dense": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 0,
+          "graph_candidates": 19,
+          "source_errors": {
+            "dense": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "ok",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 19,
+          "source_errors": {},
+          "live_filters_valid": true
+        }
+      ],
+      "recovered": true,
+      "recovery_seconds": 20.692906799999946
+    },
+    "neo4j": {
+      "project": "lumiere-rebuild-test",
+      "service": "neo4j",
+      "applied": true,
+      "recovery_budget_seconds": 180,
+      "limitation": "Actual isolated dependency fault with read-only dense/graph fallback and live filters; no checkout or Qwen quality claim",
+      "baseline": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 200,
+        "/api/products?page_size=1": 200,
+        "/ai/health/live": 200
+      },
+      "retrieval_baseline": {
+        "http": 200,
+        "status": "ok",
+        "products": 3,
+        "dense_candidates": 19,
+        "graph_candidates": 19,
+        "source_errors": {},
+        "live_filters_valid": true
+      },
+      "during_failure": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 200,
+        "/api/products?page_size=1": 200,
+        "/ai/health/live": 200
+      },
+      "isolation_passed": true,
+      "retrieval_during_failure": {
+        "http": 200,
+        "status": "degraded",
+        "products": 3,
+        "dense_candidates": 19,
+        "graph_candidates": 0,
+        "source_errors": {
+          "graph": {
+            "error_type": "SourceUnavailable",
+            "reason": "cooldown"
+          }
+        },
+        "live_filters_valid": true
+      },
+      "retrieval_fault_passed": true,
+      "retrieval_recovery_probes": [
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 19,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "timeout"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "degraded",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 0,
+          "source_errors": {
+            "graph": {
+              "error_type": "SourceUnavailable",
+              "reason": "cooldown"
+            }
+          },
+          "live_filters_valid": true
+        },
+        {
+          "http": 200,
+          "status": "ok",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 19,
+          "source_errors": {},
+          "live_filters_valid": true
+        }
+      ],
+      "recovered": true,
+      "recovery_seconds": 115.56503699999985
+    },
+    "postgres": {
+      "project": "lumiere-rebuild-test",
+      "service": "postgres",
+      "applied": true,
+      "recovery_budget_seconds": 120,
+      "limitation": "Actual isolated dependency fault with read-only dense/graph fallback and live filters; no checkout or Qwen quality claim",
+      "baseline": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 200,
+        "/api/products?page_size=1": 200,
+        "/ai/health/live": 200
+      },
+      "retrieval_baseline_probes": [
+        {
+          "http": 200,
+          "status": "ok",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 19,
+          "source_errors": {},
+          "live_filters_valid": true
+        }
+      ],
+      "retrieval_baseline": {
+        "http": 200,
+        "status": "ok",
+        "products": 3,
+        "dense_candidates": 19,
+        "graph_candidates": 19,
+        "source_errors": {},
+        "live_filters_valid": true
+      },
+      "during_failure": {
+        "/": 200,
+        "/api/health/live": 200,
+        "/api/health/ready": 503,
+        "/api/products?page_size=1": 503,
+        "/ai/health/live": 200
+      },
+      "isolation_passed": true,
+      "retrieval_during_failure": {
+        "http": 503
+      },
+      "retrieval_fault_passed": true,
+      "retrieval_recovery_probes": [
+        {
+          "http": 200,
+          "status": "ok",
+          "products": 3,
+          "dense_candidates": 19,
+          "graph_candidates": 19,
+          "source_errors": {},
+          "live_filters_valid": true
+        }
+      ],
+      "recovered": true,
+      "recovery_seconds": 12.38859760000014
+    },
+    "ollama": "not_run_requires_live_model_service"
+  },
+  "original_catalog_human_review_kit": {
+    "successful": true,
+    "public_catalog_rows": 500,
+    "draft_queries": 105,
+    "dataset_sha256": "c63609591ae3280fd6a8165215fd4b945ca24263ce8c7038aff7f73313eb82d5",
+    "human_reviewed_products": 0,
+    "human_reviewed_queries": 0,
+    "source": "Bản sao database cũ, đọc qua http://127.0.0.1:18080/api/products",
+    "quality_metrics_computed": false,
+    "customer_fields_exported": false,
+    "cost_fields_exported": false,
+    "database_writes": false,
+    "directory": ".local-tmp\\human-review-original-20261122"
+  },
+  "hosting_user_decision": {
+    "status": "VPS not rented; continue local development",
+    "budget_vnd_per_month": 300000,
+    "public_deployment": false
+  },
+  "reviewed_product_facts": {
+    "human_ground_truth_available": false,
+    "serving_feature_activation": "verified_local_copy",
+    "documentation": "28-reviewed-product-facts.md",
+    "qa_schema": {
+      "successful": true,
+      "database": "lumiere_test_ai_acceptance",
+      "revision_before": "20261121_0009",
+      "revision_after": "20261122_0010",
+      "preexisting_tables_preserved": 21,
+      "backup_sha256": "16c70d9df4f9bbf49d1dc4a40e09a103ee5766519d0fbd2ec17e2cfd00172e4d",
+      "private_backup_directory": ".local-tmp\\original-db-20261122-014434\\review-schema-qa-20261122",
+      "private_dump_created": true,
+      "private_rows_published": false,
+      "verified_utc": "2026-11-22T17:24:59.020481+00:00",
+      "report": "review-schema-qa-20261123.json"
+    },
+    "qa_real_integration": {
+      "successful": true,
+      "paused_services": [
+        "ai-api",
+        "grafana",
+        "index-worker",
+        "neo4j",
+        "prometheus",
+        "qdrant"
+      ],
+      "verified_utc": "2026-11-22T17:52:42.321940+00:00",
+      "cases": [
+        "authenticated Admin confirmations persisted only in QA review store",
+        "public catalog exposes canonical facts and evidence hashes without reviewer or raw notes",
+        "real Neo4j batch MERGE replay preserves node/edge counts and exact reviewed evidence",
+        "real 384-dimensional encoder indexes only canonical QA facts into separate Qdrant volume",
+        "real dense-anchor graph fusion returns exactly the three approved female elegant rings below 8m",
+        "same-style traversal verifies evidence hashes on both reference and recommended products",
+        "revocation updates public filters, vector payload and inactive graph edge while retaining audited history",
+        "Top-3 returns two eligible products without padding with unlabelled or revoked products"
+      ],
+      "passed": 8,
+      "real_encoder": "paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "graph_initial_validation": {
+        "requested_products": 4,
+        "products": 4,
+        "duplicate_products": 0,
+        "unmanaged_products": 0,
+        "relationships": {
+          "BELONGS_TO": {
+            "count": 4,
+            "violations": 0
+          },
+          "HAS_BRAND": {
+            "count": 4,
+            "violations": 0
+          },
+          "MADE_OF": {
+            "count": 4,
+            "violations": 0
+          },
+          "HAS_GEMSTONE": {
+            "count": 4,
+            "violations": 0
+          },
+          "IN_COLLECTION": {
+            "count": 4,
+            "violations": 0
+          }
+        },
+        "pass": true,
+        "reviewed_attributes": {
+          "expected": 6,
+          "active": 6,
+          "violations": 0
+        }
+      },
+      "idempotent_graph_counts": {
+        "nodes": 18,
+        "edges": 26
+      },
+      "catalog_products": 500,
+      "indexed_qa_products": 4,
+      "labels": "synthetic QA fixture only; not human labels or real product claims",
+      "serving_graph_vector_written": false,
+      "original_database_written": false,
+      "real_model_quality": "not_evaluated",
+      "llm": "not_run",
+      "paused_services_restored_running": true,
+      "report": "reviewed-attributes-integration-20261123-r3.json"
+    },
+    "qa_browser": {
+      "successful": true,
+      "passed": 7,
+      "cases": [
+        "guest is denied by the API and cannot use the editor",
+        "staff is denied by the API and cannot use the editor",
+        "customer is denied by the API and cannot use the editor",
+        "Admin reviews a real catalog product and confirms a label with explicit unchecked-by-default consent",
+        "raw evidence is rendered as text and creates no executable image element",
+        "public API exposes canonical label and evidence hash without private review note",
+        "Admin revocation keeps visible history and immediately removes public active label"
+      ],
+      "base_url": "http://127.0.0.1:18082",
+      "browser": "installed Chrome",
+      "response_mocks": false,
+      "injected_runtime_config": false,
+      "qa_fixture_only": true,
+      "original_accounts_changed": false,
+      "serving_database_written": false,
+      "report": "reviewed-attributes-browser-20261123-r2.json"
+    },
+    "serving_schema": {
+      "successful": true,
+      "database": "lumiere_test_original_data",
+      "revision_before": "20261121_0009",
+      "revision_after": "20261122_0010",
+      "preexisting_tables_preserved": 21,
+      "backup_sha256": "6ea93f2799e722dbe22925aee561fdd1cb141bedb10d7e3724e27a309d004f76",
+      "private_backup_directory": ".local-tmp\\original-db-20261122-014434\\review-schema-serving-copy-20261122",
+      "private_dump_created": true,
+      "private_rows_published": false,
+      "verified_utc": "2026-11-22T18:19:09.902987+00:00",
+      "report": "review-schema-serving-copy-20261123.json"
+    },
+    "serving_runtime": {
+      "successful": true,
+      "verified_utc": "2026-11-22T18:31:36.617416+00:00",
+      "base_url": "http://127.0.0.1:18080",
+      "feature_flags": {
+        "business-api": true,
+        "ai-api": true,
+        "index-worker": true
+      },
+      "schema_revision": "20261122_0010",
+      "catalog_products": 500,
+      "review_store": {
+        "total": 0,
+        "active": 0,
+        "qa": 0
+      },
+      "outbox_states": {
+        "done": 500
+      },
+      "managed_graph_products": 500,
+      "graph_review_nodes": 0,
+      "graph_constraints": [
+        "lumiere_brand_id",
+        "lumiere_category_id",
+        "lumiere_collection_id",
+        "lumiere_gemstone_id",
+        "lumiere_material_id",
+        "lumiere_product_id",
+        "lumiere_review_audience_canonical_id",
+        "lumiere_review_style_canonical_id"
+      ],
+      "qdrant_products": 500,
+      "qdrant_collection": "jewelry_products_v_c0efd814ee4f",
+      "qdrant_dimension": 384,
+      "qdrant_metric": "Cosine",
+      "new_labels_created": false,
+      "graph_schema_only_added_constraints": true,
+      "admin_page_served": true,
+      "anonymous_admin_options_status": 401,
+      "original_source_still_stopped": true,
+      "original_source_written": false,
+      "full_retrieval_validation": "separate browser acceptance required",
+      "llm_live_verified": false,
+      "report": "reviewed-attributes-serving-20261123.json"
+    }
+  },
+  "knowledge_routing_api": {
+    "successful": true,
+    "cases": [
+      {
+        "role": "customer",
+        "question": "Đá Ruby là gì?",
+        "http_status": 200,
+        "intent": "general_question",
+        "products": 0,
+        "fallback_not_model_answer": true,
+        "seconds": 0.156
+      },
+      {
+        "role": "staff",
+        "question": "Đá Ruby là gì?",
+        "http_status": 200,
+        "intent": "general_question",
+        "products": 0,
+        "fallback_not_model_answer": true,
+        "seconds": 0.188
+      },
+      {
+        "role": "admin",
+        "question": "Đá Ruby là gì?",
+        "http_status": 200,
+        "intent": "general_question",
+        "products": 0,
+        "fallback_not_model_answer": true,
+        "seconds": 0.016
+      }
+    ],
+    "main_accounts_modified": false,
+    "qa_login_sessions_written": true,
+    "natural_llm_live_verified": false,
+    "scope": "Actual local API routing with dialogue disabled; not answer quality or full hybrid acceptance",
+    "authoritative_staff_order_count_verified": true,
+    "passed": 4,
+    "report": "knowledge-routing-api-20261123-r2.json"
+  },
+  "latest_conversation_browser_attempt": {
+    "successful": false,
+    "phase": "model_readiness",
+    "error_type": "AssertionError",
+    "private_failure_log_retained": true,
+    "credentials_published": false,
+    "acceptance_not_claimed": true,
+    "report": "knowledge-routing-conversation-browser-20261123.json"
+  },
+  "handoff_policy": "No further model retries or long test suites without a new request; preserve partial results",
+  "local_handoff": {
+    "successful": true,
+    "verified_utc": "2026-11-23T05:17:32.282509+00:00",
+    "complete_project": false,
+    "semantic_readiness_accepted": false,
+    "natural_llm_accepted": false,
+    "no_generation_or_retrieval_probe_performed": true,
+    "source_database_modified": false,
+    "qa_stopped_services": [
+      "business-qa",
+      "frontend-review-qa",
+      "proxy-qa",
+      "proxy-review-qa"
+    ],
+    "main_services": {
+      "ai-api": {
+        "running": true,
+        "health": "healthy",
+        "image_id": "sha256:f49ada17606f692d26fe9bbccdf3c1f4b3179b1b2cf6fd97878132b5234bd78d",
+        "dialogue_llm_enabled": false
+      },
+      "business-api": {
+        "running": true,
+        "health": "healthy",
+        "image_id": "sha256:5fef291f1b918b66934ff5dc3e87017bf57e5462601eb10c87cbb91e7d01ff78",
+        "dialogue_llm_enabled": false
+      },
+      "neo4j": {
+        "running": true,
+        "health": "healthy",
+        "image_id": "sha256:51d0314ef86074f519003da8dd4daaa9fff72b8479672b742d7cab7f3064e3ed"
+      },
+      "index-worker": {
+        "running": true,
+        "health": null,
+        "image_id": "sha256:c27b2dd7d4b4b71c954fe89fd2427f40255c68517569ed9ae95755235305eabc"
+      },
+      "frontend": {
+        "running": true,
+        "health": "healthy",
+        "image_id": "sha256:5599bc76f8e9ab0007865b3fa1c0985147c229ac9688db8651563fda4bd39983"
+      },
+      "qdrant": {
+        "running": true,
+        "health": null,
+        "image_id": "sha256:0bd98fa7977f1e75694779359ca4e212822e5a71334e28421182f72f209d5286"
+      },
+      "prometheus": {
+        "running": true,
+        "health": null,
+        "image_id": "sha256:49214755b6153f90a597adcbff0252cc61069f8ab69ce8411285cd4a560e8038"
+      },
+      "grafana": {
+        "running": true,
+        "health": null,
+        "image_id": "sha256:35c41e0fd0295f5d0ee5db7e780cf33506abfaf47686196f825364889dee878b"
+      },
+      "postgres": {
+        "running": true,
+        "health": "healthy",
+        "image_id": "sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3"
+      },
+      "reverse-proxy": {
+        "running": true,
+        "health": "healthy",
+        "image_id": "sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236"
+      }
+    },
+    "all_main_services_running": true,
+    "original_source_and_audit_clone_stopped": true,
+    "website_http_status": 200,
+    "catalog_http_status": 200,
+    "catalog_total": 500,
+    "report": "local-handoff-20261123.json"
+  },
+  "commerce_updates": {
+    "successful": true,
+    "verified_utc": "2026-11-23T06:21:10.629978+00:00",
+    "website": "http://127.0.0.1:18080",
+    "main_catalog_products": 500,
+    "vnpay_enabled": true,
+    "image_api_schema_verified": true,
+    "final_dialog_css_matches_serving_image": true,
+    "qa_containers_stopped": true,
+    "qa_database_and_images_retained": true,
+    "main_database_written_by_tests": false,
+    "real_payment_or_external_ipn_roundtrip_verified": false,
+    "reports": [
+      "commerce-backend-tests-20261123.json",
+      "commerce-browser-20261123.json",
+      "commerce-layout-20261123.json",
+      "commerce-main-verification-20261123.json"
+    ],
+    "report": "commerce-release-20261123.json",
+    "handoff": "31-checkout-vnpay-product-images.md"
+  }
+}

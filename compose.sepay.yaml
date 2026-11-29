@@ -1,0 +1,11 @@
+# Add to the SAME compose project/env/overrides already used by your installation.
+services:
+  business-api:
+    environment:
+      SEPAY_ENABLED: ${SEPAY_ENABLED:-false}
+      SEPAY_BANK_CODE: ${SEPAY_BANK_CODE:-VietinBank}
+      SEPAY_ACCOUNT_NUMBER: ${SEPAY_ACCOUNT_NUMBER:-}
+      SEPAY_ACCOUNT_NAME: ${SEPAY_ACCOUNT_NAME:-}
+      SEPAY_WEBHOOK_API_KEY: ${SEPAY_WEBHOOK_API_KEY:-}
+      SEPAY_TRANSFER_PREFIX: ${SEPAY_TRANSFER_PREFIX:-SEVQR}
+      SEPAY_PAYMENT_TIMEOUT_MINUTES: ${SEPAY_PAYMENT_TIMEOUT_MINUTES:-15}

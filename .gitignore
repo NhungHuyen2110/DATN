@@ -6,13 +6,25 @@ __pycache__/
 .env.*
 !.env.example
 .cache/
+.local-tmp/
 .pytest_cache/
 *.zip
 *.7z
 *.rar
+*.dump
 *.pt
 *.pth
 *.safetensors
 qdrant_storage/
 chroma_db/
+frontend/node_modules/
+frontend/test-results/
 jewelry_dataset_download/extracted/
+.env
+**/.env
+*.bak
+*.vhd
+*.vhdx
+/tatus --short
+/-files *
+/private/
