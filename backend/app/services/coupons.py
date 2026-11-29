@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from app.models import Cart, CartItem, Coupon, CouponUsage
+from app.models import Coupon, CouponUsage
 from app.schemas.coupon import CouponCreate, CouponResponse
 from app.services.orders import lock_products, lock_user, transaction
 
@@ -173,15 +173,12 @@ def return_usage(db, order):
         usage.returned_at = datetime.now(timezone.utc)
 
 
-def validate_cart(db, user_id, code):
+def validate_cart(db, user_id, code, cart_item_ids=None):
     # Serialize with same-user cart writes; validation does not lock/reserve coupon.
     with transaction(db):
         lock_user(db, user_id, "customer")
-        cart = db.scalar(select(Cart).where(Cart.user_id == user_id))
-        items = [] if cart is None else db.scalars(select(CartItem).where(
-            CartItem.cart_id == cart.id).order_by(CartItem.product_id).with_for_update()).all()
-        if not items:
-            raise HTTPException(status_code=409, detail="Cart is empty")
+        from app.services.cart_selection import selected_items
+        items = selected_items(db, user_id, cart_item_ids)
         products = lock_products(db, [item.product_id for item in items])
         with localcontext() as context:
             context.prec = 50

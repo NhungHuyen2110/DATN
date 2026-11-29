@@ -30,6 +30,28 @@
   let user = null;
   let cartData = { items: [], total_quantity: 0, subtotal_vnd: "0.00" };
   let cartBusy = false;
+  let cartSelection = new Set();
+  let cartShippingPolicy = null;
+  const selectiveCheckout = page === "checkout" &&
+    new URLSearchParams(location.search).get("selection") === "cart";
+  const selectionKey = () => `lumiere_cart_selection:${user?.id}:${cartData.id}`;
+  function storeSelection() {
+    try { sessionStorage.setItem(selectionKey(), JSON.stringify([...cartSelection])); }
+    catch { /* Selection still works in memory when storage is unavailable. */ }
+  }
+  function loadSelection() {
+    let stored = null;
+    try { stored = JSON.parse(sessionStorage.getItem(selectionKey())); } catch {}
+    cartSelection = new Set(Array.isArray(stored) ? stored.filter(Number.isInteger) :
+      (selectiveCheckout ? [] : cartData.items.filter(i => i.in_stock).map(i => i.id)));
+  }
+  function reconcileSelection() {
+    cartSelection = new Set([...cartSelection].filter(id =>
+      cartData.items.some(i => i.id === id && i.in_stock)));
+    storeSelection();
+  }
+  const selectedLines = () => cartLines().filter(i => cartSelection.has(i.itemId));
+  const checkoutLines = () => selectiveCheckout ? selectedLines() : cartLines();
   const favorites = () => read(FAV, []);
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const product = (id) => P.find((p) => p.id === Number(id));
@@ -812,10 +834,10 @@
       cartBusy = false;
     }
   }
-  async function changeCartItem(productId, delta, remove = false) {
+  async function changeCartItem(itemId, delta, remove = false) {
     if (cartBusy || !user) return;
     const item = cartData.items.find(
-      (row) => row.product.id === Number(productId),
+      (row) => row.id === Number(itemId),
     );
     if (!item) return;
     cartBusy = true;
@@ -826,12 +848,13 @@
       } else {
         cartData = await LUMIERE_API.updateCartItem(item.id, next);
       }
-      render();
+      reconcileSelection();
       notify("\u0110\u00e3 c\u1eadp nh\u1eadt gi\u1ecf h\u00e0ng");
     } catch (error) {
       notify(error.message, true);
     } finally {
       cartBusy = false;
+      render();
     }
   }
   function favorite(id) {
@@ -845,33 +868,40 @@
   const cartLines = () =>
     cartData.items
       .map((item) => ({
-        p: product(item.product.id),
+        p: { ...(product(item.product.id) || {}), ...item.product,
+          image: product(item.product.id)?.image || "",
+          material: product(item.product.id)?.material || item.product.sku },
+        available: item.in_stock,
         qty: Number(item.quantity),
         itemId: item.id,
         unitPrice: Number(item.unit_price_vnd),
         lineTotal: Number(item.line_total_vnd),
       }))
       .filter((x) => x.p && Number.isInteger(x.qty) && x.qty > 0);
-  const subtotal = () => Number(cartData.subtotal_vnd || 0);
-  const shipping = () => (subtotal() > 0 && subtotal() < 2000000 ? 30000 : 0);
+  const subtotal = () => (page === "checkout" ? checkoutLines() : selectedLines())
+    .reduce((sum, i) => sum + i.lineTotal, 0);
+  const shipping = () => !subtotal() || !cartShippingPolicy ? 0 :
+    (subtotal() >= Number(cartShippingPolicy.free_from_vnd) ? 0 : Number(cartShippingPolicy.flat_fee_vnd));
   const itemsHtml = () =>
     cartLines()
       .map(
-        ({ p, qty, unitPrice, lineTotal }) => `
+        ({ p, qty, unitPrice, lineTotal, itemId, available }) => `
 <div class="list-row">
+  <input class="cart-select" type="checkbox" data-select-item="${itemId}"
+    aria-label="Chọn ${esc(p.name)}" ${cartSelection.has(itemId) ? "checked" : ""} ${available ? "" : "disabled"}>
   <a href="${root}pages/product-detail.html?id=${p.id}">
     <img src="${esc(p.image)}" alt="${esc(p.name)}">
   </a>
   <div>
     <h3>${esc(p.name)}</h3>
-    <p>${esc(p.material)} &middot; ${money(unitPrice)}</p>
-    <button data-remove="${p.id}">X&oacute;a s&#7843;n ph&#7849;m</button>
+    <p>${esc(p.material)} &middot; ${money(unitPrice)}</p>${available ? "" : '<p role="status">Số lượng vượt tồn kho. Vui lòng điều chỉnh.</p>'}
+    <button data-remove="${itemId}">X&oacute;a s&#7843;n ph&#7849;m</button>
   </div>
   <div>
     <div class="qty-line">
-      <button data-dec="${p.id}" aria-label="Gi&#7843;m">&minus;</button>
+      <button data-dec="${itemId}" aria-label="Gi&#7843;m">&minus;</button>
       <strong>${qty}</strong>
-      <button data-inc="${p.id}" aria-label="Tăng">+</button>
+      <button data-inc="${itemId}" aria-label="Tăng">+</button>
     </div>
     <strong class="price">${money(lineTotal)}</strong>
   </div>
@@ -1694,72 +1724,67 @@
 
   function cartPage() {
     const count = cartLines().length;
-
+    const chosen = selectedLines().length;
+    const available = cartLines().filter(i => i.available);
     content.innerHTML = `
     <div class="content-grid cart-layout">
       <section class="cart-items-panel">
-        <div class="cart-heading">
-          <h2>Sản phẩm trong giỏ</h2>
-          <span>${count} mẫu trang sức</span>
+        <div class="cart-heading"><h2>Sản phẩm trong giỏ</h2><span>${count} mẫu trang sức</span></div>
+        <div class="cart-selection-tools">
+          <label><input class="cart-select" id="cart-select-all" type="checkbox"
+            ${available.length && chosen === available.length ? "checked" : ""} ${available.length ? "" : "disabled"}> Chọn tất cả</label>
+          <span aria-live="polite">Đã chọn ${chosen} sản phẩm</span>
+          <button id="cart-delete-selected" type="button" ${chosen && !cartBusy ? "" : "disabled"}>Xóa đã chọn</button>
         </div>
-
-        ${
-          count
-            ? itemsHtml()
-            : `
-          <div class="empty-panel">
-            Giỏ hàng của bạn đang trống.
-          </div>
-        `
-        }
-
-        <a class="button button-outline cart-continue"
-           href="products.html">
-          ← Tiếp tục mua sắm
-        </a>
+        ${count ? itemsHtml() : '<div class="empty-panel">Giỏ hàng của bạn đang trống.</div>'}
+        <a class="button button-outline cart-continue" href="products.html">← Tiếp tục mua sắm</a>
       </section>
-
-      <aside class="summary-card">
+      <aside class="summary-card" aria-live="polite">
         <h2>Tóm tắt đơn hàng</h2>
-
-        <div class="summary-line">
-          <span>Tạm tính</span>
-          <strong>${money(subtotal())}</strong>
-        </div>
-
-        <div class="summary-line">
-          <span>Phí vận chuyển dự kiến</span>
-          <strong>${money(shipping())}</strong>
-        </div>
-
-        <div class="summary-line total">
-          <span>Tổng cộng</span>
-          <strong class="price">
-            ${money(subtotal() + shipping())}
-          </strong>
-        </div>
-
-        <p class="mini-note">
-          Tổng tiền chính thức được xác nhận khi đặt hàng.
-        </p>
-
-        ${
-          count
-            ? `
-          <a class="button button-dark button-wide"
-             href="checkout.html">
-            TIẾN HÀNH THANH TOÁN →
-          </a>
-        `
-            : `
-          <button class="button button-dark button-wide"
-                  disabled>
-            TIẾN HÀNH THANH TOÁN
-          </button>
-        `
-        }
+        <div class="summary-line"><span>Sản phẩm đã chọn</span><strong>${chosen}</strong></div>
+        <div class="summary-line"><span>Tạm tính</span><strong id="cart-subtotal">${money(subtotal())}</strong></div>
+        <div class="summary-line"><span>Phí vận chuyển dự kiến</span><strong id="cart-shipping">${!chosen || cartShippingPolicy ? money(shipping()) : "Tính khi đặt hàng"}</strong></div>
+        <div class="summary-line total"><span>Tổng cộng</span><strong class="price" id="cart-total">${money(subtotal() + shipping())}</strong></div>
+        <p class="mini-note">${chosen ? "Tổng tiền chính thức được xác nhận khi đặt hàng. Mã giảm giá được áp dụng tại Checkout." : "Vui lòng chọn sản phẩm để tiếp tục."}</p>
+        <button id="cart-checkout" class="button button-dark button-wide" ${chosen && !cartBusy ? "" : "disabled"}>Thanh toán (${chosen}) →</button>
       </aside>
     </div>`;
+    const all = $("#cart-select-all");
+    all.indeterminate = chosen > 0 && chosen < available.length;
+    all.onchange = () => {
+      cartSelection = new Set(all.checked ? available.map(i => i.itemId) : []);
+      storeSelection();
+      cartPage();
+    };
+    content.querySelectorAll("[data-select-item]").forEach(input => {
+      input.onchange = () => {
+        const id = Number(input.dataset.selectItem);
+        if (input.checked) cartSelection.add(id); else cartSelection.delete(id);
+        storeSelection();
+        cartPage();
+      };
+    });
+    $("#cart-checkout").onclick = () => {
+      if (cartBusy || !selectedLines().length) return;
+      storeSelection();
+      location.assign("checkout.html?selection=cart");
+    };
+    $("#cart-delete-selected").onclick = async () => {
+      if (cartBusy || !cartSelection.size || !confirm("Xóa các sản phẩm đã chọn khỏi giỏ hàng?")) return;
+      const ids = [...cartSelection];
+      cartBusy = true;
+      cartPage();
+      try {
+        for (const id of ids) cartData = await LUMIERE_API.removeCartItem(id);
+        notify("Đã xóa các sản phẩm được chọn.");
+      } catch (error) {
+        notify(error.message, true);
+      } finally {
+        reconcileSelection();
+        cartBusy = false;
+        cartPage();
+      }
+    };
   }
   function checkout() {
     if (!cartLines().length) {
@@ -1934,6 +1959,7 @@
     const methodLabels = {
       cod: "COD",
       vnpay: "VNPAY",
+      sepay: "VietQR",
     };
 
     const steps = [
@@ -2092,6 +2118,7 @@
 
           </div>
 
+          ${order.payment_method === "sepay" && order.payment_status === "unpaid" && order.status !== "cancelled" ? `<p><a class="button button-dark" href="payment.html?id=${Number(order.id)}">Thanh toán VietQR</a></p>` : ""}
           <section class="panel customer-order-items">
 
             <h2>Sản phẩm đã đặt</h2>
@@ -2836,7 +2863,15 @@
   }
 
   function checkout() {
-    if (!cartLines().length) {
+    if (selectiveCheckout && (!cartSelection.size || [...cartSelection].some(id =>
+      !cartData.items.some(i => i.id === id && i.in_stock)))) {
+      content.innerHTML = '<div class="empty-panel">Lựa chọn không còn hợp lệ hoặc chưa có sản phẩm được chọn. <a href="cart.html">Vui lòng kiểm tra lại giỏ hàng.</a></div>';
+      return;
+    }
+    const orderLines = checkoutLines();
+    const expectedItems = orderLines.map(i => ({ id: i.itemId, quantity: i.qty, price: i.unitPrice }));
+    let submitting = false;
+    if (!orderLines.length) {
       content.innerHTML =
         '<div class="empty-panel">Giỏ hàng của bạn đang trống. <a href="products.html">Tiếp tục mua sắm</a></div>';
       return;
@@ -2893,10 +2928,10 @@
 
             <select id="payment-method">
               <option value="cod">Thanh toán khi nhận hàng (COD)</option>
-              <option value="vnpay" disabled>VNPAY · Chưa khả dụng</option>
+              <option value="sepay" disabled>VietQR · Chưa khả dụng</option>
             </select>
 
-            <small id="vnpay-status" class="mini-note">
+            <small id="sepay-status" class="mini-note">
               Đang kiểm tra phương thức thanh toán...
             </small>
           </div>
@@ -2910,7 +2945,7 @@
       <aside class="summary-card">
         <h2>Tóm tắt đơn hàng</h2>
 
-        ${cartLines()
+        ${orderLines
           .map(
             ({ p, qty, lineTotal }) => `
           <div class="checkout-item">
@@ -2963,7 +2998,7 @@
     </div>`;
 
     let couponCode = null;
-    let vnpayReady = false;
+    let sepayReady = false;
     let couponAmounts = null,
       shippingCost = 0,
       couponRevision = 0,
@@ -3031,7 +3066,7 @@
       output.textContent = "Đang kiểm tra mã…";
 
       try {
-        const result = await LUMIERE_API.validateCoupon(code);
+        const result = await LUMIERE_API.validateCoupon(code, selectiveCheckout ? [...cartSelection] : undefined);
 
         if (
           revision !== couponRevision ||
@@ -3070,17 +3105,17 @@
       .then((methods) => {
         if (!$("#checkout-form")) return;
 
-        const vnpay = $('#payment-method option[value="vnpay"]');
+        const sepay = $('#payment-method option[value="sepay"]');
 
-        vnpayReady = methods.vnpay?.enabled === true;
-        vnpay.disabled = !vnpayReady;
+        sepayReady = methods.sepay?.enabled === true;
+        sepay.disabled = !sepayReady;
 
-        vnpay.textContent = vnpayReady
-          ? "VNPAY Sandbox"
-          : "VNPAY · Chưa khả dụng";
+        sepay.textContent = sepayReady
+          ? "Chuyển khoản ngân hàng – VietQR"
+          : "VietQR · Chưa khả dụng";
 
-        $("#vnpay-status").textContent =
-          methods.vnpay?.message || "Thanh toán VNPAY chưa khả dụng.";
+        $("#sepay-status").textContent =
+          methods.sepay?.message || "Thanh toán VietQR chưa khả dụng.";
 
         const fee = Number(methods.shipping?.flat_fee_vnd || 0);
         const freeFrom = Number(methods.shipping?.free_from_vnd || 0);
@@ -3101,8 +3136,8 @@
       .catch((error) => {
         if (!$("#checkout-form")) return;
 
-        $("#vnpay-status").textContent =
-          "Không xác định được trạng thái VNPAY: " + error.message;
+        $("#sepay-status").textContent =
+          "Không xác định được trạng thái VietQR: " + error.message;
 
         $("#checkout-shipping").textContent = "Tính khi đặt hàng";
       });
@@ -3126,6 +3161,7 @@
 
     $("#checkout-form").onsubmit = async (event) => {
       event.preventDefault();
+      if (submitting) return;
 
       if (!user || user.role !== "customer") {
         alert("Đăng nhập bằng tài khoản khách hàng để đặt hàng.");
@@ -3133,12 +3169,14 @@
       }
 
       const button = event.currentTarget.querySelector('button[type="submit"]');
+      submitting = true;
       button.disabled = true;
 
       try {
         if (get("coupon-code")) {
           if (!(await applyCoupon())) {
             alert($("#coupon-result").textContent);
+            submitting = false;
             button.disabled = false;
             return;
           }
@@ -3148,10 +3186,17 @@
 
         const method = get("payment-method");
 
-        if (method === "vnpay" && !vnpayReady)
-          throw Error("VNPay Sandbox chưa được cấu hình hợp lệ. Hãy chọn COD.");
+        if (method === "sepay" && !sepayReady)
+          throw Error("VietQR chưa được cấu hình hợp lệ. Hãy chọn COD.");
 
+        const latest = await LUMIERE_API.getCart();
+        const fresh = selectiveCheckout ? latest.items.filter(i => cartSelection.has(i.id)) : latest.items;
+        if (fresh.length !== expectedItems.length || expectedItems.some(expected => {
+          const item = fresh.find(i => i.id === expected.id);
+          return !item || item.in_stock === false || item.quantity !== expected.quantity || Number(item.unit_price_vnd) !== expected.price;
+        })) throw Error("Giỏ hàng, giá hoặc tồn kho đã thay đổi. Vui lòng quay lại giỏ hàng để kiểm tra trước khi đặt đơn.");
         const order = await LUMIERE_API.createOrder({
+          ...(selectiveCheckout ? { cart_item_ids: [...cartSelection] } : {}),
           recipient_name: get("recipient"),
           phone: get("phone"),
           address: get("address") + ", " + get("province"),
@@ -3159,36 +3204,15 @@
           ...(couponCode ? { coupon_code: couponCode } : {}),
         });
 
-        cartData = {
-          items: [],
-          total_quantity: 0,
-          subtotal_vnd: "0.00",
-        };
+        const purchasedIds = new Set(expectedItems.map(i => i.id));
+        cartData.items = cartData.items.filter(i => !purchasedIds.has(i.id));
+        cartData.total_quantity = cartData.items.reduce((sum, i) => sum + i.quantity, 0);
+        cartData.subtotal_vnd = String(cartData.items.reduce((sum, i) => sum + Number(i.line_total_vnd), 0));
+        reconcileSelection();
 
-        if (method === "vnpay") {
-          try {
-            const payment = await LUMIERE_API.startVnpayPayment(order.id);
-            const gateway = new URL(payment.payment_url);
-
-            if (
-              gateway.protocol !== "https:" ||
-              gateway.hostname !== "sandbox.vnpayment.vn"
-            )
-              throw Error("Địa chỉ cổng thanh toán không hợp lệ");
-
-            location.assign(gateway.href);
-            return;
-          } catch (paymentError) {
-            content.innerHTML = `
-            <section class="panel">
-              <h2>Đã tạo đơn hàng, chưa chuyển được sang VNPAY</h2>
-              <p>Mã đơn: <strong>${esc(order.code)}</strong></p>
-              <p class="form-alert error">${esc(paymentError.message)}</p>
-              <p>Không tạo lại đơn hàng. Bạn có thể kiểm tra trạng thái trong lịch sử đơn.</p>
-              <a class="button button-dark" href="orders.html">Xem đơn hàng</a>
-            </section>`;
-            return;
-          }
+        if (method === "sepay") {
+          location.assign("payment.html?id=" + encodeURIComponent(order.id));
+          return;
         }
 
         const heading = document.querySelector(".page-heading h1");
@@ -3255,6 +3279,7 @@
         </section>`;
       } catch (error) {
         alert(error.message);
+        submitting = false;
         button.disabled = false;
       }
     };
@@ -3744,6 +3769,7 @@
     }
   }
   function render() {
+    if (page === "payment") return;
     if (page === "products") catalog();
     else if (page === "search") searchPage();
     else if (page === "product-detail") detail();
@@ -3801,6 +3827,12 @@
     if (user && (page === "cart" || page === "checkout")) {
       try {
         cartData = await LUMIERE_API.getCart();
+        loadSelection();
+        if (page === "cart") {
+          reconcileSelection();
+          try { cartShippingPolicy = (await LUMIERE_API.paymentMethods()).shipping; }
+          catch { /* Checkout will confirm shipping on the server. */ }
+        }
       } catch (error) {
         console.error("Không tải được giỏ hàng:", error);
         content.innerHTML = `<div class="empty-panel">${esc(error.message)}</div>`;

@@ -289,7 +289,8 @@ class CouponTests(payment_tests.PaymentTests):
         statements = []
         original_scalar, original_scalars = Session.scalar, Session.scalars
         def scalar(db, statement, *args, **kwargs):
-            statements.append(str(statement.compile(dialect=postgresql.dialect())))
+            if isinstance(statement, sa.sql.Select):
+                statements.append(str(statement.compile(dialect=postgresql.dialect())))
             return original_scalar(db, statement, *args, **kwargs)
         def scalars(db, statement, *args, **kwargs):
             statements.append(str(statement.compile(dialect=postgresql.dialect())))

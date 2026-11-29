@@ -205,10 +205,10 @@ window.LUMIERE_API = {
       body: JSON.stringify({ is_active: isActive })
     });
   },
-  validateCoupon(code) {
+  validateCoupon(code, cartItemIds) {
     return this.request("/checkout/coupon/validate", {
       method: "POST",
-      body: JSON.stringify({ coupon_code: code })
+      body: JSON.stringify({ coupon_code: code, ...(cartItemIds ? { cart_item_ids: cartItemIds } : {}) })
     });
   },
   wishlist(page = 1, pageSize = 100) {

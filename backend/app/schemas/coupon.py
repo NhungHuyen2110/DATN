@@ -4,6 +4,7 @@ import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_validator, model_validator
+from app.schemas.cart_selection import CartItemIDs
 
 
 def normalize_code(value):
@@ -111,6 +112,7 @@ class CouponPage(BaseModel):
 class CouponValidateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     coupon_code: CouponCode
+    cart_item_ids: CartItemIDs | None = None
 
 
 class CouponValidation(BaseModel):

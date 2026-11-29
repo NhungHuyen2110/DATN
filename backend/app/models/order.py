@@ -1,8 +1,8 @@
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Numeric, String, func
+from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, ForeignKey, Numeric, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -12,12 +12,20 @@ if TYPE_CHECKING:
     from .user import User
 
 
+class OrderCodeCounter(Base):
+    __tablename__ = "order_code_counters"
+    __table_args__ = (CheckConstraint("last_value BETWEEN 1 AND 9999", name="ck_order_code_counter_range"),)
+
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    last_value: Mapped[int] = mapped_column(nullable=False)
+
+
 class Order(Base):
     __tablename__ = "orders"
     __table_args__ = (
         CheckConstraint("status IN ('pending','confirmed','packing','shipping','delivered','cancelled')", name="ck_orders_status"),
         CheckConstraint("payment_status IN ('unpaid','paid','refunded')", name="ck_orders_payment_status"),
-        CheckConstraint("payment_method IN ('cod','vnpay')", name="ck_orders_payment_method"),
+        CheckConstraint("payment_method IN ('cod','vnpay','sepay')", name="ck_orders_payment_method"),
         CheckConstraint("subtotal_vnd >= 0 AND shipping_vnd >= 0 AND discount_vnd >= 0 AND discount_vnd <= subtotal_vnd", name="ck_orders_amounts"),
         CheckConstraint("total_vnd = subtotal_vnd + shipping_vnd - discount_vnd", name="ck_orders_total"),
         CheckConstraint("(status = 'cancelled' AND stock_restored) OR (status <> 'cancelled' AND NOT stock_restored)", name="ck_orders_stock_restored"),

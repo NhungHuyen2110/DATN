@@ -23,6 +23,10 @@ def order_lock(db, order_id):
 
 def cancellation_allowed(db, order):
     payments = db.scalars(select(PaymentTransaction).where(PaymentTransaction.order_id == order.id)).all()
+    for payment in payments:
+        if (payment.provider == "sepay" and payment.status == "pending" and not payment.review_required
+                and aware(payment.expires_at) <= datetime.now(timezone.utc)):
+            payment.status = "failed"
     if any(p.status != "failed" or p.review_required for p in payments):
         raise HTTPException(status_code=409, detail="Giao dịch chưa rõ hoặc đã thanh toán; cần đối soát trước khi hủy")
 

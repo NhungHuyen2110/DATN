@@ -10,6 +10,8 @@ from app.schemas.payment import CODConfirmation, PaymentResponse, PaymentURLResp
 from app.services import payments as service
 from app.services.payment_providers import VNPaySandbox
 from app.services.shipping import public_shipping_policy
+from app.services import sepay
+from app.schemas.payment import SepayWebhookRequest
 from fastapi import HTTPException
 from fastapi.responses import HTMLResponse
 from html import escape
@@ -17,6 +19,31 @@ from html import escape
 
 router = APIRouter(tags=["Payments"])
 Database = Annotated[Session, Depends(get_db)]
+
+
+@router.get("/orders/{id}/payments/sepay")
+def sepay_status(id: OrderID, user: Annotated[User, Depends(customer)], db: Database):
+    return sepay.session(db, user.id, id)
+
+
+@router.post("/orders/{id}/payments/sepay/retry")
+def sepay_retry(id: OrderID, user: Annotated[User, Depends(customer)], db: Database):
+    return sepay.session(db, user.id, id, "retry")
+
+
+@router.post("/orders/{id}/payments/sepay/cancel")
+def sepay_cancel(id: OrderID, user: Annotated[User, Depends(customer)], db: Database):
+    return sepay.session(db, user.id, id, "cancel")
+
+
+def sepay_authorization(request: Request):
+    return sepay.authenticate(request.headers.get("authorization"))
+
+
+@router.post("/payments/sepay/webhook")
+def sepay_webhook(payload: SepayWebhookRequest, db: Database,
+                  config: Annotated[dict, Depends(sepay_authorization)]):
+    return sepay.webhook(db, payload, config)
 
 @router.get("/checkout/payment-methods")
 def payment_methods():
@@ -26,7 +53,15 @@ def payment_methods():
         enabled = True
     except HTTPException:
         enabled = False
+    try:
+        sepay.configuration()
+        sepay_enabled = True
+    except HTTPException:
+        sepay_enabled = False
     return {"shipping": public_shipping_policy(),
+            "sepay": {"enabled": sepay_enabled, "label": "Chuyển khoản ngân hàng – VietQR",
+                      "message": "Thanh toán bằng mã QR qua ứng dụng ngân hàng. Hệ thống tự động xác nhận sau khi nhận được tiền."
+                      if sepay_enabled else "VietQR chưa được cấu hình. Vui lòng chọn COD."},
             "cod": {"enabled": True, "label": "Thanh toán khi nhận hàng"},
             "vnpay": {"enabled": enabled, "label": "VNPay Sandbox",
                       "message": "Thanh toán VNPay Sandbox đã cấu hình" if enabled

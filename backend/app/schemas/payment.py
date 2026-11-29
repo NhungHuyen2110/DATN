@@ -39,3 +39,17 @@ class PaymentResponse(BaseModel):
 class PaymentURLResponse(BaseModel):
     transaction: PaymentResponse
     payment_url: str
+
+
+class SepayWebhookRequest(BaseModel):
+    id: int = Field(gt=0, le=9223372036854775807, strict=True)
+    gateway: str = Field(min_length=1, max_length=100)
+    transactionDate: str = Field(min_length=1, max_length=40)
+    accountNumber: str = Field(min_length=1, max_length=100)
+    subAccount: str | None = Field(default=None, max_length=100)
+    code: str | None = Field(default=None, max_length=100)
+    content: str = Field(max_length=4000)
+    transferType: str = Field(pattern=r"^(in|out)$")
+    description: str | None = Field(default=None, max_length=4000)
+    transferAmount: Decimal = Field(gt=0, max_digits=38, decimal_places=2, allow_inf_nan=False)
+    referenceCode: str | None = Field(default=None, max_length=100)

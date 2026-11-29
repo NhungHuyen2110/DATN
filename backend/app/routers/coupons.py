@@ -46,4 +46,4 @@ def status(id: OrderID, request: CouponStatus, actor: Admin, db: Database):
 
 @router.post("/checkout/coupon/validate", response_model=CouponValidation)
 def validate(request: CouponValidateRequest, actor: Customer, db: Database):
-    return service.validate_cart(db, actor.id, request.coupon_code)
+    return service.validate_cart(db, actor.id, request.coupon_code, request.cart_item_ids)

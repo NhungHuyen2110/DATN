@@ -243,7 +243,7 @@ class OrderTests(cart_tests.CartTests):
         original_execute = Session._execute_internal
 
         def record(db, statement, *args, **kwargs):
-            if hasattr(statement, "compile"):
+            if isinstance(statement, sa.sql.Select):
                 statements.append(str(statement.compile(dialect=postgresql.dialect())))
             return original_execute(db, statement, *args, **kwargs)
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thanh toán VietQR | LUMIÈRE</title>
+<link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/site.css">
+<script defer src="../assets/js/products.js"></script><script defer src="../assets/js/api.js"></script>
+<script defer src="../assets/js/product-image-map.js"></script><script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/sepay-payment.js"></script></head>
+<body data-page="payment" data-area="shop" data-root="../"><div id="site-shell"></div>
+<main id="page-root" class="container page-main" tabindex="-1">
+<div class="page-heading"><div class="eyebrow">LUMIÈRE FINE JEWELRY</div><h1>Thanh toán VietQR</h1></div>
+<div id="page-content" hidden></div>
+<section class="panel payment-card" id="payment-panel" data-state="loading" aria-busy="true" aria-label="Thông tin thanh toán VietQR">
+<div class="payment-card-header">
+  <div>Mã đơn hàng <strong id="payment-order">—</strong></div>
+  <span id="payment-state" class="payment-badge" role="status" aria-live="polite">Đang tải thông tin thanh toán…</span>
+</div>
+<div id="payment-summary" class="payment-summary">
+  <span id="payment-icon" class="payment-state-icon" aria-hidden="true">◌</span>
+  <h2 id="payment-title">Đang tải thông tin thanh toán…</h2>
+  <p id="payment-message">Vui lòng đợi trong giây lát.</p>
+  <a id="payment-contact" class="payment-contact" href="contact.html" hidden>Liên hệ nhân viên để đối soát</a>
+</div>
+<div id="payment-details" hidden>
+  <div id="payment-transfer" class="payment-transfer" hidden>
+    <div class="payment-qr-column">
+      <h2>Quét mã QR để thanh toán</h2>
+      <div class="payment-timer">Thời gian còn lại <strong id="payment-countdown" role="timer" aria-label="Thời gian thanh toán còn lại">—</strong></div>
+      <div class="payment-qr-frame"><img id="payment-qr" width="280" height="320" alt="Mã VietQR thanh toán đơn hàng" referrerpolicy="no-referrer"></div>
+      <p class="payment-scan-guide">Mở ứng dụng ngân hàng, chọn quét QR và kiểm tra người nhận, số tiền, nội dung trước khi xác nhận. Giữ nguyên nội dung chuyển khoản.</p>
+    </div>
+    <div class="payment-bank-column">
+      <h2>Thông tin chuyển khoản</h2>
+      <dl class="payment-bank-details">
+        <div><dt>Ngân hàng</dt><dd id="payment-bank"></dd></div>
+        <div><dt>Chủ tài khoản</dt><dd id="payment-holder"></dd></div>
+        <div><dt>Số tài khoản</dt><dd><span id="payment-account"></span><button type="button" class="payment-copy" data-copy="account_number"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Sao chép</button></dd></div>
+        <div><dt>Số tiền thanh toán</dt><dd><strong id="payment-amount" class="payment-money"></strong><button type="button" class="payment-copy" data-copy="amount"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Sao chép</button></dd></div>
+        <div><dt>Nội dung chuyển khoản</dt><dd><strong id="payment-content"></strong><button type="button" class="payment-copy" data-copy="transfer_content"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Sao chép</button></dd></div>
+      </dl>
+      <p id="payment-copy-feedback" class="payment-copy-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <dl id="payment-receipt" class="payment-receipt" hidden>
+    <div><dt>Phương thức thanh toán</dt><dd>VietQR</dd></div>
+    <div><dt>Trạng thái</dt><dd id="payment-result-status"></dd></div>
+    <div><dt id="payment-total-label">Số tiền thanh toán</dt><dd id="payment-total" class="payment-money"></dd></div>
+  </dl>
+  <aside id="payment-notice" class="payment-notice" hidden>
+    <strong>Lưu ý thanh toán</strong>
+    <p>Hệ thống kiểm tra trạng thái mỗi 3 giây. Nếu đã chuyển tiền, vui lòng không chuyển thêm. QR vẫn có thể nhận tiền sau khi hết hạn; giao dịch muộn cần nhân viên đối soát.</p>
+  </aside>
+</div>
+<p id="payment-error" class="form-alert error" role="alert"></p>
+<div class="payment-actions">
+  <button type="button" id="payment-cancel" class="button payment-cancel" hidden>Hủy thanh toán</button>
+  <button type="button" id="payment-retry" class="button button-dark" hidden>Thanh toán lại</button>
+  <a id="payment-order-link" class="button button-outline" hidden>Xem chi tiết đơn hàng</a>
+  <a class="button button-dark" href="orders.html">Đơn hàng của tôi</a>
+</div>
+</section></main><div id="site-footer"></div>
+<div class="site-toast" id="site-toast" role="status" aria-live="polite"></div></body></html>

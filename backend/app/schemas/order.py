@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.auth import RegisterRequest
 from app.schemas.coupon import CouponCode
+from app.schemas.cart_selection import CartItemIDs
 
 
 OrderStatus = Literal["pending", "confirmed", "packing", "shipping", "delivered", "cancelled"]
@@ -17,8 +18,9 @@ class CheckoutRequest(BaseModel):
     recipient_name: str = Field(min_length=2, max_length=150)
     phone: str = Field(min_length=10, max_length=20)
     address: str = Field(min_length=5, max_length=1000)
-    payment_method: Literal["cod", "vnpay"] = "cod"
+    payment_method: Literal["cod", "vnpay", "sepay"] = "cod"
     coupon_code: CouponCode | None = None
+    cart_item_ids: CartItemIDs | None = None
 
     @field_validator("recipient_name", "address")
     @classmethod
@@ -64,7 +66,7 @@ class OrderSummary(BaseModel):
     user_id: int
     status: OrderStatus
     payment_status: Literal["unpaid", "paid", "refunded"]
-    payment_method: Literal["cod", "vnpay"]
+    payment_method: Literal["cod", "vnpay", "sepay"]
     subtotal_vnd: Decimal
     shipping_vnd: Decimal
     discount_vnd: Decimal

@@ -2,14 +2,13 @@
 
 from contextlib import contextmanager
 from decimal import Decimal, localcontext
-from uuid import uuid4
 
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import load_only, selectinload
 
-from app.models import Cart, CartItem, Order, OrderItem, Product, User
+from app.models import Order, OrderItem, Product, User
 from app.schemas.order import OrderResponse
 
 
@@ -69,12 +68,8 @@ def serialize_order(db, order):
 def checkout(db, user_id, request):
     with transaction(db):
         lock_user(db, user_id, "customer")  # Same first lock as cart mutations.
-        cart = db.scalar(select(Cart).where(Cart.user_id == user_id))
-        items = [] if cart is None else db.scalars(select(CartItem).where(
-            CartItem.cart_id == cart.id
-        ).order_by(CartItem.product_id).with_for_update()).all()
-        if not items:
-            raise HTTPException(status_code=409, detail="Không thể đặt giỏ hàng rỗng")
+        from app.services.cart_selection import selected_items
+        items = selected_items(db, user_id, request.cart_item_ids)
         products = lock_products(db, [item.product_id for item in items])
         snapshots = []
         with localcontext() as context:
@@ -100,8 +95,9 @@ def checkout(db, user_id, request):
         from app.services.shipping import calculate_shipping
         shipping_cost = calculate_shipping(subtotal)
         total += shipping_cost
+        from app.services.order_codes import next_order_code
         order = Order(
-            code="LM" + uuid4().hex.upper(), user_id=user_id,
+            code=next_order_code(db), user_id=user_id,
             recipient_name=request.recipient_name, phone=request.phone, address=request.address,
             status="pending", payment_status="unpaid", payment_method=request.payment_method, stock_restored=False,
             subtotal_vnd=subtotal, shipping_vnd=shipping_cost, discount_vnd=discount,
@@ -112,6 +108,11 @@ def checkout(db, user_id, request):
         if request.payment_method == "vnpay":
             from app.services.payment_providers import get_provider
             get_provider().amount_units(total)
+        if request.payment_method == "sepay":
+            from app.services.sepay import create_session
+            db.add(order)
+            db.flush()
+            create_session(db, order)
         db.add(order)
         if coupon is not None:
             from app.services.coupons import record_usage
@@ -133,6 +134,9 @@ def change_status(db, admin_id, order_id, new_status, *, allow_staff=False):
         if new_status != order.status:
             if new_status not in TRANSITIONS[order.status]:
                 raise HTTPException(status_code=409, detail="Chuyển trạng thái đơn hàng không hợp lệ")
+            if (order.payment_method == "sepay" and order.payment_status != "paid"
+                    and new_status in {"confirmed", "packing", "shipping", "delivered"}):
+                raise HTTPException(status_code=409, detail="Đơn VietQR chưa được xác nhận thanh toán")
             if new_status == "cancelled":
                 if order.payment_status != "unpaid" or order.stock_restored:
                     raise HTTPException(status_code=409, detail="Không thể tự động hủy hoặc hoàn kho đơn này")
