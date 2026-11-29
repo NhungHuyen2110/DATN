@@ -750,8 +750,9 @@ body:is([data-page="products"],[data-page="search"]) .filter-panel h2{font-famil
 /* =========================================
    CUSTOMER - PRODUCT DETAIL
    ========================================= */
-body[data-page="product-detail"] .two-col{grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding-top:32px;}
-body[data-page="product-detail"] .detail-photo{height:auto;aspect-ratio:1 / 1;object-fit:cover;border-radius:16px;border:1px solid var(--line);}
+body[data-page="product-detail"] #page-content > .two-col{grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:36px;align-items:start;padding-top:32px;}
+body[data-page="product-detail"] #page-content > .two-col > div:first-child{width:100%;max-width:560px;justify-self:center;}
+body[data-page="product-detail"] .detail-photo{width:100%;max-width:560px;height:auto;aspect-ratio:1 / 1;object-fit:contain;border-radius:16px;border:1px solid var(--line);}
 body[data-page="product-detail"] .product-title{font-family:var(--sans);font-size:clamp(26px, 3vw, 36px);font-weight:600;line-height:1.4;margin:12px 0 18px;}
 body[data-page="product-detail"] .eyebrow{font-size:12px;letter-spacing:.16em;}
 body[data-page="product-detail"] .price{font-weight:600;}
@@ -790,11 +791,11 @@ body[data-page="product-detail"] .reco-title{font-size:26px;font-weight:600;}
 #review-form .review-actions button{border-radius:8px;}
 /* Responsive */
 @media (max-width: 900px) {
-  body[data-page="product-detail"] .two-col{gap:24px;}
+  body[data-page="product-detail"] #page-content > .two-col{gap:32px;}
   #ai-reco-grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
 }
 @media (max-width: 760px) {
-  body[data-page="product-detail"] .two-col{grid-template-columns:1fr;padding-top:16px;}
+  body[data-page="product-detail"] #page-content > .two-col{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:16px;}
   #product-reviews-panel{padding:18px;}
 }
 @media (max-width: 380px) {
@@ -3012,3 +3013,146 @@ body[data-area="shop"]
     }
 }
 
+/* Final consistency pass: content components only. Protected shells, product management,
+   Quick Add, product photos, payment, contact and policies retain their existing rules. */
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root .page-heading h1 {
+  font-size: clamp(28px, 2.4vw, 32px); font-weight: 500; line-height: 1.3;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root :is(.panel,.summary-card) h2 {
+  font-size: 24px; font-weight: 500; line-height: 1.4;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root .auth-form h2 {
+  font-size: 32px; font-weight: 500; line-height: 1.3;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root :is(.field label,.field > span) {
+  font-size: 14px; font-weight: 500; line-height: 1.5;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root :is(.field input:not([type="checkbox"]):not([type="radio"]),.field select,.field textarea) {
+  min-width: 0; min-height: 44px; padding: 10px 12px; border-radius: var(--radius-input); line-height: 1.5;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root :is(.button,.button-sm) {
+  min-height: 40px; padding: 9px 16px; font-size: 14px; font-weight: 500; line-height: 1.5; border-radius: var(--radius-sm); text-align: center;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root :is(.summary-line,.list-row .price) {
+  font-size: 15px; line-height: 1.6; font-variant-numeric: tabular-nums;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root .summary-line.total {
+  font-size: 18px; font-weight: 600;
+}
+
+body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root :is(.data-table th,.data-table td) {
+  line-height: 1.6; vertical-align: middle;
+}
+
+body[data-page="products"] #page-root.catalog-page :is(.catalog-filter-group summary,.catalog-category-option,.catalog-sort,.catalog-sort select,#result-count) {
+  font-size: 14px; line-height: 1.5;
+}
+
+body[data-page="products"] #page-root.catalog-page :is(.catalog-filter-body .field label,.catalog-filter-note,#catalog-page-info) {
+  font-size: 13px; line-height: 1.6;
+}
+
+body[data-page="products"] #page-root.catalog-page #catalog-results .catalog-card .meta small {
+  font-size: 12px; line-height: 1.6;
+}
+
+body[data-page="products"] #page-root.catalog-page #catalog-results .catalog-card .meta h3 {
+  font-size: 14px; line-height: 1.6;
+}
+
+body[data-page="products"] #page-root.catalog-page #catalog-results .catalog-card .meta strong {
+  font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums;
+}
+
+body[data-page="products"] #page-root.catalog-page :is(#catalog-prev,#catalog-next) {
+  font-size: 14px; line-height: 1.5; min-height: 42px;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console > h2:not(:where(dialog, dialog *)) {
+  font-size: 28px; font-weight: 600; line-height: 1.35;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console h3:not(:where(dialog, dialog *)) {
+  font-size: 20px; font-weight: 600; line-height: 1.5;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console .data-table th:not(:where(dialog, dialog *)) {
+  font-size: 14px; font-weight: 600; line-height: 1.5; vertical-align: middle;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console .data-table td:not(:where(dialog, dialog *)) {
+  font-size: 15px; line-height: 1.65; vertical-align: middle;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console .data-table small:not(:where(dialog, dialog *)) {
+  font-size: 13px; line-height: 1.6;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.order-code,.order-recipient):not(:where(dialog, dialog *)) {
+  font-size: 14px; line-height: 1.6;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.order-secondary,.mini-note):not(:where(dialog, dialog *)) {
+  font-size: 13px; line-height: 1.65;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.order-total,.customer-spent,.coupon-value):not(:where(dialog, dialog *)) {
+  font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.button,.button-sm,.ap-pager button):not(:where(dialog, dialog *)) {
+  font-size: 14px; font-weight: 500; line-height: 1.5; min-height: 36px; padding: 8px 12px; border-radius: var(--radius-sm);
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console .ap-pager:not(:where(dialog, dialog *)) {
+  font-size: 13px; gap: 12px;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console .ap-page-actions:not(:where(dialog, dialog *)) {
+  flex-wrap: wrap;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.management-orders-toolbar,.management-customers-toolbar,.inventory-toolbar) :is(input,select):not(:where(dialog, dialog *)) {
+  min-width: 0; min-height: 44px; font-size: 14px; line-height: 1.5; border-radius: var(--radius-input);
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.field > span,.field label,.management-orders-toolbar label span,.management-customers-toolbar label span):not(:where(dialog, dialog *)) {
+  font-size: 14px; font-weight: 500; line-height: 1.5;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.order-status-select,.order-payment,.management-customer-status,.management-staff-role,.management-stock-badge,.coupon-state,.lookup-state):not(:where(dialog, dialog *)) {
+  font-size: 14px; font-weight: 500; line-height: 1.5;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console :is(.order-kpi,.analytics-kpi,.lm-kpi) strong:not(:where(dialog, dialog *)) {
+  font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) .stock-dialog:not(.product-edit-dialog) :is(.field input,.field select,.field textarea) {
+  min-width: 0; min-height: 44px; font-size: 15px; line-height: 1.5; border-radius: var(--radius-input);
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) .stock-dialog:not(.product-edit-dialog) .stock-dialog-actions {
+  flex-wrap: wrap;
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) .stock-dialog:not(.product-edit-dialog) .stock-dialog-actions .button {
+  font-size: 14px; font-weight: 500; line-height: 1.5; min-height: 40px; padding: 9px 16px; border-radius: var(--radius-sm);
+}
+
+body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) .stock-dialog:not(.product-edit-dialog) :is(.field input,.field select,.field textarea):focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  body:is([data-page="products"],[data-page="search"],[data-page="wishlist"],[data-page="account"],[data-page="orders"],[data-page="order-detail"],[data-page="cart"],[data-page="checkout"],[data-page="login"],[data-page="register"],[data-page="forgot-password"],[data-page="reset-password"]) #page-root .auth-form h2 { font-size: 28px; }
+  body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console > h2 { font-size: 26px; }
+}
+body[data-page="product-detail"] .product-description{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow-y:auto}

@@ -1,7 +1,7 @@
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, ForeignKey, Integer, Numeric, String
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Integer, Numeric, String, Text, true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -33,6 +33,7 @@ class Product(Base):
     sku: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     barcode: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     category_id: Mapped[int] = mapped_column(
         ForeignKey("categories.id", ondelete="RESTRICT"), nullable=False, index=True
@@ -56,6 +57,7 @@ class Product(Base):
     wholesale_price: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
     cost_price: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
     stock: Mapped[int] = mapped_column(Integer, nullable=False)
+    is_visible: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=true())
 
     category: Mapped["Category"] = relationship("Category", back_populates="products")
     brand: Mapped["Brand"] = relationship("Brand", back_populates="products")

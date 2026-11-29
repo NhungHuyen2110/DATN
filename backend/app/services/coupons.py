@@ -185,6 +185,8 @@ def validate_cart(db, user_id, code, cart_item_ids=None):
             subtotal = Decimal("0.00")
             for item in items:
                 product = products[item.product_id]
+                if not product.is_visible:
+                    raise HTTPException(409, 'Sản phẩm không còn khả dụng.')
                 if item.quantity <= 0 or item.quantity > product.stock:
                     raise HTTPException(status_code=409, detail="Insufficient stock")
                 subtotal += product.sale_price * item.quantity

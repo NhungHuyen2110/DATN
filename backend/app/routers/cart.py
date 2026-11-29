@@ -30,7 +30,7 @@ def cart_response(db, cart):
         return {"id": None, "items": [], "total_quantity": 0, "subtotal_vnd": Decimal("0.00")}
     items = db.scalars(select(CartItem).where(CartItem.cart_id == cart.id).options(
         joinedload(CartItem.product).load_only(
-            Product.id, Product.sku, Product.name, Product.stock, Product.sale_price
+            Product.id, Product.sku, Product.name, Product.stock, Product.sale_price, Product.is_visible
         )
     ).order_by(CartItem.id)).all()
     result = []
@@ -41,12 +41,14 @@ def cart_response(db, cart):
         for item in items:
             product = item.product
             line_total = product.sale_price * item.quantity
-            subtotal += line_total
+            if product.is_visible:
+                subtotal += line_total
             result.append({
                 "id": item.id,
-                "product": {"id": product.id, "sku": product.sku, "name": product.name, "stock": product.stock},
+                "product": {"id": product.id, "sku": product.sku, "name": product.name, "stock": product.stock,
+                            "is_visible": product.is_visible},
                 "quantity": item.quantity, "unit_price_vnd": product.sale_price,
-                "line_total_vnd": line_total, "in_stock": item.quantity <= product.stock,
+                "line_total_vnd": line_total, "in_stock": product.is_visible and item.quantity <= product.stock,
             })
     return {"id": cart.id, "items": result, "total_quantity": sum(i.quantity for i in items), "subtotal_vnd": subtotal}
 
@@ -77,7 +79,7 @@ def mutation(db, user_id):
 
 def locked_product(db, product_id):
     product = db.scalar(select(Product).where(Product.id == product_id).options(
-        load_only(Product.id, Product.sku, Product.name, Product.stock, Product.sale_price)
+        load_only(Product.id, Product.sku, Product.name, Product.stock, Product.sale_price, Product.is_visible)
     ).with_for_update().execution_options(populate_existing=True))
     if product is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy sản phẩm")
@@ -113,6 +115,8 @@ def add_item(request: AddCartItem, user: CurrentUser, db: Database):
         ))
         quantity = request.quantity + (item.quantity if item is not None else 0)
         product = locked_product(db, request.product_id)
+        if not product.is_visible:
+            raise HTTPException(409, 'Sản phẩm không còn khả dụng.')
         check_stock(product, quantity)
         if cart is None:
             cart = Cart(user_id=user.id)
@@ -132,7 +136,11 @@ def update_item(id: ItemID, request: UpdateCartItem, user: CurrentUser, db: Data
     with mutation(db, user.id):
         cart = find_cart(db, user.id)
         item = owned_item(db, cart, id)
-        check_stock(locked_product(db, item.product_id), request.quantity)
+        product = locked_product(db, item.product_id)
+        if not product.is_visible and request.quantity > item.quantity:
+            raise HTTPException(409, 'Sản phẩm không còn khả dụng.')
+        if product.is_visible:
+            check_stock(product, request.quantity)
         item.quantity = request.quantity
         db.flush()
         result = cart_response(db, cart)

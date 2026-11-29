@@ -23,6 +23,7 @@ class ProductResponse(BaseModel):
     barcode: str
     name: str
     category: LookupResponse
+    description: str | None = None
     brand: LookupResponse
     material: LookupResponse
     gemstone: LookupResponse
@@ -30,6 +31,7 @@ class ProductResponse(BaseModel):
     weight: Decimal
     price_vnd: Decimal = Field(validation_alias="sale_price")
     stock: int
+    is_visible: bool = True
     image_url: str | None = None
     verified_attributes: list[PublicVerifiedAttribute] = Field(default_factory=list)
 
@@ -52,6 +54,11 @@ class ProductPage(BaseModel):
     page: int
     page_size: int
     total: int
+
+
+class ProductVisibilityRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    is_visible: bool = Field(strict=True)
 
 
 class StockUpdateRequest(BaseModel):
@@ -82,6 +89,7 @@ class ProductUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     name: str | None = Field(default=None, min_length=1, max_length=255)
+    description: str | None = Field(default=None, max_length=5000, strict=True)
     weight: Decimal | None = Field(default=None, gt=0, max_digits=10, decimal_places=2, allow_inf_nan=False)
     category_id: CatalogID | None = None
     brand_id: CatalogID | None = None
@@ -95,6 +103,13 @@ class ProductUpdateRequest(BaseModel):
     @classmethod
     def trim_name(cls, value):
         return value.strip() if isinstance(value, str) else value
+
+    @field_validator("description")
+    @classmethod
+    def clean_description(cls, value):
+        if value is not None and any(ord(char) < 32 and char not in "\n\r\t" for char in value):
+            raise ValueError("Description contains invalid control characters")
+        return value.strip() if value is not None else value
 
     @model_validator(mode="after")
     def validate_patch(self):

@@ -1,0 +1,168 @@
+LUMIÈRE — ACCEPTANCE DOCKER SAU KHI ĐƯỢC PHÉP SỬA HARNESS VÀ CHẠY LẠI
+Ngày: 29/11/2026, Asia/Bangkok
+Website: http://localhost:18080
+Workspace: D:/LUMIERE-FINAL-TEST
+
+KẾT QUẢ CUỐI
+
+CHƯA hoàn tất toàn bộ acceptance; frontend đã rollback về bản cũ an toàn.
+Đã chạy một lượt ban đầu và đúng hai lần chạy lại được duyệt. Không chạy lượt thứ tư.
+Các lỗi chặn trong lượt này đều thuộc harness, chưa có bằng chứng lỗi chức năng
+tìm ID hoặc lỗi checkout ứng dụng. Không sửa mã runtime ứng dụng để làm test qua.
+
+Lần chạy cuối qua 51 kiểm tra được ghi log (bao gồm cleanup/integrity), rồi dừng ở lỗi
+đọc response body sau khi UI tự chuyển trang VietQR. Không coi đây là phát hành thành
+công đầy đủ. Các mục chưa chạy được liệt kê riêng bên dưới.
+
+RÀ SOÁT TRƯỚC TRIỂN KHAI
+
+- Chuẩn hóa prefix email ở phía harness và email ở helper tạo tài khoản thành
+  strip().lower(); kiểm tra login thực tế và /auth/me của Admin, Staff, Customer.
+  Cả ba role đăng nhập thành công trong cả ba lượt.
+- QA preflight kiểm tra đúng ba role active, email lowercase, prefix duy nhất, ba
+  session, chưa có đơn. Không kích hoạt lại các tài khoản QA lỗi ở lượt trước.
+- Kiểm tra compile harness và các đoạn Python tạo/kiểm tra/dọn QA.
+- Sửa lỗi cleanup tiềm ẩn: change_status trả OrderResponse không có stock_restored;
+  sau hủy đơn, kiểm tra db.get(Order, id).stock_restored thay vì đọc field từ response.
+- Cleanup kiểm tra chủ sở hữu user/product, SKU/prefix, chỉ cho phép đơn unpaid ở
+  pending/cancelled và chặn đơn chứa sản phẩm ngoài danh sách QA.
+- Kiểm tra helper debounce: chờ GET /admin/products đúng q, HTTP 200, total/IDs rồi
+  chờ aria-busy=false và DOM/count đã render; không chờ nút có sẵn hoặc sleep cố định.
+- Kiểm chứng checksum backend/AI/migration giữ nguyên payload đã triển khai. Không
+  chạy lại full backend suite vì mã backend không thay đổi trong lượt này.
+
+SAO LƯU VÀ PHẠM VI TRIỂN KHAI
+
+Mỗi lượt có snapshot dữ liệu chỉ đọc, bản sao sáu file runtime, staged payload và
+manifest SHA-256 riêng. Chỉ sáu file sau được ghi bằng docker cp:
+assets/js/backend-console.js
+assets/js/site.js
+assets/js/product-editor.js
+assets/js/product-management.js
+assets/css/product-management.css
+pages/admin/products.html
+
+Không ghi file backend/AI, không chạy lại migration 0013, không start/restart/up,
+rebuild, prune, reset/restore database hoặc xóa dữ liệu có sẵn. Rollback cũng chỉ
+docker cp chính sáu bản sao frontend và kiểm tra checksum.
+
+BA LƯỢT THỰC TẾ VÀ NGUYÊN NHÂN CHẶN
+
+1. Lượt ban đầu: frontend-20261129T151522Z-4ed0e28c
+   Chưa copy frontend. Đăng nhập ba role và QA preflight đều qua.
+   Harness chờ root #lumiere-ai-widget visible; root không có chiều cao do các phần
+   tử con dùng position:fixed. Chrome thấy root tồn tại nhưng kích thước bằng 0,
+   trong khi ảnh chụp cho thấy nút Tư vấn AI hiển thị bình thường.
+   Sửa harness sang chờ #lumiere-ai-widget .lai-launch tại cả ba vị trí.
+
+2. Chạy lại lần 1: frontend-20261129T151629Z-29de8e0f
+   Đã backup, copy đủ sáu file, checksum runtime đúng; Customer shell/chatbot DOM khớp.
+   Harness so HTTP HTML với byte file gốc nên fail, dù JS/CSS đều khớp.
+   nginx -T xác nhận cấu hình frontend có sẵn:
+   sub_filter '<head>' '<head><script src="/runtime-config.js"></script>';
+   Đã rollback sáu file và kiểm chứng checksum. Sửa expected HTTP HTML theo đúng một
+   phép chèn đã cấu hình; vẫn giữ kiểm tra SHA-256 file runtime nguyên vẹn.
+   Kiểm chứng phép biến đổi này trên bản rollback bằng đọc file + HTTP GET trước lần cuối.
+
+3. Chạy lại lần 2: frontend-20261129T151833Z-4db4361c
+   Qua preflight, copy và checksum; tất cả sáu response HTTP khớp byte dự kiến
+   (HTML bao gồm đúng phép chèn cấu hình). Các acceptance sản phẩm và COD dưới đây qua.
+   Tạo VietQR nhận HTTP 201 và UI tự chuyển sang payment.html. Harness gọi
+   response.json() sau chuyển trang nên Chrome trả:
+   Network.getResponseBody: No resource with given identifier found.
+   Response body is not available for a response that was navigated away from.
+   Cleanup truy vấn theo user QA tìm thấy đơn VietQR #41 và đã hủy an toàn.
+   Đã rollback frontend. Đã hết hai lần chạy lại; không chạy thêm acceptance/deploy.
+
+   Đã sửa cục bộ harness để sau HTTP 201 chờ URL payment.html?id=..., lấy ID rồi đọc
+   GET /api/orders/{id}, tránh phụ thuộc response body đã bị Chrome giải phóng.
+   Mới kiểm tra syntax, CHƯA chạy live bản sửa này; không tuyên bố lỗi đã được E2E xác nhận.
+
+KIỂM THỬ LIVE ĐÃ QUA TRONG LƯỢT CUỐI
+
+- Đăng nhập ba role; QA lowercase/role/session/cleanup scope đúng.
+- Sáu checksum runtime và response HTTP đúng; frontend được nạp thực tế qua Docker.
+- Header/Footer/Sidebar/chatbot Admin DOM khớp trước/sau; Customer Header/Footer/
+  chatbot DOM khớp. Không sửa file UI chatbot hoặc stylesheet/header/sidebar chung.
+- Năm KPI và toàn bộ giá trị khớp /admin/product-statistics.
+- Phân trang server sang trang 2 có mười ID khác trang 1, trở lại trang 1.
+- Tìm tên, ID, SKU, không khớp; gõ nhanh với từ khóa sau cùng là ID; hai hàng QA được
+  thu hẹp đúng. Helper xác nhận response và DOM thay vì xem kết quả stale trước debounce.
+- Kết hợp category/available/price-desc đúng thứ tự; low/out trả rỗng đúng fixture;
+  reset giữ từ khóa; ba tab all/visible/hidden khớp API trước và sau ẩn.
+- Editor giữ draft khi đổi tab, PATCH tên/giá lưu thực tế (110000.00).
+- Upload ảnh rồi thay ảnh qua UI; GET ảnh từ volume trả 200; version URL thay đổi.
+- Dialog ẩn/hiện hoạt động; stock không đổi bởi thao tác visibility; public detail 404
+  và public search không trả hàng ẩn. Hiện lại phục hồi public detail.
+- Customer/Staff/guest bị từ chối thay visibility (403/403/401).
+  Staff API vẫn có toàn catalog gồm hàng ẩn.
+- Backend từ chối thêm/tăng hàng ẩn, checkout riêng hàng ẩn và whole-cart có hàng ẩn.
+- Wishlist giữ hàng ẩn với thông báo không khả dụng và control hiện diện. Chưa click
+  xóa wishlist qua UI; cleanup đã dọn wishlist của đúng tài khoản QA.
+- Giỏ khóa chọn và nút tăng hàng ẩn, giữ chọn sản phẩm còn khả dụng, subtotal đúng.
+- Selective checkout chỉ hiện hàng đã chọn. COD #40 tạo qua UI, chỉ chứa sản phẩm QA B,
+  unpaid; hàng ẩn không chọn vẫn ở lại giỏ.
+- Tạo đơn VietQR #41 qua UI trả 201; audit chỉ đọc sau cleanup xác nhận payment sepay
+  có amount_vnd=110000.00 bằng tổng đơn, chưa thanh toán. Đây chưa phải pass toàn bộ
+  kịch bản UI payment vì harness dừng ngay sau chuyển trang.
+
+QA / KIỂM CHỨNG DỮ LIỆU SAU DỪNG
+
+Chín tài khoản của ba lượt: ID 35..43, đều lowercase, đã vô hiệu hóa, không còn session.
+Không sửa hoặc kích hoạt lại tài khoản QA cũ ID 32..34.
+Hai sản phẩm QA mới được giữ để lưu dấu vết:
+2107335674 và 2107335675, đều is_visible=false, stock=12.
+Ảnh QA mới trong volume được giữ; không xóa ảnh/dữ liệu có sẵn.
+
+Hai đơn được giữ, đã hủy qua nghiệp vụ và hoàn kho:
+- #40: COD, cancelled, unpaid, stock_restored=true, total=200000.00.
+- #41: sepay/VietQR, cancelled, unpaid, stock_restored=true, total=110000.00.
+Payment của #41 có status=failed do hủy phiên, amount khớp tổng đơn. Không chuyển tiền,
+không gọi webhook giả vào đơn live; browser chặn request tới nhà cung cấp QR bên ngoài.
+Vì vậy không xác nhận tải/scan ảnh QR của nhà cung cấp hoặc callback thanh toán thật.
+
+Database vẫn lumiere_test_original_data, revision 20261129_0013.
+Catalog cuối: 505 sản phẩm, 4 ẩn = 2 QA cũ + 2 QA mới.
+Fingerprint dữ liệu có sẵn của 23 bảng khớp snapshot trước cả ba lượt, sau khi loại riêng
+đúng các user/product/order/cart/session/wishlist/index-job QA mới theo ID liên quan.
+order_code_counters là ngoại lệ dự kiến do hai đơn QA hợp lệ; không reset counter/sequence.
+Không restore database để xóa dấu vết QA hoặc ghi đè giao dịch mới.
+
+RUNTIME / HEALTH SAU ROLLBACK
+
+- Sáu checksum frontend khớp bản cũ trước copy.
+- File được bảo vệ của frontend/backend, backend/AI/migration payload giữ nguyên.
+- Image ID và StartedAt/running state của toàn bộ container theo dõi không thay đổi.
+- Audit health có một lần HTTP 503; lỗi đầu không ghi tên endpoint nên chưa xác định
+  endpoint/nguyên nhân. Kiểm tra riêng sau đó: /health/live, /api/health/ready,
+  /ai/health/ready đều 200; AI báo semantic_intent_ready=true.
+  Không suy từ readiness ra việc chatbot đã qua E2E; không sửa cấu hình/restart để xử lý.
+- Business API/AI logs từ đầu ba lượt: 0 traceback, 0 dòng ERROR:.
+
+GIỚI HẠN / CHƯA KIỂM THỬ LIVE XONG
+
+- UI VietQR: chi tiết phiên/QR URL, retry, ẩn sau tạo phiên giữ transaction và cancel UI.
+  Việc hủy trong lượt này là cleanup qua nghiệp vụ server, không thay thế test cancel UI.
+- Chatbot Admin/Customer gửi câu hỏi thực tế và kiểm tra recommendation trước/sau ẩn.
+  Mới đối chiếu UI DOM; readiness không xác nhận chất lượng hoặc kết quả tư vấn.
+- AI legacy catalog/recommendation hidden qua HTTP trong lượt phát hành cuối này.
+  Các test offline/read-only trước được giữ riêng, không đổi thành pass live mới.
+- Responsive 1280/1024/820/390/320 và modal trên các độ rộng này: chưa tới bước chạy.
+  1440 là viewport của các bước đã qua; regression sáu viewport offline đã có trước.
+- Lỗi API giả lập/partial upload failure và các regression thanh toán đầy đủ trước đây
+  vẫn là kết quả offline; không tái chạy hoặc nhận thành kiểm thử live lần này.
+
+HỒ SƠ VÀ ĐIỂM DỪNG
+
+.local-tmp/product-visibility-deploy/frontend-acceptance-approved-attempt{1,2,3}.log
+Ba thư mục run liệt kê ở trên: manifest.json, runtime-before/, staged/,
+database-before.json, database-after.json, acceptance.json và ảnh chụp chẩn đoán.
+frontend-approved-final-audit.json: audit tổng hợp checksum, dữ liệu, QA, health/log.
+frontend_harness_precheck.py: rà soát chỉ đọc và kiểm tra phép chèn HTML có cấu hình.
+frontend_approved_final_audit.py: audit chỉ đọc, không triển khai/test thêm.
+frontend_acceptance.py: harness được sửa cục bộ cho lỗi response sau navigation.
+prepare_frontend_acceptance.py: generator cũ đã đánh dấu lưu trữ và chặn ghi đè harness.
+
+Không sửa mã nguồn ứng dụng, không chạy lại backend suite đầy đủ. Không commit/push,
+reset/clean workspace. Không Quick Add hoặc nhiệm vụ mới.
+Đã dùng hết hai lần chạy lại được phép; dừng ở frontend cũ đã xác minh an toàn.

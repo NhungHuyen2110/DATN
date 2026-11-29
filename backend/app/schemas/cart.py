@@ -25,6 +25,7 @@ class CartProduct(BaseModel):
     sku: str
     name: str
     stock: int
+    is_visible: bool = True
 
 
 class CartItemResponse(BaseModel):

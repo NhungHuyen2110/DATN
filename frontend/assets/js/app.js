@@ -96,6 +96,7 @@ function card(p) {
                onerror="this.style.opacity='.2'">
         </a>
 
+        ${window.LUMIERE_QUICK_ADD.button(p, homeUser)}
       </div>
 
       <div class="product-info">
@@ -364,8 +365,23 @@ async function changeHomeCart(id, action) {
 }
 // Sự kiện ủy quyền: các thẻ sinh động trong grid và drawer.
 document.addEventListener("click", (e) => {
-  const target = e.target.closest("[data-action]");
+  const target = e.target.closest("[data-action], [data-quick-add]");
   if (!target) return;
+  if (target.dataset.quickAdd) {
+    const p = getProduct(target.dataset.quickAdd);
+    const quick = window.LUMIERE_QUICK_ADD;
+    if (target.disabled || !quick.available(p) || (homeUser && homeUser.role !== 'customer')) return;
+    if (!homeUser) {
+      location.href = './pages/login.html';
+      return;
+    }
+    if (quick.requiresSelection(p)) {
+      location.href = `./pages/product-detail.html?id=${encodeURIComponent(p.id)}`;
+      return;
+    }
+    quick.run(p.id, () => addToCart(p.id, 1));
+    return;
+  }
   const id = Number(target.dataset.id);
   const action = target.dataset.action;
   if (action === "add") addToCart(id);

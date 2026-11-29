@@ -50,8 +50,8 @@
       cartData.items.some(i => i.id === id && i.in_stock)));
     storeSelection();
   }
-  const selectedLines = () => cartLines().filter(i => cartSelection.has(i.itemId));
-  const checkoutLines = () => selectiveCheckout ? selectedLines() : cartLines();
+  const selectedLines = () => cartLines().filter(i => i.available && cartSelection.has(i.itemId));
+  const checkoutLines = () => selectiveCheckout ? selectedLines() : cartLines().filter(i => i.p.is_visible !== false);
   const favorites = () => read(FAV, []);
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const product = (id) => P.find((p) => p.id === Number(id));
@@ -776,6 +776,7 @@
           </svg>
 
         </button>
+        ${page === "products" ? window.LUMIERE_QUICK_ADD.button(p, user) : ""}
       </div>
 
       <div class="meta">
@@ -786,6 +787,7 @@
         </h3>
 
         <strong>${money(p.price)}</strong>
+        ${p.is_visible === false ? '<p role="status">Sản phẩm không còn khả dụng.</p>' : ''}
       </div>
 
     </article>`;
@@ -828,11 +830,42 @@
         "\u0110\u00e3 th\u00eam s\u1ea3n ph\u1ea9m v\u00e0o gi\u1ecf h\u00e0ng",
       );
       if (page === "cart" || page === "checkout") render();
+      return true;
     } catch (error) {
       notify(error.message, true);
     } finally {
       cartBusy = false;
     }
+  }
+  async function quickAdd(button) {
+    const p = product(button.dataset.quickAdd);
+    const quick = window.LUMIERE_QUICK_ADD;
+    if (button.disabled || !quick.available(p) || (user && user.role !== "customer")) return;
+    if (!user) {
+      location.href = root + "pages/login.html";
+      return;
+    }
+    if (quick.requiresSelection(p)) {
+      location.href = `${root}pages/product-detail.html?id=${encodeURIComponent(p.id)}`;
+      return;
+    }
+    await quick.run(p.id, async () => {
+      if (await add(p.id, 1)) {
+        // The shared header currently has an icon only. Keep its markup/design,
+        // expose the current quantity accessibly, and refresh a counter if present.
+        const counter = $("#cart-count");
+        if (counter) {
+          counter.textContent = cartData.total_quantity;
+          counter.hidden = !cartData.total_quantity;
+        }
+        const link = $(`.site-header a[href="${root}pages/cart.html"]`);
+        if (link) {
+          const label = `Giỏ hàng (${cartData.total_quantity} sản phẩm)`;
+          link.setAttribute("aria-label", label);
+          link.title = label;
+        }
+      }
+    });
   }
   async function changeCartItem(itemId, delta, remove = false) {
     if (cartBusy || !user) return;
@@ -894,14 +927,14 @@
   </a>
   <div>
     <h3>${esc(p.name)}</h3>
-    <p>${esc(p.material)} &middot; ${money(unitPrice)}</p>${available ? "" : '<p role="status">Số lượng vượt tồn kho. Vui lòng điều chỉnh.</p>'}
+    <p>${esc(p.material)} &middot; ${money(unitPrice)}</p>${p.is_visible === false ? '<p role="status">Sản phẩm không còn khả dụng.</p>' : available ? "" : '<p role="status">Số lượng vượt tồn kho. Vui lòng điều chỉnh.</p>'}
     <button data-remove="${itemId}">X&oacute;a s&#7843;n ph&#7849;m</button>
   </div>
   <div>
     <div class="qty-line">
       <button data-dec="${itemId}" aria-label="Gi&#7843;m">&minus;</button>
       <strong>${qty}</strong>
-      <button data-inc="${itemId}" aria-label="Tăng">+</button>
+      <button data-inc="${itemId}" aria-label="Tăng" ${p.is_visible === false ? 'disabled' : ''}>+</button>
     </div>
     <strong class="price">${money(lineTotal)}</strong>
   </div>
@@ -1598,7 +1631,7 @@
       return;
     }
     document.title = p.name + " | LUMIÈRE";
-    content.innerHTML = `<div class="two-col"><div><img class="detail-photo" src="${esc(p.image)}" alt="Ảnh minh họa ${esc(p.category)}"><p class="mini-note">Hình ảnh mang tính chất minh họa.</p></div><section><div class="eyebrow">${esc(p.category)}</div><h2 class="product-title">${esc(p.name)}</h2><div class="price" style="font-size:28px">${money(p.price)}</div><p class="page-subtitle">Khám phá vẻ đẹp tinh tế trong từng chi tiết.</p><dl class="specs"><div><dt>Mã sản phẩm</dt><dd>${p.id}</dd></div><div><dt>Thương hiệu</dt><dd>${esc(p.brand)}</dd></div><div><dt>Chất liệu</dt><dd>${esc(p.material)}</dd></div><div><dt>Đá quý</dt><dd>${esc(p.gem)}</dd></div><div><dt>Bộ sưu tập</dt><dd>${esc(p.collection)}</dd></div><div><dt>Số lượng còn lại</dt><dd>${p.stock}</dd></div></dl><label for="qty">Số lượng</label><div class="qty-line"><button id="qty-minus">−</button><input id="qty" type="number" min="1" max="${p.stock}" value="1"><button id="qty-plus">+</button></div><div class="detail-purchase-actions">
+    content.innerHTML = `<div class="two-col"><div><img class="detail-photo" src="${esc(p.image)}" alt="Ảnh minh họa ${esc(p.category)}"><p class="mini-note">Hình ảnh mang tính chất minh họa.</p></div><section><div class="eyebrow">${esc(p.category)}</div><h2 class="product-title">${esc(p.name)}</h2><div class="price" style="font-size:28px">${money(p.price)}</div><p class="page-subtitle product-description">${esc(p.description?.trim() || "Mô tả sản phẩm đang được cập nhật.")}</p><dl class="specs"><div><dt>Mã sản phẩm</dt><dd>${p.id}</dd></div><div><dt>Thương hiệu</dt><dd>${esc(p.brand)}</dd></div><div><dt>Chất liệu</dt><dd>${esc(p.material)}</dd></div><div><dt>Đá quý</dt><dd>${esc(p.gem)}</dd></div><div><dt>Bộ sưu tập</dt><dd>${esc(p.collection)}</dd></div><div><dt>Số lượng còn lại</dt><dd>${p.stock}</dd></div></dl><label for="qty">Số lượng</label><div class="qty-line"><button id="qty-minus">−</button><input id="qty" type="number" min="1" max="${p.stock}" value="1"><button id="qty-plus">+</button></div><div class="detail-purchase-actions">
 
   <button id="detail-buy"
           type="button"
@@ -3787,7 +3820,9 @@
   document.addEventListener("click", (e) => {
     const button = e.target.closest("button");
     if (!button) return;
-    if (button.dataset.add) {
+    if (button.dataset.quickAdd) {
+      quickAdd(button);
+    } else if (button.dataset.add) {
       add(button.dataset.add);
     } else if (button.dataset.favorite) {
       favorite(button.dataset.favorite);

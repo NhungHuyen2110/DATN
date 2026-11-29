@@ -1,0 +1,66 @@
+LUMI?RE ? PRODUCT DESCRIPTION DEPLOYMENT (LOW RESOURCE MODE)
+Ng?y: 29/11/2026 ? Asia/Bangkok. Tr?ng th?i: HO?N TH?NH.
+
+K?T QU?
+- Migration duy nh?t: 20261129_0013 -> 20261129_0014; th?nh c?ng. Kh?ng ch?y l?i 0013.
+- 500/500 m? t? live kh?p ch?nh x?c k? ho?ch ?? duy?t; 5 s?n ph?m QA gi? nguy?n, description v?n NULL.
+- Dry-run tr??c apply gi?ng ho?n to?n plan; sau apply: total=505, preserved=500, needs_update=0, excluded=5.
+- 0 job / 0 generation indexing m?i. Queue tr??c/sau: pending=14, done=491; fingerprint to?n b?ng outbox kh?ng ??i.
+- D?ng PRODUCT_INDEX_SYNC_ENABLED=false ch? trong ti?n tr?nh docker exec ch?y script hi?n h?u. Business API v?n true.
+- Kh?ng s?a hook, kh?ng SQL tr?c ti?p ?? c?p nh?t description, kh?ng thay c?u h?nh indexing to?n h? th?ng.
+- Ch?a th?y container/ti?n tr?nh worker ho?t ??ng; kh?ng b?t worker ho?c x? l? 14 job t?n ??ng.
+
+SAO L?U / AN TO?N
+- PostgreSQL custom dump: 118,642 bytes; pg_restore --list, SHA-256 local/container v? restore th?c s? ??u ??t.
+- SHA-256 dump: 15268e0413f6f391f5586c024e8a5aec60555980ec885a432b4c5acae29081db
+- Database restore gi? l?i: pd_restore_20261129_7b55b185; d?ng c?ng container PostgreSQL hi?n h?u, kh?ng th?m container.
+- Restore kh?p to?n b? fingerprint b?ng; migration 0014 v? apply b?ng c? ri?ng ti?n tr?nh ?? di?n t?p th?nh c?ng tr?n b?n sao.
+- Fingerprint to?n b? b?ng nghi?p v? v? m?i c?t s?n ph?m ngo?i description ???c b?o to?n.
+- Ch? sao l?u c?c file runtime c?n thay; kh?ng sao ch?p workspace/image. Checksum tr??c/sau trong manifest.
+- Backup, checksum, runtime-before, plan, dry-run v? recovery journal: D:\LUMIERE-FINAL-TEST\.local-tmp\product-description-deploy\20261129-7b55b185
+- live-recovery-journal.json ???c fsync tr??c flush/commit; manifest v? ??i chi?u DB x?c nh?n commit th?nh c?ng.
+- Kh?ng ghi l?i 500 n?i dung m?i, kh?ng g?i AI API, kh?ng ch?nh ngu?n nghi?p v?, kh?ng commit/push; thay ??i ch?a commit ???c gi? nguy?n.
+
+FILE RUNTIME ?? TRI?N KHAI
+Backend: /srv/backend/
+  app/models/product.py
+  app/schemas/catalog.py
+  app/routers/catalog.py
+  app/import_catalog.py
+  alembic/versions/20261129_0014_product_description.py
+Frontend: /usr/share/nginx/html/ (??ng 5 file)
+  assets/js/product-editor.js
+  assets/js/products.js
+  assets/js/site.js
+  assets/css/product-editor.css
+  assets/css/site.css
+- Script hi?n h?u, plan v? CSV ??nh danh ch? copy v?o th? m?c /tmp/lumiere-pd-* ph?c v? tri?n khai, kh?ng seed/import catalog.
+- File h? tr? tri?n khai/ki?m ch?ng m?i ch? n?m trong .local-tmp/product-description-deploy/.
+
+KI?M TH? T?P TRUNG
+- PASS: migration PostgreSQL tr?n restore v? live, b?o to?n d? li?u, backend startup/log kh?ng l?i, live/ready ??u HTTP 200.
+- PASS: ??ng 500 n?i dung ???c duy?t, 5 QA kh?ng ??i, kh?ng ??i ID/SKU/gi?/t?n kho/?nh ho?c c?t kh?c.
+- PASS tr?n PostgreSQL restore v?i code runtime ?? tri?n khai: Admin s?a/l?u/??c l?i/kh?i ph?c description qua ASGI HTTP th?t.
+- PASS: ch?a ??ng nh?p 401; Staff/Customer 403; 8 gi? tr? sai ki?u/null/?? d?i/control tr? 422.
+- C?c session ki?m th? ch? n?m trong b?n sao, ?? thu h?i; 0 t?i kho?n/??n h?ng/giao d?ch m?i.
+- PASS tr?n frontend live b?ng m?t trang Chrome: GET API v? trang chi ti?t kh?p plan, desktop 1440px/mobile 390px, kh?ng tr?n ngang.
+- T?n d?ng k?t qu? tr??c: 16 backend tests + 38 subtests; 2 nh?m browser mock Admin/XSS/layout. Kh?ng ch?y l?i to?n suite/acceptance.
+- Kh?ng t?o session Admin tr?n live; thao t?c ghi Admin ???c x?c minh tr?n PostgreSQL restore, public detail ???c x?c minh tr?n live.
+
+T?I NGUY?N TR??C / SAU (snapshot t?i prepare v? sau smoke test)
+- RAM tr?ng: 743.3 -> 762.8 MiB; t?ng RAM: 7.73 GiB.
+- CPU host: 39% -> 17% (gi? tr? t?c th?i).
+- Docker Business API RAM: 186,7 -> 84,27 MiB; CPU: 0,18% -> 0,26%.
+- ? C: tr?ng: 71.137 -> 71.135 GiB.
+- ? D: tr?ng: 54.772 -> 54.770 GiB.
+
+DOCKER CU?I C?NG
+- Gi? nguy?n 12 container, image ID kh?ng ??i; ch? Business API restart ??ng 1 l?n.
+- T?t c? container ?ang ch?y; m?i container c? healthcheck ??u healthy. Qdrant/tunnel/gateway/proxy QA kh?ng c?u h?nh healthcheck.
+- Kh?ng restart AI, Neo4j, Qdrant, PostgreSQL ho?c frontend; kh?ng build/pull/prune/reset/x?a volume.
+- Chi ti?t Docker stats v? tr?ng th?i n?m trong docker-stats-before.txt, docker-stats-after.txt, docker-status-after.txt.
+
+V?N ?? C?N L?I
+- Kh?ng c?n h?ng m?c tri?n khai m? t? ch?a ho?n t?t. RAM v?n h?n ch?; 14 job indexing t?n ??ng c? s?n ???c gi? nguy?n.
+- L?n s?a m? t? th?c s? qua Business API sau n?y v?n theo hook hi?n h?u v? c? th? t?o job; kh?ng th?m b? l?c theo tr??ng trong nhi?m v? n?y.
+- Backup v? database restore ???c gi? ?? kh?i ph?c; kh?ng t? x?a d? li?u.

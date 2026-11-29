@@ -53,7 +53,7 @@ def lock_user(db, user_id, required_role=None):
 def lock_products(db, ids):
     # One canonical order across checkout and cancellation prevents product-lock cycles.
     products = db.scalars(select(Product).where(Product.id.in_(ids)).order_by(Product.id).options(
-        load_only(Product.id, Product.sku, Product.name, Product.sale_price, Product.stock)
+        load_only(Product.id, Product.sku, Product.name, Product.sale_price, Product.stock, Product.is_visible)
     ).with_for_update().execution_options(populate_existing=True)).all()
     if len(products) != len(set(ids)):
         raise HTTPException(status_code=409, detail="Sản phẩm trong giỏ hoặc đơn không còn tồn tại")
@@ -77,6 +77,8 @@ def checkout(db, user_id, request):
             subtotal = Decimal("0.00")
             for item in items:
                 product = products[item.product_id]
+                if not product.is_visible:
+                    raise HTTPException(409, 'Sản phẩm không còn khả dụng.')
                 if item.quantity <= 0 or item.quantity > product.stock:
                     raise HTTPException(status_code=409, detail="Số lượng sản phẩm vượt tồn kho")
                 amount = product.sale_price * item.quantity

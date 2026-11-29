@@ -1,0 +1,210 @@
+LUMIÈRE — ADMIN PRODUCT MANAGEMENT & PRODUCT VISIBILITY
+Ngày: 29/11/2026 (Asia/Bangkok)
+Workspace: D:/LUMIERE-FINAL-TEST
+Trạng thái: Hoàn thành mã nguồn và kiểm thử cục bộ; CHƯA triển khai Docker, CHƯA migration database đang chạy.
+
+PHẠM VI VÀ BASELINE
+
+Git status ban đầu sạch. Baseline toàn bộ source được lưu tại:
+.local-tmp/product-visibility/baseline.zip
+Không reset/clean/checkout ghi đè, không commit/push, không build/prune/reset DB/xóa volume.
+Không thao tác ghi với dữ liệu khách hàng thật hoặc thực hiện thanh toán thật.
+
+FILE TẠO MỚI
+
+backend/alembic/versions/20261129_0013_product_visibility.py
+backend/tests/test_product_visibility.py
+frontend/assets/js/product-management.js
+frontend/assets/css/product-management.css
+scripts/test_product_visibility_browser.py
+AI/tests/test_product_visibility.py
+docs/product-visibility-report-20261129.txt
+
+FILE CHỈNH SỬA
+
+backend/app/models/product.py
+backend/app/schemas/catalog.py
+backend/app/schemas/cart.py
+backend/app/routers/catalog.py
+backend/app/routers/cart.py
+backend/app/services/orders.py
+backend/app/services/coupons.py
+backend/app/import_catalog.py
+backend/tests/test_catalog_api.py
+backend/tests/test_customer_content.py
+backend/tests/test_import_catalog.py
+frontend/pages/admin/products.html
+frontend/assets/js/backend-console.js
+frontend/assets/js/product-editor.js
+frontend/assets/js/site.js
+scripts/test_cart_selection_browser.py
+
+FRONTEND
+
+Trang sản phẩm Admin thực tế được render từ backend-console.js. Bản demo admin-products.js
+không phải luồng nghiệp vụ đang chạy và được giữ nguyên. Nhánh sản phẩm Admin dùng module
+product-management.js; các trang nghiệp vụ khác giữ renderer cũ.
+
+Giữ bốn thẻ thống kê cũ và thêm Đã ẩn. Năm thẻ dùng số liệu toàn catalog từ backend;
+không phụ thuộc trang hoặc bộ lọc. Desktop đủ rộng hiển thị năm thẻ cùng hàng.
+
+Tìm tên/SKU/ID có debounce 250 ms và nút xóa từ khóa. Bộ lọc mặc định thu gọn,
+có danh mục/tồn kho/sắp xếp, số điều kiện đang áp dụng và chỉ báo mở/đóng.
+Đặt lại không xóa từ khóa hoặc đổi tab. Đóng/mở lại giữ giá trị đã áp dụng.
+Ba tab Tất cả/Đang hiển thị/Đã ẩn phối hợp tìm kiếm và bộ lọc. Tất cả truy vấn
+lọc/sắp xếp trước phân trang ở backend. Chuyển điều kiện về trang đầu.
+
+Bảng có sáu cột yêu cầu; ID và SKU chỉ bỏ khỏi bảng, vẫn giữ trong database/API/tìm kiếm.
+Ảnh 56 px dùng object-fit:contain; tên dài được xuống dòng. Hai thao tác Sửa và Ẩn/Hiện
+có icon, accessible label, tooltip; không có xóa sản phẩm hoặc chọn hàng/bulk action.
+Nguyên nhân lệch cũ: .admin-product-name-cell đặt display:flex trực tiếp trên td.
+CSS mới giới hạn body[data-page="admin-products"], trả td về table-cell và dùng .pv-product
+bên trong. Ghi đè flex-direction:column cũ để hai nút thao tác nằm ngang, cùng chiều cao.
+
+Sửa mở hai tab thông tin/hình ảnh trong product-editor.js. Giữ name/price và API cũ,
+không cấp thêm quyền sửa tồn/SKU/danh mục. Chuyển tab không tháo DOM nên giữ bản nháp.
+Quản lý ảnh hiện có chỉ hỗ trợ tải/thay ảnh đại diện, chọn file, xem trước, bỏ file chưa lưu;
+đã tái sử dụng đầy đủ. Không thêm xóa ảnh server, gallery, sắp xếp hoặc API mới.
+Nút Lưu thay đổi gửi thông tin có thay đổi rồi tải ảnh; hai API không phải transaction chung.
+Nếu thông tin thành công nhưng ảnh thất bại, báo rõ phần đã lưu và cho thử lại, không tạo
+thành công giả. Hủy bỏ sau lỗi không hoàn tác thông tin đã lưu. Giá giữ dạng chuỗi để
+không làm mất độ chính xác; phù hợp validation giá không âm/tối đa hai số thập phân ở API.
+
+Ẩn/Hiện có dialog xác nhận, giữ nguyên UI cũ khi API lỗi, chặn submit lặp, hỗ trợ Escape,
+focus và điều hướng tab bằng phím mũi tên/Home/End.
+
+BACKEND / API
+
+Product thêm is_visible boolean NOT NULL, default/server_default true, độc lập stock.
+PATCH /admin/products/{id}/visibility nhận {"is_visible": false hoặc true}, boolean strict.
+Chỉ Admin, có xác thực và kiểm tra role lại trong transaction; khóa hàng Product cùng
+quy ước khóa của checkout. Chỉ cập nhật is_visible; không xóa hoặc đổi trường khác.
+
+GET /admin/products thêm category_id, stock, visibility, sort, giữ q/page/page_size.
+visibility: all/visible/hidden. stock: available/low/out hoặc rỗng.
+sort: default/price-asc/price-desc/name/stock-asc. Thêm tìm ID chính xác, giữ tên và SKU.
+GET /admin/product-statistics trả total/categories/low/out/hidden toàn catalog.
+GET /staff/products cho Staff/Admin đọc catalog gồm sản phẩm ẩn trong nghiệp vụ tồn kho;
+không cấp Staff quyền chỉnh thông tin hoặc ẩn/hiện. Admin detail/edit vẫn truy cập hàng ẩn.
+ProductResponse và CartProduct bổ sung is_visible.
+
+GET /products lọc is_visible=true trước count/phân trang; GET /products/{id} trả 404 nếu ẩn.
+Tên/giá/stock công khai tiếp tục dùng serializers và API ảnh cũ.
+Catalog công khai là nguồn xác thực hiện tại của AI business_catalog, search, recommendation
+và contextual product discussion. Các luồng này đối chiếu live catalog, không dùng catalog
+cache cũ thay cho dữ liệu live. Test xác nhận loại ID retrieval cũ và ID biến mất giữa hai
+lần đọc. Không sửa runtime hoặc giao diện chatbot, Qdrant, graph hay LLM.
+
+Giỏ giữ hàng ẩn, trả is_visible=false và in_stock=false để không thể chọn thanh toán;
+subtotal bỏ hàng ẩn. UI hiển thị không khả dụng, khóa tăng số lượng, vẫn cho xóa.
+Backend chặn thêm/tăng hàng ẩn. Giảm số lượng vẫn được phép.
+Checkout kiểm tra is_visible sau khi khóa Product trong transaction, chỉ kiểm tra đúng
+các dòng đã chọn. Coupon validation cũng từ chối hàng ẩn. Các dòng không chọn được giữ lại.
+Wishlist giữ hàng ẩn và hiển thị không khả dụng; vẫn có thể xóa khỏi wishlist, không thể mua
+qua API giỏ/checkout. Không thay đổi dữ liệu lịch sử đơn hàng hoặc phiên thanh toán.
+
+Không sửa services/payments, sepay, payment_providers, payment webhook/router hay cơ chế
+hoàn kho. Kiểm tra visibility chỉ nằm trong tạo đơn/coupon/cart, không nằm ở hoàn kho hoặc
+thanh toán của đơn đã tạo. Header/Footer/Sidebar và module/CSS chatbot không đổi.
+
+MIGRATION
+
+Revision mới 20261129_0013, cha 20261129_0012.
+Chỉ ALTER TABLE products ADD COLUMN is_visible BOOLEAN DEFAULT true NOT NULL.
+Không đổi ID/SKU, không seed/drop/recreate/reset, sản phẩm cũ tiếp tục hiển thị.
+Test DDL PostgreSQL offline và áp dụng lên SQLite :memory: có hàng legacy, xác nhận hàng
+cũ không đổi và hàng mới có default true. Import CSV vẫn giữ contract nguồn cũ và bỏ qua
+cột runtime is_visible khi kiểm tra model; import lại không ghi đè trạng thái Admin đặt.
+Downgrade chủ động từ chối drop cột để bảo toàn các quyết định ẩn/hiện.
+
+KIỂM THỬ THỰC TẾ
+
+1. scripts/run_backend_tests.py: 1340 passed, 1378 subtests passed, 19 cảnh báo deprecation,
+   không có lỗi. Đây là full suite tại thời điểm trước khi thêm class payment visibility
+   cuối cùng. Guard chặn PostgreSQL/network/file DB, chỉ cho SQLite trong bộ nhớ.
+   Log: .local-tmp/product-visibility/backend-full-tests.txt
+2. Nhóm regression liên quan: 486 passed, 807 subtests passed.
+   Log: .local-tmp/product-visibility/backend-tests.txt
+3. Test bổ sung phiên VietQR đã tạo trước khi ẩn: 1 passed. Snapshot payment giữ nguyên;
+   webhook giả lập vẫn thành công và không làm sai tồn kho.
+   Log: .local-tmp/product-visibility/payment-visibility-tests.txt
+4. AI visibility: 3 passed; public recommendation: 3 passed. Mô phỏng nguồn truy xuất cũ,
+   catalog mới không còn ID và nguồn recommendation bị ẩn. Không gọi LLM/model/network.
+   Log JSON: .local-tmp/product-visibility/ai-tests.json và ai-recommendation-tests.json
+5. Chrome headless thực, API giả lập: năm KPI, tìm SKU, kết hợp bộ lọc/tab/phân trang,
+   mở/đóng/reset/apply, hàng rỗng, lỗi danh sách/thử lại, hide/show và lỗi API, sửa name/price,
+   giữ bản nháp khi đổi tab, upload ảnh, lỗi một phần và thử lại, bàn phím, modal.
+   Đối chiếu Header/Footer/Sidebar/HTML chatbot trước/sau. Bỏ qua thuộc tính style rỗng
+   Chrome tự thêm vào input khi so sánh HTML; nội dung và chức năng chatbot giữ nguyên.
+   Log: .local-tmp/product-visibility/browser-tests.txt
+6. Browser regression selective checkout: chọn dòng, số lượng, xóa, tài khoản, tổng tiền,
+   COD, VietQR giả lập, stale/failure/duplicate submit, và hàng ẩn không chọn/tăng được nhưng
+   vẫn xóa được, giữ lựa chọn sản phẩm khác. Log: cart-browser-tests.txt cùng thư mục.
+7. Responsive Chrome: 1440, 1280, 1024, 820, 390, 320 px; không tràn viewport. Kiểm tra bảng
+   dùng table-cell và đường đáy ô bằng nhau; hai nút cùng trục dọc/cùng chiều cao.
+8. Node --check cho bốn file JS runtime chỉnh sửa/tạo mới và git diff --check không lỗi.
+
+ẢNH QA (DỮ LIỆU/API GIẢ LẬP)
+
+.local-tmp/product-visibility/before-1440.png
+.local-tmp/product-visibility/after-1440.png
+.local-tmp/product-visibility/responsive-{1440,1280,1024,820,390,320}.png
+.local-tmp/product-visibility/editor-{1440,1280,1024,820,390,320}.png
+Ảnh minh họa sản phẩm dùng ảnh fixture nội bộ, không tải ảnh ngoài mạng khi test.
+
+GIỚI HẠN / CHƯA KIỂM THỬ
+
+Chưa chạy migration trên PostgreSQL test riêng hoặc database Docker thực tế; mới kiểm tra
+DDL PostgreSQL offline và migration SQLite. Chưa test cạnh tranh hai transaction thật trên
+PostgreSQL; mã nguồn dùng khóa hàng thống nhất nhưng SQLite không mô phỏng khóa hàng đó.
+Chưa chạy E2E tích hợp bản code mới với database/runtime Docker thật, vì chưa được triển khai.
+Chưa thực hiện giao dịch thật, gọi webhook SePay thực, kiểm tra độ chính xác tư vấn LLM thực,
+hoặc chạy Qdrant/Neo4j live. Browser kiểm thử API giả lập; backend test dùng app/DB fixture.
+Wishlist đã test API giữ/xóa hàng ẩn; chưa có kịch bản browser riêng cho wishlist ẩn.
+Hai API lưu thông tin và ảnh độc lập; lỗi một phần được báo rõ, không có rollback ảnh chung.
+
+PHƯƠNG ÁN TRIỂN KHAI — CHƯA THỰC HIỆN, CHỜ NGƯỜI DÙNG QUYẾT ĐỊNH
+
+Đã đọc docker inspect và ls runtime, không thay đổi container:
+- lumiere-rebuild-test-frontend-1: /usr/share/nginx/html/assets và /usr/share/nginx/html/pages.
+- lumiere-rebuild-test-business-api-1: working directory /srv/backend,
+  app ở /srv/backend/app, migration ở /srv/backend/alembic, volume ảnh /srv/product-uploads.
+
+Trước triển khai cần chụp bản sao đúng các file runtime sẽ thay và ghi manifest checksum;
+không giả định runtime giống HEAD. Backup PostgreSQL bằng pg_dump định dạng custom sau khi
+xác định đúng container/database, không ghi credentials vào log; kiểm tra archive pg_restore -l
+và ưu tiên restore thử trên database test riêng. Sao lưu cả schema/alembic_version và dữ liệu
+liên quan; migration cần cửa sổ bảo trì/lock timeout thích hợp.
+
+Thứ tự đề xuất sau khi được phép:
+1. Copy duy nhất migration 0013 vào backend và áp dụng alembic upgrade 20261129_0013;
+   kiểm tra current revision/count/ID/SKU/stock/giá trước và sau; không seed hoặc reset.
+   Migration cộng cột tương thích backend cũ, nên thực hiện trước khi nạp model mới.
+2. docker cp các file backend runtime đã liệt kê ở trên vào đường dẫn tương ứng /srv/backend.
+   Không copy tests, .env, data hoặc toàn workspace. Restart duy nhất business-api một lần
+   sau khi model/schema/router/services đã copy đủ và migration thành công.
+3. Smoke test health, public/admin visibility và selective checkout bằng tài khoản test,
+   không dùng dữ liệu khách hàng thật; chỉ publish frontend sau khi API đã sẵn sàng.
+4. docker cp backend-console.js, site.js, product-editor.js, product-management.js vào
+   /usr/share/nginx/html/assets/js/; product-management.css vào assets/css/;
+   pages/admin/products.html vào pages/admin/. Static nginx không cần rebuild/restart.
+5. Refresh cache trình duyệt để nạp module mới; kiểm tra lại six viewport và thanh toán
+   giả lập. AI đọc live Business API nên không cần rebuild hoặc restart AI chỉ vì thay đổi này.
+
+Không có lệnh triển khai nào đã được chạy; các lệnh Docker duy nhất là inspect/ls chỉ đọc.
+
+ROLLBACK
+
+Trước triển khai: source baseline.zip là mốc khôi phục riêng nhiệm vụ; chỉ đối chiếu/khôi phục
+những file trong danh sách thay đổi nếu người dùng yêu cầu, không extract đè toàn workspace
+và không ghi đè thay đổi mới phát sinh của người dùng.
+
+Sau triển khai: ưu tiên rollback frontend từ bản sao runtime đã chụp. Nếu cần rollback backend,
+phải giữ maintenance cho các đường bán hàng khi đã có sản phẩm ẩn: backend cũ không áp dụng
+visibility và có thể làm các sản phẩm đó xuất hiện lại. Duy trì guard visibility hoặc chỉ mở
+lại lưu lượng khi phiên bản sửa đã sẵn sàng; không tự đặt lại is_visible=true.
+Giữ cột is_visible và dữ liệu trạng thái khi rollback ứng dụng; không chạy downgrade/drop cột.
+Không restore cả database cũ trên database đang nhận đơn mới: sẽ mất giao dịch phát sinh.
+Backup DB dành cho khôi phục có kiểm soát khi có sự cố dữ liệu, không phải bước rollback mặc định.
+
+Dừng tại báo cáo này để người dùng kiểm tra và quyết định triển khai.

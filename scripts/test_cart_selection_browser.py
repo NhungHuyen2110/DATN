@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 
 def main():
+    legacy_site = '--legacy-site' in sys.argv
     class Quiet(SimpleHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -38,6 +39,9 @@ def main():
 
         def route(r):
             url, method = r.request.url, r.request.method
+            if legacy_site and url.endswith('/assets/js/site.js'):
+                old = ROOT / '.local-tmp/product-visibility-deploy/20261129-cbe0a65853/runtime-before/frontend/assets/js/site.js'
+                return r.fulfill(content_type='text/javascript', body=old.read_bytes())
             if url.endswith("/auth/me"):
                 return r.fulfill(json=dict(id=state["user"], role="customer", full_name="Test Customer", email="test@example.com"))
             if "/products?" in url:
@@ -216,10 +220,29 @@ def main():
         page.goto(base + "/pages/checkout.html")
         page.locator("#checkout-form").wait_for()
         assert page.locator(".checkout-item").count() == 1
+        # Hidden rows remain removable while other selected rows can still checkout.
+        state['items'] = deepcopy(initial)
+        state['items'][0]['product']['is_visible'] = False
+        state['items'][0]['in_stock'] = False
+        page.evaluate('sessionStorage.clear()')
+        visit_cart()
+        assert page.locator('[data-select-item="11"]').is_disabled()
+        if legacy_site:
+            assert page.locator('[data-inc="11"]').is_enabled()
+            assert page.get_by_text('Sản phẩm không còn khả dụng.', exact=True).count() == 0
+            print('CONFIRMED legacy limitation: hidden selection disabled, increase enabled, generic stock message', flush=True)
+        else:
+            assert page.locator('[data-inc="11"]').is_disabled()
+            assert page.get_by_text('Sản phẩm không còn khả dụng.', exact=True).is_visible()
+        assert page.locator('[data-select-item="22"]').is_checked()
+        amount('#cart-subtotal', 200000)
+        page.locator('[data-remove="11"]').click()
+        page.wait_for_function("!document.querySelector('[data-select-item=\"11\"]')")
+        assert [item['id'] for item in state['items']] == [22]
         assert not errors, errors
         browser.close()
     server.shutdown()
-    print("PASS: selection, quantities, deletion, account isolation, summaries, COD, VietQR, stale/failure/duplicate guards, 1440/820/390/320 layouts")
+    print(f"PASS ({'legacy site.js' if legacy_site else 'new site.js'}): selection, quantities, deletion, account isolation, summaries, COD, VietQR, stale/failure/duplicate guards, 1440/820/390/320 layouts")
 
 
 if __name__ == "__main__":

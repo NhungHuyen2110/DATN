@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 from typing import Annotated
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from fastapi.responses import FileResponse
@@ -16,6 +17,7 @@ from app.routers.orders import admin, staff_or_admin
 from app.schemas.catalog import (
     LookupResponse, ProductPage, ProductResponse, StockUpdateRequest, StockResponse,
     ProductUpdateRequest, ProductCreateRequest, ProductImageResponse,
+    ProductVisibilityRequest,
 )
 from app.services import orders as order_service
 from app.services.product_attributes import public_products
@@ -65,10 +67,10 @@ async def upload_product_image(id: Annotated[int, Path(ge=1, le=2147483647)],
 def public_product_query():
     return select(Product).options(
         load_only(
-            Product.id, Product.sku, Product.barcode, Product.name,
+            Product.id, Product.sku, Product.barcode, Product.name, Product.description,
             Product.category_id, Product.brand_id, Product.material_id,
             Product.gemstone_id, Product.collection_id,
-            Product.weight, Product.sale_price, Product.stock,
+            Product.weight, Product.sale_price, Product.stock, Product.is_visible,
         ),
         joinedload(Product.category), joinedload(Product.brand),
         joinedload(Product.material), joinedload(Product.gemstone),
@@ -103,7 +105,7 @@ def list_products(
     if min_price is not None and max_price is not None and min_price > max_price:
         raise HTTPException(status_code=422, detail="min_price không được lớn hơn max_price")
 
-    filters = []
+    filters = [Product.is_visible.is_(True)]
     if q is not None and q.strip():
         # Search literal text; % and _ supplied by clients are not SQL wildcards.
         term = q.strip()
@@ -133,7 +135,7 @@ def list_products(
 
 @router.get("/products/{id}", response_model=ProductResponse)
 def get_product(id: Annotated[int, Path(ge=1, le=2147483647)], db: Database):
-    product = db.scalar(public_product_query().where(Product.id == id))
+    product = db.scalar(public_product_query().where(Product.id == id, Product.is_visible.is_(True)))
     if product is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy sản phẩm")
     return public_products(db, [product])[0]
@@ -146,8 +148,67 @@ def admin_products(
     q: Annotated[str | None, Query(max_length=255)] = None,
     page: Annotated[int, Query(ge=1, le=2147483647)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    category_id: FilterID = None,
+    stock: Literal['', 'available', 'low', 'out'] = '',
+    visibility: Literal['all', 'visible', 'hidden'] = 'all',
+    sort: Literal['default', 'price-asc', 'price-desc', 'name', 'stock-asc'] = 'default',
 ):
-    return list_products(db, q=q, page=page, page_size=page_size)
+    filters = []
+    if q and q.strip():
+        term = q.strip()
+        terms = [Product.name.icontains(term, autoescape=True), Product.sku.icontains(term, autoescape=True)]
+        if term.isascii() and term.isdigit() and len(term) <= 10:
+            terms.append(Product.id == int(term))
+        filters.append(or_(*terms))
+    if category_id is not None:
+        filters.append(Product.category_id == category_id)
+    if visibility != 'all':
+        filters.append(Product.is_visible.is_(visibility == 'visible'))
+    if stock == 'available':
+        filters.append(Product.stock > 0)
+    elif stock == 'low':
+        filters.extend([Product.stock > 0, Product.stock <= 10])
+    elif stock == 'out':
+        filters.append(Product.stock <= 0)
+    ordering = {'default': Product.id, 'price-asc': Product.sale_price,
+                'price-desc': Product.sale_price.desc(), 'name': Product.name,
+                'stock-asc': Product.stock}[sort]
+    total = db.scalar(select(func.count()).select_from(Product).where(*filters))
+    items = db.scalars(public_product_query().where(*filters).order_by(ordering, Product.id)
+                       .offset((page - 1) * page_size).limit(page_size)).all()
+    return {'items': public_products(db, items), 'total': total, 'page': page, 'page_size': page_size}
+
+
+@router.get('/admin/product-statistics', tags=['Admin Products'])
+def product_statistics(user: Annotated[User, Depends(admin)], db: Database):
+    def count(*conditions):
+        return db.scalar(select(func.count()).select_from(Product).where(*conditions))
+    return {'total': count(), 'categories': db.scalar(select(func.count(func.distinct(Product.category_id)))),
+            'low': count(Product.stock > 0, Product.stock <= 10), 'out': count(Product.stock <= 0),
+            'hidden': count(Product.is_visible.is_(False))}
+
+
+@router.get('/staff/products', response_model=ProductPage, tags=['Staff Inventory'])
+def staff_products(user: Annotated[User, Depends(staff_or_admin)], db: Database,
+                   page: Annotated[int, Query(ge=1)] = 1,
+                   page_size: Annotated[int, Query(ge=1, le=100)] = 20):
+    return admin_products(user, db, page=page, page_size=page_size)
+
+
+@router.patch('/admin/products/{id}/visibility', response_model=ProductResponse, tags=['Admin Products'])
+def set_product_visibility(id: Annotated[int, Path(ge=1, le=2147483647)],
+                           request: ProductVisibilityRequest,
+                           user: Annotated[User, Depends(admin)], db: Database):
+    with order_service.transaction(db):
+        order_service.lock_user(db, user.id, 'admin')
+        product = db.scalar(select(Product).where(Product.id == id).with_for_update()
+                            .execution_options(populate_existing=True))
+        if product is None:
+            raise HTTPException(404, 'Không tìm thấy sản phẩm.')
+        product.is_visible = request.is_visible
+        db.flush()
+        result = ProductResponse.model_validate(product)
+    return result
 
 
 @router.post(
@@ -219,7 +280,10 @@ def admin_product(
     id: Annotated[int, Path(ge=1, le=2147483647)],
     user: Annotated[User, Depends(admin)], db: Database,
 ):
-    return get_product(id, db)
+    product = db.scalar(public_product_query().where(Product.id == id))
+    if product is None:
+        raise HTTPException(404, 'Không tìm thấy sản phẩm.')
+    return public_products(db, [product])[0]
 
 
 @router.patch("/admin/products/{id}", response_model=ProductResponse, tags=["Admin Products"])

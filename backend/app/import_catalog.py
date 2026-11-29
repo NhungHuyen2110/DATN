@@ -153,11 +153,15 @@ def check_models(sources, models):
     """Reject drift rather than adapting the database or silently losing fields."""
     for name in TABLES:
         table = models[name].__table__
-        if set(table.c.keys()) != set(sources[name][0]):
+        # Visibility is managed by Admin, absent from legacy CSV, and never overwritten.
+        runtime_fields = {'is_visible', 'description'} if name == 'products' else set()
+        if set(table.c.keys()) - runtime_fields != set(sources[name][0]):
             raise CatalogError(f"{name}: cột model đã thay đổi; cần kiểm tra lại chương trình.")
         if not table.c.id.primary_key or table.c.id.autoincrement is not False:
             raise CatalogError(f"{name}: model phải nhận ID nguồn tường minh.")
         for column in table.c:
+            if column.name in runtime_fields:
+                continue
             for row in sources[name]:
                 value = row[column.name]
                 if value is None and not column.nullable:

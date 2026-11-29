@@ -9,7 +9,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rag.rag_service import answer_jewelry_question
 
 import pandas as pd
-from functools import lru_cache
 from contextlib import asynccontextmanager
 import logging
 import os
@@ -88,12 +87,17 @@ def recommendations_v2(
     except Exception:
         raise HTTPException(status_code=503, detail="Dịch vụ gợi ý tạm thời chưa sẵn sàng") from None
 
+    eligible = set(load_products()['ProductID'])
+    if product_id not in eligible:
+        raise HTTPException(status_code=404, detail='Source product unavailable')
+    result = [item for item in result if item['ProductID'] in eligible]
     return {
         "success": True,
         "customer_id": customer_id,
         "product_id": product_id,
         "number": len(result),
-        "data": [{key: value for key, value in item.items() if not key.endswith("Score")} for item in result]
+        "data": [{key: value for key, value in item.items() if not key.endswith("Score")}
+                 for item in result]
     }
 
 # ============================================================
@@ -113,9 +117,20 @@ app.add_middleware(
 # 3. ĐỌC PRODUCTS
 # ============================================================
 
-@lru_cache(maxsize=1)
 def load_products():
-    return pd.read_csv(Path(__file__).resolve().parents[1] / "output/products_ai.csv")
+    # Legacy public endpoints must share live visibility with chat/recommendations.
+    # Never serve cached CSV rows when the authoritative catalog is unavailable.
+    from jewelry_agents.business_catalog import fetch_catalog, CatalogUnavailable
+    columns = {'ProductID': 'ProductID', 'ProductName': 'ProductName',
+               'CategoryName': 'Category', 'BrandName': 'Brand', 'MaterialName': 'Material',
+               'GemstoneName': 'Gemstone', 'CollectionName': 'Collection',
+               'SalePrice': 'Price', 'Stock': 'Stock'}
+    try:
+        catalog = fetch_catalog()
+    except CatalogUnavailable:
+        raise HTTPException(status_code=503, detail='Current catalog unavailable') from None
+    return pd.DataFrame([{target: item.get(source) for target, source in columns.items()}
+                         for item in catalog.values()], columns=list(columns))
 
 
 # ============================================================
@@ -244,6 +259,9 @@ def recommendations(
         return public_recommendation_response(customer_id, product_id, number)
     if not 1 <= number <= 20:
         raise HTTPException(status_code=422, detail="number phải từ 1 đến 20")
+    eligible = set(load_products()['ProductID'])
+    if product_id not in eligible:
+        raise HTTPException(status_code=404, detail='Source product unavailable')
     try:
         from hybrid_recommendation import hybrid_recommendation
         result = hybrid_recommendation(customer_id, product_id, number)
@@ -251,6 +269,7 @@ def recommendations(
         raise HTTPException(status_code=503, detail="Dịch vụ gợi ý tạm thời chưa sẵn sàng") from None
 
 
+    result = result[result['ProductID'].isin(set(load_products()['ProductID']))]
     if result.empty:
 
         return {

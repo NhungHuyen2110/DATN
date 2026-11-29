@@ -3877,3 +3877,53 @@ body[data-page="payment"] #payment-error { border-radius: var(--radius-input); o
   body[data-page="payment"] .payment-money { font-size: 22px; }
   body[data-page="payment"] .payment-receipt > div { flex-wrap: wrap; gap: 4px 12px; }
 }
+
+/* Quick Add: confined to home/catalog image frames; no card reflow. */
+body[data-page="home"] .product-picture > .quick-add,
+body[data-page="products"] .catalog-picture > .quick-add {
+  inset: auto 10px 10px;
+  width: calc(100% - 20px);
+  min-height: 44px;
+  padding: 12px 8px;
+  background: #292824;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+body[data-page="home"] .product-picture:hover > .quick-add,
+body[data-page="home"] .product-picture:focus-within > .quick-add,
+body[data-page="products"] .catalog-picture:hover > .quick-add,
+body[data-page="products"] .catalog-picture:focus-within > .quick-add,
+body[data-page="home"] .product-picture > .quick-add[aria-busy="true"],
+body[data-page="products"] .catalog-picture > .quick-add[aria-busy="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+body[data-page="home"] .product-picture > .quick-add:focus-visible,
+body[data-page="products"] .catalog-picture > .quick-add:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+body[data-page="home"] .product-picture > .quick-add:disabled,
+body[data-page="products"] .catalog-picture > .quick-add:disabled {
+  cursor: not-allowed;
+  background: #595854;
+}
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  body[data-page="home"] .product-picture > .quick-add,
+  body[data-page="products"] .catalog-picture > .quick-add {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .product-picture > .quick-add,
+  body[data-page="products"] .catalog-picture > .quick-add { transition: none; }
+}

@@ -90,7 +90,7 @@ class CatalogAPITests(unittest.TestCase):
         self.assertEqual((body["page"], body["page_size"], body["total"]), (1, 20, 500))
         self.assertEqual([p["id"] for p in body["items"]], list(range(1, 21)))
         item = body["items"][0]
-        self.assertEqual(set(item), {"id", "sku", "barcode", "name", "category", "brand", "material", "gemstone", "collection", "weight", "price_vnd", "stock"})
+        self.assertEqual(set(item), {"id", "sku", "barcode", "name", "category", "brand", "material", "gemstone", "collection", "weight", "price_vnd", "stock", "is_visible"})
         self.assertIsInstance(item["price_vnd"], str)
         self.assertEqual(Decimal(item["price_vnd"]), self.sources["products"][0]["sale_price"])
 

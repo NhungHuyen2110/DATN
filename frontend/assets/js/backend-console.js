@@ -238,14 +238,14 @@ function shell(mount, section, role) {
   }
 
 
-  async function loadAllProducts(admin = false) {
+  async function loadAllProducts(admin = false, staff = false) {
     const rows = [];
     let page = 1;
     let total = 0;
     do {
       const payload = admin
         ? await api.adminProducts(page, 100)
-        : await api.products(page, 100);
+        : staff ? await api.request(`/staff/products?page=${page}&page_size=100`) : await api.products(page, 100);
       rows.push(...payload.items);
       total = payload.total;
       page += 1;
@@ -2119,7 +2119,11 @@ async function renderStaff(target) {
 
 
   async function renderProducts(target, section, role) {
-    const rows = await loadAllProducts(role === "admin");
+    if (role === 'admin' && section === 'products') {
+      const {renderProductManagement} = await import(new URL(root + 'assets/js/product-management.js', document.baseURI).href);
+      return renderProductManagement({target, api, root, esc, money, success: showSuccessToast, failure: showErrorToast});
+    }
+    const rows = await loadAllProducts(role === "admin", role === "staff");
     const imageFor=item=>item.image_url?api.base+item.image_url:window.LUMIERE_PRODUCTS?.find(row=>row.id===item.id)?.image;
     const categories = [
       ...new Set(rows.map((item) => item.category?.name || "").filter(Boolean)),

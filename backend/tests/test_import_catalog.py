@@ -107,7 +107,15 @@ class ImportCatalogTests(unittest.TestCase):
             catalog.insert_plan(db, plan, self.models)
             table = self.models["products"].__table__
             actual = {r["id"]: dict(r) for r in db.execute(sa.select(table)).mappings()}
-            self.assertEqual(actual, {r["id"]: r for r in self.sources["products"]})
+            self.assertEqual(actual, {r["id"]: {**r, 'is_visible': True, 'description': None} for r in self.sources["products"]})
+            # Re-import must preserve Admin's runtime visibility decisions.
+            db.get(self.models['products'], 1).is_visible = False
+            db.get(self.models['products'], 1).description = 'Human description preserved on re-import'
+            db.flush()
+            self.assertFalse(catalog.build_plan(db, self.sources, self.models)['products'][0])
+            self.assertFalse(db.get(self.models['products'], 1).is_visible)
+            self.assertEqual(db.get(self.models['products'], 1).description,
+                             'Human description preserved on re-import')
 
     def test_product_error_rolls_back_lookup_inserts_in_memory(self):
         plan = {n: (copy.deepcopy(rows), 0) for n, rows in self.sources.items()}

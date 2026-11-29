@@ -2,6 +2,45 @@
 window.LUMIERE_PRODUCTS = [];
 window.LUMIERE_PRODUCTS_ERROR = null;
 
+// Shared by the home and catalog cards. Cart selection storage is never touched.
+window.LUMIERE_QUICK_ADD = {
+  pending: new Set(),
+  queue: Promise.resolve(),
+  available(p) {
+    return p && p.stock > 0 && p.is_visible !== false && p.is_available !== false;
+  },
+  requiresSelection(p) {
+    return p.requires_selection || p.requires_variant_selection ||
+      p.requires_attribute_selection || p.variants?.length > 0;
+  },
+  button(p, user) {
+    if (user && user.role !== 'customer') return '';
+    const busy = this.pending.has(Number(p.id));
+    const disabled = !this.available(p) || busy;
+    return `<button type="button" class="quick-add" data-quick-add="${Number(p.id)}"
+      aria-busy="${busy}" ${disabled ? 'disabled' : ''}>${busy ? 'ĐANG THÊM…' :
+        this.available(p) ? 'THÊM VÀO GIỎ' : 'KHÔNG KHẢ DỤNG'}</button>`;
+  },
+  async run(id, action) {
+    id = Number(id);
+    if (this.pending.has(id)) return;
+    this.pending.add(id);
+    const update = (busy) => {
+      document.querySelectorAll(`[data-quick-add="${id}"]`).forEach(button => {
+        button.disabled = busy || !this.available(window.LUMIERE_PRODUCTS.find(p => p.id === id));
+        button.setAttribute('aria-busy', String(busy));
+        button.textContent = busy ? 'ĐANG THÊM…' : button.disabled ? 'KHÔNG KHẢ DỤNG' : 'THÊM VÀO GIỎ';
+      });
+    };
+    update(true);
+    // Serialize different products too, so header totals follow response order.
+    const request = this.queue.then(action);
+    this.queue = request.catch(() => {});
+    try { await request; }
+    finally { this.pending.delete(id); update(false); }
+  }
+};
+
 const LUMIERE_CATEGORY_IMAGES = {
   'Nhẫn': 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700&q=80',
   'Dây chuyền': 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700&q=80',
@@ -51,6 +90,7 @@ window.LUMIERE_LOAD_PRODUCTS = async function () {
     id: Number(row.id),
     sku,
     name: String(row.name || ""),
+    description: String(row.description || ""),
     category,
     brand: String(row.brand?.name || ""),
     material: String(row.material?.name || ""),
@@ -58,6 +98,12 @@ window.LUMIERE_LOAD_PRODUCTS = async function () {
     collection: String(row.collection?.name || ""),
     price: Number(row.price_vnd),
     stock: Number(row.stock),
+    is_visible: row.is_visible !== false,
+    is_available: row.is_available !== false,
+    requires_selection: row.requires_selection,
+    requires_variant_selection: row.requires_variant_selection,
+    requires_attribute_selection: row.requires_attribute_selection,
+    variants: row.variants,
     image: row.image_url ? window.LUMIERE_API.base + row.image_url : actualImage,
     imageDemo: !row.image_url && actualImage === fallbackImage,
     tag: ""

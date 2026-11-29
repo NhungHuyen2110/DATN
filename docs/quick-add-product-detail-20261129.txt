@@ -1,0 +1,119 @@
+LUMIÈRE — Quick Add & kích thước ảnh chi tiết
+Ngày: 29/11/2026 (Asia/Bangkok)
+Workspace: D:/LUMIERE-FINAL-TEST
+
+PHẠM VI ĐÃ HOÀN THÀNH
+- Quick Add tại trang chủ và danh sách; dùng API addCartItem hiện có, quantity=1.
+- Nút charcoal/trắng nằm tuyệt đối trong ảnh, hiệu ứng 200ms; hỗ trợ hover,
+  focus bàn phím, mobile và thiết bị không hover; không che yêu thích hoặc đổi card.
+- Loading/aria-busy, chống nhấn lặp cùng sản phẩm; xếp hàng request khác sản phẩm
+  để tổng giỏ hàng không bị cập nhật sai thứ tự. Không chuyển trang khi thành công.
+- Guest đi trang login hiện tại. Không render nút cho tài khoản quản lý.
+- Hết hàng/ẩn/không khả dụng: nút disabled; API vẫn quyết định tồn kho/visibility
+  cuối cùng nếu catalog đã cũ. Dùng toast thành công/thất bại hiện có.
+- Chuyển sang chi tiết nếu dữ liệu báo cần chọn thuộc tính/biến thể; không tự chọn.
+  Schema API hiện tại chưa có biến thể hoặc lựa chọn bắt buộc; các nhánh này đã
+  kiểm chứng bằng fixture giả lập, không phải bằng sản phẩm thật trên runtime.
+- Trang chủ dùng badge #cart-count hiện có. Header chung ở trang danh sách hiện
+  không có badge số lượng: giữ nguyên markup/thiết kế; cập nhật aria-label/title
+  của biểu tượng bằng tổng quantity trả về. Không bổ sung badge mới.
+- Ảnh chi tiết: cột 42/58 sau trừ gap 36px, ảnh tối đa 560px, vuông, contain;
+  tablet gap 32px, mobile một cột. Desktop 1440px: ảnh giảm 15,7% so baseline.
+  Trang hiện tại chỉ render một ảnh; không phát hiện gallery/thumbnail/zoom riêng
+  để chỉnh. Không đổi ảnh nguồn hoặc các nút/nghiệp vụ chi tiết hiện có.
+
+FILE ỨNG DỤNG ĐÃ SỬA (5)
+frontend/assets/js/products.js
+frontend/assets/js/app.js
+frontend/assets/js/site.js
+frontend/assets/css/style.css
+frontend/assets/css/site.css
+
+FILE BỔ SUNG (2)
+scripts/test_quick_add_browser.py
+docs/quick-add-product-detail-20261129.txt
+
+KIỂM THỬ
+PASS: python scripts/test_quick_add_browser.py
+  Chrome headless, frontend thật trên server HTTP cục bộ, API giả lập.
+  Home/catalog: hover không đổi card, keyboard Enter/focus outline, 390px mobile,
+  thiết bị touch/no-hover 820px, loading, duplicate cùng ID, hai sản phẩm liên tiếp,
+  thành công/409, disabled hết hàng/ẩn/không khả dụng, guest login, admin/staff,
+  chuyển chi tiết cho lựa chọn bắt buộc, badge home/nhãn cart catalog,
+  sessionStorage lựa chọn giỏ được giữ nguyên, yêu thích và liên kết chi tiết.
+  Ảnh sản phẩm thật có sẵn trong workspace được tải; screenshot 1440/820/390px.
+  Detail: so baseline cùng viewport, Header/Footer HTML khớp, ảnh contain/vuông,
+  max560, tỷ lệ cột/gap đúng, không tràn ngang, Add quantity=2 và Buy quantity=1
+  hoạt động, Buy điều hướng checkout. Không gửi tạo đơn hàng trong harness này.
+PASS: python scripts/test_cart_selection_browser.py
+  Harness sẵn có với API giả lập: selection/quantity/delete/account isolation,
+  summary, COD/VietQR, stale/failure/duplicate guards, 1440/820/390/320px.
+PASS: JavaScript syntax cho ba file JS bằng Node đi kèm Playwright:
+  .local-tmp/browser-python/playwright/driver/node.exe --check <file>
+PASS: python -m py_compile scripts/test_quick_add_browser.py; git diff --check.
+PASS: diff mọi file ngoài năm file ứng dụng nêu trên khớp baseline trước nhiệm vụ;
+  giữ nguyên thay đổi chưa commit của backend/AI/Admin/selective checkout.
+Đã xem screenshot catalog mobile và detail desktop với ảnh sản phẩm cục bộ.
+
+CHƯA KIỂM THỬ
+- Chưa triển khai hoặc acceptance thay đổi mới trên Docker/API/database thật.
+- Chưa kiểm thử trên thiết bị vật lý hoặc Safari/Firefox.
+- Chưa kiểm tra giao dịch/webhook thật; không tạo giao dịch tiền thật.
+- Không chạy backend test suite vì không sửa backend.
+
+AN TOÀN VÀ HỒ SƠ
+- Đã kiểm tra git status trước chỉnh sửa và tạo baseline nguyên trạng cả 5 file:
+  .local-tmp/quick-add-20261129/frontend/...
+- preexisting.patch và status-before.txt giữ diff/trạng thái ban đầu.
+- task-only.patch ghi riêng thay đổi nhiệm vụ; manifest.json lưu SHA-256 before/after.
+- browser-results.json và screenshot nằm cùng thư mục hồ sơ.
+- docker ps chỉ đọc: frontend/business-api/AI/postgres đang chạy, có health tốt;
+  reverse proxy chính publish 127.0.0.1:18080.
+- Không sửa backend, migration, Docker, DB, payment, chatbot, Admin UI, typography.
+  Không commit/push/rebuild/restart/prune/xóa volume. Chưa chạy docker cp triển khai.
+
+LỆNH NGƯỜI DÙNG TỰ TRIỂN KHAI — POWERSHELL
+Chạy tại D:/LUMIERE-FINAL-TEST. Chỉ copy đúng năm file frontend.
+site.js vẫn bao gồm các sửa visibility chưa commit đã có trước nhiệm vụ; đã giữ
+nguyên, không loại bỏ. Xem task-only.patch để phân biệt thay đổi nhiệm vụ này.
+Trước tiên sao lưu đúng runtime đang chạy (không dùng baseline nguồn để thay thế
+backup runtime, vì nguồn và Docker có thể đang khác phiên bản):
+
+$runtimeBackup = 'D:\LUMIERE-FINAL-TEST\.local-tmp\quick-add-runtime-before-20261129'
+if (Test-Path -LiteralPath $runtimeBackup) { throw 'Backup đã tồn tại; chọn thư mục mới để không ghi đè.' }
+New-Item -ItemType Directory -Path "$runtimeBackup\assets\js", "$runtimeBackup\assets\css" | Out-Null
+$releaseFiles = @('assets/js/products.js', 'assets/js/app.js', 'assets/js/site.js', 'assets/css/style.css', 'assets/css/site.css')
+foreach ($releaseFile in $releaseFiles) {
+  docker cp "lumiere-rebuild-test-frontend-1:/usr/share/nginx/html/$releaseFile" "$runtimeBackup\$releaseFile"
+  if ($LASTEXITCODE -ne 0) { throw "Không sao lưu được $releaseFile; dừng trước triển khai." }
+}
+
+Sau khi backup thành công, các lệnh copy chính xác:
+
+docker cp "D:/LUMIERE-FINAL-TEST/frontend/assets/js/products.js" "lumiere-rebuild-test-frontend-1:/usr/share/nginx/html/assets/js/products.js"
+docker cp "D:/LUMIERE-FINAL-TEST/frontend/assets/js/app.js" "lumiere-rebuild-test-frontend-1:/usr/share/nginx/html/assets/js/app.js"
+docker cp "D:/LUMIERE-FINAL-TEST/frontend/assets/js/site.js" "lumiere-rebuild-test-frontend-1:/usr/share/nginx/html/assets/js/site.js"
+docker cp "D:/LUMIERE-FINAL-TEST/frontend/assets/css/style.css" "lumiere-rebuild-test-frontend-1:/usr/share/nginx/html/assets/css/style.css"
+docker cp "D:/LUMIERE-FINAL-TEST/frontend/assets/css/site.css" "lumiere-rebuild-test-frontend-1:/usr/share/nginx/html/assets/css/site.css"
+
+Nếu bất kỳ lệnh copy nào lỗi: dừng và rollback cả năm file bằng backup runtime.
+Không cần rebuild/restart container. Hard refresh trình duyệt sau khi copy.
+docker cp chỉ thay file của container hiện tại, không cập nhật image Docker.
+
+ROLLBACK DOCKER (sau triển khai, dùng đúng backup runtime vừa tạo)
+$runtimeBackup = 'D:\LUMIERE-FINAL-TEST\.local-tmp\quick-add-runtime-before-20261129'
+$releaseFiles = @('assets/js/products.js', 'assets/js/app.js', 'assets/js/site.js', 'assets/css/style.css', 'assets/css/site.css')
+foreach ($releaseFile in $releaseFiles) {
+  docker cp "$runtimeBackup\$releaseFile" "lumiere-rebuild-test-frontend-1:/usr/share/nginx/html/$releaseFile"
+  if ($LASTEXITCODE -ne 0) { throw "Rollback thất bại: $releaseFile" }
+}
+
+ROLLBACK MÃ NGUỒN (khôi phục đúng trạng thái ngay trước nhiệm vụ, không git reset)
+Chỉ dùng nếu chưa có sửa mới trên năm file sau nhiệm vụ này:
+$baselineRoot = 'D:\LUMIERE-FINAL-TEST\.local-tmp\quick-add-20261129\frontend'
+$releaseFiles = @('assets/js/products.js', 'assets/js/app.js', 'assets/js/site.js', 'assets/css/style.css', 'assets/css/site.css')
+foreach ($releaseFile in $releaseFiles) {
+  Copy-Item -LiteralPath "$baselineRoot\$releaseFile" -Destination "D:\LUMIERE-FINAL-TEST\frontend\$releaseFile"
+}
+
+Đã hoàn thành phạm vi nguồn và dừng. Không tự triển khai.
