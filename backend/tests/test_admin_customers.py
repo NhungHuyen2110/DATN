@@ -62,7 +62,7 @@ class CustomerTests(profile.ProfileTests):
         self.assertEqual(status, 200)
         self.assertEqual((page["total"], [u["id"] for u in page["items"]]), (2, [1, 2]))
         item = page["items"][0]
-        self.assertEqual(set(item), {"id", "full_name", "email", "phone", "created_at", "is_active", "order_count", "total_spent_vnd"})
+        self.assertEqual(set(item), {"id", "full_name", "email", "phone", "created_at", "is_active", "order_count", "total_spent_vnd", "total_points", "qualifying_points", "available_points", "tier"})
         self.assertEqual((item["order_count"], Decimal(item["total_spent_vnd"])), (0, Decimal(0)))
         self.assertEqual(self.customers(path="/admin/customers/1")[1], item)
         text = json.dumps(page)

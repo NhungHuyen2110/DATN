@@ -23,3 +23,5 @@ from .product_index_job import ProductIndexJob
 from app.services import product_index_jobs as _product_index_jobs
 
 from .sepay_webhook import SepayWebhook
+
+from .loyalty import LoyaltyAccount, LoyaltyTransaction, LoyaltyTierMilestone, MarketingCampaign, CampaignRecipient

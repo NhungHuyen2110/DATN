@@ -1,8 +1,24 @@
 """Resolve exact cart rows under the caller's existing user lock/transaction."""
 from fastapi import HTTPException
 from sqlalchemy import select
+from dataclasses import dataclass
 
 from app.models import Cart, CartItem
+
+
+@dataclass(frozen=True)
+class DirectItem:
+    product_id: int
+    quantity: int
+
+
+def checkout_items(db, user_id, request):
+    """Direct purchases never create, merge, lock or remove cart rows."""
+    if request.buy_now is not None:
+        return [DirectItem(request.buy_now.product_id, request.buy_now.quantity)]
+    if request.cart_item_ids is None:
+        raise HTTPException(409, "Thiếu lựa chọn thanh toán")
+    return selected_items(db, user_id, request.cart_item_ids)
 
 
 def selected_items(db, user_id, item_ids=None):

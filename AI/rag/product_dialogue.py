@@ -11,6 +11,54 @@ _ORDINAL={'mot':1,'nhat':1,'hai':2,'ba':3,'tu':4,'bon':4,'nam':5}
 _REFERENCE=re.compile(r'\b(?:mau|san pham)\s+(?:thu\s+|so\s+)?(\d+|mot|nhat|hai|ba|tu|bon|nam)\b')
 
 
+def catalog_information_reply(message, top_k=3):
+    """Exact catalog identities for factual questions, never semantic substitutes."""
+    from jewelry_agents.query_reference import reference_request
+    from jewelry_agents.business_catalog import CatalogUnavailable
+    from shared.retrieval_limits import SourceUnavailable
+    text = normalize(message)
+    sku_codes = re.findall(r'\bsp\d+\b', text)
+    explicit_code = re.search(r'\b(?:sku|ma san pham|ma hang|ma sp)\s+([a-z0-9-]+)\b', text)
+    named_request = re.search(r'\b(?:shop\s+)?co\s+((?:nhan|day chuyen|lac tay|bong tai)\s+.+?)\s+khong\b', text)
+    if named_request and re.search(r'\b(?:duoi|tren|tu|den|trieu|nghin|vang|bac|nam|nu|cho|bang|gia|chat lieu|da)\b', named_request.group(1)):
+        named_request = None  # Availability with shopping constraints is still search.
+    factual = bool(sku_codes or explicit_code or named_request or
+                   re.search(r'\bgia bao nhieu\b|\bbao nhieu\b|\bxin gia\b|\bbiet gia\b|\bchat lieu\b|\blam bang\b', text))
+    if not factual or reference_request(message)['active']:
+        return None
+    # Ordinal references belong to discussion_reply and its conversation state.
+    if re.search(r'\bmau (?:dau|cuoi|nay|do|thu|so|mot|hai|ba)\b', text):
+        return None
+    result = {'success': True, 'intent': 'product_information', 'status': 'ok', 'products': []}
+    try:
+        catalog = _gate.call(fetch_catalog)
+    except (CatalogUnavailable, SourceUnavailable):
+        return {**result, 'success': False, 'status': 'catalog_unavailable',
+                'answer': 'Tạm thời chưa xác minh được giá và thuộc tính sản phẩm. Bạn vui lòng thử lại sau.'}
+    codes = set(sku_codes + ([explicit_code.group(1)] if explicit_code else []))
+    if codes:
+        items = [p for p in catalog.values() if normalize(p.get('SKU', '')) in codes]
+    else:
+        names = {p['ProductName'] for p in catalog.values()
+                 if ' '+normalize(p['ProductName'])+' ' in ' '+text+' '}
+        if not names and not named_request:
+            return None
+        if named_request and not names:
+            items = []
+        else:
+            items = [p for p in catalog.values() if p['ProductName'] in names]
+    if not items:
+        return {**result, 'answer': 'Không tìm thấy sản phẩm có đúng mã hoặc tên bạn hỏi trong danh mục hiện tại. Bạn kiểm tra lại tên hoặc SKU nhé.'}
+    items = sorted(items, key=lambda p: p['ProductID'])
+    from .rag_service import build_safe_answer
+    selected = items[:top_k]
+    answer = build_safe_answer(selected)
+    if len(items) > 1:
+        answer = f'Có {len(items)} sản phẩm khớp tên bạn hỏi, mỗi SKU có giá và thuộc tính riêng. Bạn chọn SKU để xác định đúng mẫu.\n\n' + answer
+    answer += '\n' + '\n'.join(f"SKU: {p['SKU']}" for p in selected)
+    return {**result, 'products': selected, 'answer': answer, 'verified_source': 'business_api'}
+
+
 def previous_reference_query(message, previous):
     """Compile related-card references to the established product-ID contract."""
     from jewelry_agents.query_reference import reference_request

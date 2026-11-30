@@ -2,17 +2,29 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.schemas.auth import RegisterRequest
 from app.schemas.coupon import CouponCode
 from app.schemas.cart_selection import CartItemIDs
+from app.schemas.cart import AddCartItem
 
 
 OrderStatus = Literal["pending", "confirmed", "packing", "shipping", "delivered", "cancelled"]
 
 
-class CheckoutRequest(BaseModel):
+class CheckoutScope(BaseModel):
+    cart_item_ids: CartItemIDs | None = None
+    buy_now: AddCartItem | None = None
+
+    @model_validator(mode="after")
+    def validate_scope(self):
+        if (self.cart_item_ids is None) == (self.buy_now is None):
+            raise ValueError("Chọn đúng một phạm vi thanh toán: giỏ hàng hoặc mua ngay")
+        return self
+
+
+class CheckoutRequest(CheckoutScope):
     model_config = ConfigDict(extra="forbid")
 
     recipient_name: str = Field(min_length=2, max_length=150)
@@ -20,7 +32,7 @@ class CheckoutRequest(BaseModel):
     address: str = Field(min_length=5, max_length=1000)
     payment_method: Literal["cod", "vnpay", "sepay"] = "cod"
     coupon_code: CouponCode | None = None
-    cart_item_ids: CartItemIDs | None = None
+    redeemed_points: int = Field(default=0, ge=0, lt=10**36, strict=True)
 
     @field_validator("recipient_name", "address")
     @classmethod
@@ -38,6 +50,26 @@ class CheckoutRequest(BaseModel):
         if result is None:
             raise ValueError("Cần số điện thoại người nhận")
         return result
+
+
+class CheckoutQuoteRequest(CheckoutScope):
+    model_config = ConfigDict(extra='forbid')
+    coupon_code: CouponCode | None = None
+    redeemed_points: int = Field(default=0, ge=0, lt=10**36, strict=True)
+
+
+class CheckoutQuoteResponse(BaseModel):
+    subtotal_vnd: Decimal
+    coupon_discount_vnd: Decimal
+    net_merchandise_vnd: Decimal
+    points_discount_vnd: Decimal
+    shipping_vnd: Decimal
+    total_vnd: Decimal
+    redeemed_points: int
+    earned_points: int
+    available_points: int
+    max_redeemable_points: int
+    max_usable_points: int
 
 
 class StatusUpdate(BaseModel):
@@ -70,6 +102,10 @@ class OrderSummary(BaseModel):
     subtotal_vnd: Decimal
     shipping_vnd: Decimal
     discount_vnd: Decimal
+    coupon_discount_vnd: Decimal
+    points_discount_vnd: Decimal
+    redeemed_points: int
+    earned_points: int
     total_vnd: Decimal
     coupon_id: int | None = None
     coupon_code: str | None = None

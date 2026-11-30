@@ -68,6 +68,8 @@ async def database_unavailable(request, exc):
 for error_type in (OperationalError, InterfaceError, PoolTimeoutError):
     app.add_exception_handler(error_type, database_unavailable)
 
+from app.routers.loyalty import router as loyalty_router
+app.include_router(loyalty_router)
 app.include_router(auth_router)
 app.include_router(password_reset.router)
 app.include_router(catalog_router)

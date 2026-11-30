@@ -27,15 +27,15 @@
     button.textContent = "GỬI YÊU CẦU KHÔI PHỤC";
     button.disabled = false;
 
-    // Cập nhật thông báo cũ.
+    // Hướng dẫn nhập email; kết quả yêu cầu được lấy từ Backend.
     const note = document.querySelector(
       ".auth-form .demo-note"
     );
 
     if (note) {
       note.textContent =
-        "Dịch vụ gửi email khôi phục hiện chưa được kích hoạt. " +
-        "Vui lòng liên hệ bộ phận hỗ trợ nếu bạn cần đặt lại mật khẩu.";
+        "Nhập email đã đăng ký để nhận hướng dẫn đặt lại mật khẩu. " +
+        "Liên kết có hiệu lực trong 15 phút và chỉ sử dụng một lần.";
     }
 
     const feedback = document.createElement("p");
@@ -76,9 +76,8 @@
           );
         }
 
-        feedback.textContent =
-          "Yêu cầu khôi phục đã được tiếp nhận. " +
-          "Vui lòng liên hệ bộ phận hỗ trợ để được hướng dẫn tiếp theo.";
+        const result = await response.json();
+        feedback.textContent = result.message;
 
         feedback.style.color = "#437447";
 

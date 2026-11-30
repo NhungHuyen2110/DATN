@@ -1,0 +1,112 @@
+/* Homepage only: preserve the shared shell and all other pages. */
+body[data-page="home"] #home .hero-image {
+  background-position: center 70%;
+  transform: none;
+}
+
+body[data-page="home"] #home .hero-shade {
+  background: linear-gradient(90deg, rgba(246, 239, 231, .9), rgba(246, 239, 231, .6) 36%, rgba(220, 207, 194, .04) 72%);
+}
+
+body[data-page="home"] #home .hero-content {
+  padding-top: 60px;
+  padding-bottom: 64px;
+}
+
+body[data-page="home"] #home p {
+  max-width: 410px;
+}
+
+body[data-page="home"] :is(#collections, #shop) .section-head {
+  margin-bottom: 38px;
+}
+
+body[data-page="home"] #collections .collection-card img {
+  object-position: center 54%;
+}
+
+/* Bring the lower pendant into view without changing the source image. */
+body[data-page="home"] #collections .collection-card:nth-child(2) img {
+  object-position: center bottom;
+}
+
+/* Match the approved catalog's square image and centered card typography. */
+body[data-page="home"] #shop .product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+body[data-page="home"] #shop .product-picture {
+  height: auto;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 0;
+  background: var(--paper);
+}
+
+body[data-page="home"] #shop .picture-button img {
+  display: block;
+  object-fit: contain;
+}
+
+body[data-page="home"] #shop .product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 10px 21px;
+}
+
+body[data-page="home"] #shop .product-info > span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #928371;
+}
+
+body[data-page="home"] #shop .product-name {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-page="home"] #shop .product-info strong {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: #a17c46;
+}
+
+@media (max-width: 760px) {
+  body[data-page="home"] #home .hero-image {
+    background-position: 15% center;
+  }
+
+  body[data-page="home"] #home .hero-shade {
+    background: linear-gradient(90deg, rgba(247, 240, 230, .92), rgba(247, 240, 230, .7) 55%, rgba(247, 240, 230, .12));
+  }
+
+  body[data-page="home"] #home .hero-content {
+    padding-top: 50px;
+    padding-bottom: 55px;
+  }
+
+  body[data-page="home"] #home p {
+    max-width: 290px;
+  }
+
+  body[data-page="home"] :is(#collections, #shop) .section-head {
+    margin-bottom: 28px;
+  }
+
+  body[data-page="home"] #shop .product-info {
+    padding: 12px 8px 16px;
+  }
+}

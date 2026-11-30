@@ -1,0 +1,71 @@
+/* Only the visible Membership section expands; the sidebar retains its sizing. */
+body[data-page="account"] #page-root:has(.account-membership:not([hidden])) .my-account-layout {
+  max-width: 1240px;
+}
+body[data-page="account"] #page-root .account-membership .customer-loyalty[data-membership-layout] {
+  display: grid;
+  gap: 20px;
+}
+body[data-page="account"] #page-root .account-membership .membership-top-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+body[data-page="account"] #page-root .account-membership .customer-loyalty[data-membership-layout] .loyalty-block {
+  margin-top: 0;
+}
+body[data-page="account"] #page-root .account-membership .membership-top-row > article {
+  min-width: 0;
+}
+body[data-page="account"] #page-root .account-membership .membership-top-row .membership-card {
+  display: flex;
+  flex-direction: column;
+}
+body[data-page="account"] #page-root .account-membership .membership-top-row .membership-value {
+  margin-top: auto;
+}
+body[data-page="account"] #page-root .account-membership .membership-voucher-panel .loyalty-voucher {
+  grid-template-columns: 80px minmax(0, 1fr);
+}
+body[data-page="account"] #page-root .account-membership .membership-voucher-panel .loyalty-percent {
+  white-space: nowrap;
+}
+body[data-page="account"] #page-root .account-membership .membership-voucher-panel .loyalty-voucher > div {
+  padding: 16px;
+}
+body[data-page="account"] #page-root .account-membership .membership-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+body[data-page="account"] #page-root .account-membership .membership-tabs button {
+  flex: 1;
+  padding: 14px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 500 15px/1.6 var(--sans);
+}
+body[data-page="account"] #page-root .account-membership .membership-tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+body[data-page="account"] #page-root .account-membership [role="tabpanel"][hidden] {
+  display: none;
+}
+body[data-page="account"] #page-root .account-membership #membership-panel-benefits:not([hidden]) {
+  display: grid;
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  body[data-page="account"] #page-root .account-membership .membership-top-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  body[data-page="account"] #page-root .account-membership .membership-tabs {
+    gap: 8px;
+  }
+}

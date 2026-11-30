@@ -1,15 +1,13 @@
 """LUMIÈRE password reset, separate from existing login and register routes.
 
 For localhost demo: set PASSWORD_RESET_DEMO_MODE=true in backend's shell.
-A reset URL is printed ONLY in the backend terminal, not returned by the API.
+Demo mode suppresses email; reset tokens are never printed or returned.
 For real deployment configure SMTP and disable demo mode.
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
-import os
 import secrets
 import smtplib
-import ssl
 from email.message import EmailMessage
 from urllib.parse import quote
 
@@ -21,6 +19,7 @@ from sqlalchemy.orm import Mapped, Session, mapped_column
 from app.core.database import Base, get_db
 from app.core.security import hash_password
 from app.models import User, UserSession
+from app.services.email_settings import setting, sender, origin
 
 
 class PasswordResetToken(Base):
@@ -43,7 +42,7 @@ class ResetPasswordRequest(BaseModel):
 
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
-_GENERIC_MESSAGE = "Nếu email đã được đăng ký, hướng dẫn đặt lại mật khẩu sẽ được gửi đến email đó."
+_GENERIC_MESSAGE = "Nếu địa chỉ email đã được đăng ký, bạn sẽ nhận được hướng dẫn đặt lại mật khẩu. Vui lòng kiểm tra hộp thư đến hoặc thư rác."
 
 
 def _token_hash(token: str) -> str:
@@ -51,22 +50,16 @@ def _token_hash(token: str) -> str:
 
 
 def _send_email(recipient: str, url: str) -> bool:
-    host = os.getenv("SMTP_HOST", "").strip()
-    username = os.getenv("SMTP_USER", "").strip()
-    password = os.getenv("SMTP_PASSWORD", "")
-    sender = os.getenv("SMTP_FROM", username)
-    if not (host and username and password and sender):
+    from app.services.email_transport import configured, send
+    if not configured():
         return False
 
     message = EmailMessage()
     message["Subject"] = "LUMIÈRE - Đặt lại mật khẩu"
-    message["From"] = sender
+    message["From"] = sender()
     message["To"] = recipient
     message.set_content(f"Đường dẫn đặt lại mật khẩu (hết hạn sau 15 phút):\n{url}\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.")
-    with smtplib.SMTP(host, int(os.getenv("SMTP_PORT", "587")), timeout=10) as client:
-        client.starttls(context=ssl.create_default_context())
-        client.login(username, password)
-        client.send_message(message)
+    send(message)
     return True
 
 
@@ -84,16 +77,22 @@ def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db
     db.add(PasswordResetToken(user_id=user.id, token_hash=_token_hash(token), expires_at=now + timedelta(minutes=15)))
     db.commit()
 
-    base = os.getenv("PASSWORD_RESET_BASE_URL", "http://127.0.0.1:8001").rstrip("/")
+    base = setting('PASSWORD_RESET_BASE_URL', 'http://localhost:18080').rstrip('/')
+    try:
+        origin(base, allow_local=True)
+        valid_base = True
+    except ValueError:
+        valid_base = False
+    if not valid_base:
+        print('Password reset public origin is not configured correctly.', flush=True)
+        return {'success': True, 'message': _GENERIC_MESSAGE}
     reset_url = f"{base}/pages/reset-password.html?token={quote(token, safe='')}"
 
-    if os.getenv("PASSWORD_RESET_DEMO_MODE", "false").lower() == "true":
-        print("\n[LOCAL DEMO ONLY] Password reset link:", reset_url, flush=True)
-    else:
+    if setting("PASSWORD_RESET_DEMO_MODE", "false").lower() != "true":
         try:
             if not _send_email(email, reset_url):
                 print("Password reset email not configured. Configure SMTP or enable LOCAL demo mode.", flush=True)
-        except (OSError, smtplib.SMTPException):
+        except (OSError, smtplib.SMTPException, ValueError, RuntimeError):
             print("Password reset email delivery failed.", flush=True)
 
     return {"success": True, "message": _GENERIC_MESSAGE}
@@ -107,7 +106,10 @@ def reset_password(payload: ResetPasswordRequest, db: Session = Depends(get_db))
         .where(PasswordResetToken.token_hash == _token_hash(payload.token), PasswordResetToken.used_at.is_(None))
         .with_for_update()
     )
-    if record is None or record.expires_at <= now:
+    expires = None if record is None else record.expires_at
+    if expires is not None and expires.tzinfo is None:
+        expires = expires.replace(tzinfo=timezone.utc)
+    if record is None or expires <= now:
         raise HTTPException(status_code=400, detail="Liên kết không hợp lệ hoặc đã hết hạn")
 
     user = db.get(User, record.user_id)

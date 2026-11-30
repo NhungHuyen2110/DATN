@@ -8,7 +8,7 @@ from app.core.database import get_db
 from app.models import Order, User
 from app.routers.auth import get_current_user
 from app.schemas.order import (
-    CheckoutRequest, OrderPage, OrderResponse, StatusUpdate,
+    CheckoutRequest, CheckoutQuoteRequest, CheckoutQuoteResponse, OrderPage, OrderResponse, StatusUpdate,
     StaffOrderPage, StaffOrderResponse,
 )
 from app.services import orders as service
@@ -43,6 +43,11 @@ def staff_or_admin(user: CurrentUser):
 @router.post("/orders", response_model=OrderResponse, status_code=201)
 def create_order(request: CheckoutRequest, user: Annotated[User, Depends(customer)], db: Database):
     return service.checkout(db, user.id, request)
+
+
+@router.post('/checkout/quote', response_model=CheckoutQuoteResponse)
+def checkout_quote(request: CheckoutQuoteRequest, user: Annotated[User, Depends(customer)], db: Database):
+    return service.quote(db, user.id, request)
 
 
 def list_orders(db, page, page_size, user_id=None):
@@ -97,3 +102,10 @@ def staff_order_detail(id: OrderID, user: Annotated[User, Depends(staff_or_admin
 @router.patch("/staff/orders/{id}/status", response_model=StaffOrderResponse)
 def staff_order_status(id: OrderID, request: StatusUpdate, user: Annotated[User, Depends(staff_or_admin)], db: Database):
     return service.change_status(db, user.id, id, request.status, allow_staff=True)
+
+
+@router.get("/orders/{id}/loyalty")
+def order_loyalty(id: OrderID, user: CurrentUser, db: Database):
+    order = get_order(id, user, db)
+    from app.services.loyalty import order_points
+    return order_points(db, order)

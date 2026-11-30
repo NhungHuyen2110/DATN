@@ -41,7 +41,10 @@ def transaction(db):
 
 
 def lock_user(db, user_id, required_role=None):
-    user = db.scalar(select(User).where(User.id == user_id).with_for_update().execution_options(populate_existing=True))
+    # PostgreSQL NO KEY UPDATE still serializes account/role changes, while
+    # allowing FK KEY SHARE checks when loyalty creates its first account.
+    # FOR UPDATE here would cycle: customer -> order / order -> account -> customer.
+    user = db.scalar(select(User).where(User.id == user_id).with_for_update(key_share=required_role == "customer").execution_options(populate_existing=True))
     if user is None or not user.is_active:
         raise HTTPException(status_code=401, detail="Tài khoản không khả dụng")
     allowed_roles = {required_role} if isinstance(required_role, str) else required_role
@@ -68,8 +71,8 @@ def serialize_order(db, order):
 def checkout(db, user_id, request):
     with transaction(db):
         lock_user(db, user_id, "customer")  # Same first lock as cart mutations.
-        from app.services.cart_selection import selected_items
-        items = selected_items(db, user_id, request.cart_item_ids)
+        from app.services.cart_selection import checkout_items
+        items = checkout_items(db, user_id, request)
         products = lock_products(db, [item.product_id for item in items])
         snapshots = []
         with localcontext() as context:
@@ -96,7 +99,17 @@ def checkout(db, user_id, request):
             coupon, (discount, total) = redeem(db, request.coupon_code, user_id, subtotal)
         from app.services.shipping import calculate_shipping
         shipping_cost = calculate_shipping(subtotal)
-        total += shipping_cost
+        from app.services.loyalty import account_lock, redeem_order
+        tier_coupon = coupon is not None and coupon.target_tier != 'all'
+        account = account_lock(db, user_id) if request.redeemed_points or tier_coupon else None
+        if tier_coupon:
+            # Freeze rank through commit, after the canonical coupon -> account locks.
+            from app.services.coupons import failure_reason
+            reason = failure_reason(db, coupon, user_id, subtotal, coupon._evaluated_at)
+            if reason:
+                raise HTTPException(409, 'Coupon invalid: ' + reason)
+        pricing = reward_price(db, user_id, subtotal, discount, shipping_cost, request.redeemed_points, account)
+        total = pricing['total_vnd']
         from app.services.order_codes import next_order_code
         order = Order(
             code=next_order_code(db), user_id=user_id,
@@ -104,6 +117,8 @@ def checkout(db, user_id, request):
             status="pending", payment_status="unpaid", payment_method=request.payment_method, stock_restored=False,
             subtotal_vnd=subtotal, shipping_vnd=shipping_cost, discount_vnd=discount,
             total_vnd=total, items=snapshots,
+            redeemed_points=request.redeemed_points, points_discount_vnd=pricing['points_discount_vnd'],
+            earned_points=pricing['earned_points'],
             coupon_id=None if coupon is None else coupon.id,
             coupon_code=None if coupon is None else coupon.code,
         )
@@ -120,9 +135,13 @@ def checkout(db, user_id, request):
             from app.services.coupons import record_usage
             db.flush()
             record_usage(db, coupon, order, user_id)
+        if request.redeemed_points:
+            db.flush()
+            redeem_order(db, order, account)
         for item in items:
             products[item.product_id].stock -= item.quantity
-            db.delete(item)
+            if request.buy_now is None:
+                db.delete(item)
         result = serialize_order(db, order)
     return result
 
@@ -157,9 +176,57 @@ def change_status(db, admin_id, order_id, new_status, *, allow_staff=False):
             if new_status in {"packing", "shipping", "delivered"} and order.payment_method == "vnpay" and order.payment_status != "paid":
                 raise HTTPException(status_code=409, detail="Đơn VNPay chưa được xác nhận thanh toán")
             order.status = new_status
+        from app.services.loyalty import reconcile_order
+        from app.services.loyalty import release_order
+        release_order(db, order)
+        reconcile_order(db, order)
         result = serialize_order(db, order)
     return result
 
 
 def order_query():
     return select(Order).options(selectinload(Order.items))
+
+
+def reward_price(db, user_id, subtotal, discount, shipping, requested, account=None):
+    from app.core.loyalty_policy import amounts, MIN_REDEEM_POINTS
+    from app.services.loyalty import summary
+    available = int(account.available_points) if account is not None else summary(db, user_id)['available_points']
+    result = amounts(subtotal, discount, shipping, requested)
+    if requested and requested < MIN_REDEEM_POINTS:
+        raise HTTPException(409, 'Below minimum loyalty redemption')
+    if requested > available:
+        raise HTTPException(409, 'Insufficient available loyalty points')
+    if requested > result['max_redeemable_points']:
+        raise HTTPException(409, 'Loyalty redemption exceeds 20% of merchandise after coupon')
+    return result | {'available_points': available,
+        'max_usable_points': min(available, result['max_redeemable_points'])}
+
+
+def quote(db, user_id, request):
+    """Server-priced cart preview. Does not reserve stock, points or daily benefit."""
+    with transaction(db):
+        lock_user(db, user_id, 'customer')
+        from app.services.cart_selection import checkout_items
+        items = checkout_items(db, user_id, request)
+        products = lock_products(db, [item.product_id for item in items])
+        with localcontext() as ctx:
+            ctx.prec = 80
+            subtotal = Decimal(0)
+            for item in items:
+                product = products[item.product_id]
+                if not product.is_visible or not 0 < item.quantity <= product.stock:
+                    raise HTTPException(409, 'Product unavailable or insufficient stock')
+                subtotal += product.sale_price * item.quantity
+            if subtotal >= Decimal(10) ** 36:
+                raise HTTPException(409, 'Order amount exceeds limit')
+        discount = Decimal(0)
+        if request.coupon_code is not None:
+            from app.services.coupons import evaluate
+            _, prices, reason = evaluate(db, request.coupon_code, user_id, subtotal)
+            if reason:
+                raise HTTPException(409, 'Coupon invalid: ' + reason)
+            discount = prices[0]
+        from app.services.shipping import calculate_shipping
+        result = reward_price(db, user_id, subtotal, discount, calculate_shipping(subtotal), request.redeemed_points)
+    return result

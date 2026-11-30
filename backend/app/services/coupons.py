@@ -12,6 +12,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from app.models import Coupon, CouponUsage
 from app.schemas.coupon import CouponCreate, CouponResponse
 from app.services.orders import lock_products, lock_user, transaction
+from app.core.loyalty_policy import MEMBER_BENEFITS, BENEFIT_TIMEZONE, benefit_day
 
 
 def aware(value):
@@ -71,6 +72,8 @@ def list_coupons(db, page, page_size, search=None, is_active=None):
 
 def create_coupon(db, actor_id, request):
     with admin_write(db, actor_id):
+        if request.code in MEMBER_BENEFITS:
+            raise HTTPException(409, 'Reserved membership code; use reviewed provisioning')
         coupon = Coupon(**request.model_dump(), used_count=0)
         db.add(coupon)
         result = serialize(db, coupon)
@@ -80,6 +83,8 @@ def create_coupon(db, actor_id, request):
 def update_coupon(db, actor_id, ident, changes):
     with admin_write(db, actor_id):
         coupon = get_coupon(db, ident, lock=True)
+        if coupon.member_benefit or changes.get('code') in MEMBER_BENEFITS:
+            raise HTTPException(409, 'Membership benefits are managed by reviewed provisioning')
         data = {key: getattr(coupon, key) for key in CouponCreate.model_fields}
         data["starts_at"], data["ends_at"] = aware(data["starts_at"]), aware(data["ends_at"])
         data.update(changes)
@@ -98,6 +103,13 @@ def update_coupon(db, actor_id, ident, changes):
 def failure_reason(db, coupon, user_id, subtotal, now):
     if coupon is None:
         return "not_found"
+    if coupon.code in MEMBER_BENEFITS and not coupon.member_benefit:
+        return 'membership_code_conflict'
+    if coupon.member_benefit and not valid_benefit(coupon):
+        return 'membership_policy_conflict'
+    from app.services.loyalty import balance, tier
+    if coupon.target_tier != "all" and coupon.target_tier != tier(balance(db, user_id)):
+        return "tier_mismatch"
     if not coupon.is_active:
         return "inactive"
     if now < aware(coupon.starts_at):
@@ -110,7 +122,10 @@ def failure_reason(db, coupon, user_id, subtotal, now):
         return "counter_capacity"
     if subtotal < coupon.min_order_vnd:
         return "min_order"
-    if db.scalar(select(CouponUsage.id).where(CouponUsage.coupon_id == coupon.id,
+    if coupon.member_benefit:
+        if daily_usage(db, user_id, benefit_day(now)):
+            return 'daily_benefit_used'
+    elif db.scalar(select(CouponUsage.id).where(CouponUsage.coupon_id == coupon.id,
             CouponUsage.user_id == user_id, CouponUsage.status == "active")) is not None:
         return "already_used"
     return None
@@ -138,7 +153,12 @@ def evaluate(db, code, user_id, subtotal, *, lock=False):
     if lock:
         query = query.with_for_update().execution_options(populate_existing=True)
     coupon = db.scalar(query)
-    reason = failure_reason(db, coupon, user_id, subtotal, datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    reason = failure_reason(db, coupon, user_id, subtotal, now)
+    if lock and coupon is not None:
+        coupon._evaluated_at = now
+    if lock and coupon is not None and coupon.member_benefit:
+        coupon._redemption_day = benefit_day(now)
     amounts = None if reason else price(coupon, subtotal)
     if reason is None and amounts is None:
         reason = "invalid_discount"
@@ -155,7 +175,8 @@ def redeem(db, code, user_id, subtotal):
 def record_usage(db, coupon, order, user_id):
     # Caller owns the coupon row lock until the enclosing checkout commits.
     coupon.used_count += 1
-    db.add(CouponUsage(coupon_id=coupon.id, user_id=user_id, order_id=order.id, status="active"))
+    db.add(CouponUsage(coupon_id=coupon.id, user_id=user_id, order_id=order.id, status="active",
+        benefit_day=coupon._redemption_day if coupon.member_benefit else None))
 
 
 def return_usage(db, order):
@@ -199,3 +220,51 @@ def validate_cart(db, user_id, code, cart_item_ids=None):
                   "subtotal_vnd": subtotal, "discount_vnd": Decimal("0.00") if reason else amounts[0],
                   "total_vnd": (subtotal if reason else amounts[1]) + shipping_cost}
     return result
+
+
+def valid_benefit(coupon):
+    expected = MEMBER_BENEFITS.get(coupon.code)
+    return bool(expected and coupon.target_tier == expected[0] and coupon.discount_type == 'percent'
+        and coupon.discount_value == expected[1] and coupon.min_order_vnd == 0
+        and coupon.max_discount_vnd is None and coupon.usage_limit is None)
+
+
+def daily_usage(db, user_id, day):
+    return db.scalar(select(CouponUsage.id).where(CouponUsage.user_id == user_id,
+        CouponUsage.benefit_day == day, CouponUsage.status == 'active')) is not None
+
+
+def provision_member_benefits(db, *, apply=False, activate=False):
+    """Explicit operator action, never called by migration/startup. All-or-nothing."""
+    rows = {c.code: c for c in db.scalars(select(Coupon).where(Coupon.code.in_(MEMBER_BENEFITS)).order_by(Coupon.code).with_for_update())}
+    for code, c in rows.items():
+        if not c.member_benefit or not valid_benefit(c):
+            raise HTTPException(409, 'Existing coupon code conflicts with membership policy: ' + code)
+    result = {'dry_run': not apply, 'activate': activate, 'create': [code for code in MEMBER_BENEFITS if code not in rows]}
+    if apply:
+        for code, (target, percent) in MEMBER_BENEFITS.items():
+            c = rows.get(code)
+            if c is None:
+                c = Coupon(code=code, member_benefit=True, target_tier=target, discount_type='percent',
+                    discount_value=percent, min_order_vnd=0, used_count=0, is_active=False,
+                    starts_at=datetime(2026, 1, 1, tzinfo=timezone.utc), ends_at=datetime(9999, 1, 1, tzinfo=timezone.utc),
+                    description='Membership benefit: once per Vietnam calendar day')
+                db.add(c)
+            if activate:
+                c.is_active = True
+        db.flush()
+    return result
+
+
+def member_benefits(db, user_id):
+    from app.services.loyalty import summary
+    customer = summary(db, user_id)
+    now = datetime.now(timezone.utc)
+    used = daily_usage(db, user_id, benefit_day(now))
+    rows = {c.code: c for c in db.scalars(select(Coupon).where(Coupon.code.in_(MEMBER_BENEFITS)))}
+    return dict(timezone=BENEFIT_TIMEZONE, day=benefit_day(now), used_today=used, items=[dict(
+        code=code, discount_percent=percent, required_tier=target, once_per_day=True,
+        can_combine_points=True, used_today=used, provisioned=code in rows,
+        eligible=target == customer['tier'], available=code in rows and failure_reason(
+            db, rows[code], user_id, rows[code].min_order_vnd, now) is None
+    ) for code, (target, percent) in MEMBER_BENEFITS.items()])

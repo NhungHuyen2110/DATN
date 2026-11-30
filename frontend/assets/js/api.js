@@ -41,6 +41,13 @@ window.LUMIERE_API = {
           : `Yêu cầu thất bại (HTTP ${response.status})`;
       throw new Error(message);
     }
+    if (["/auth/login", "/auth/logout"].includes(path) && options.method === "POST") {
+      // Invalidate checkout intents in every tab on a new authentication session.
+      localStorage.setItem("lumiere_checkout_epoch", crypto.randomUUID());
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith("lumiere_checkout:") || key.startsWith("lumiere_cart_selection:")) sessionStorage.removeItem(key);
+      }
+    }
     return body;
   },
 
@@ -144,6 +151,7 @@ window.LUMIERE_API = {
     const query = new URLSearchParams({ page, page_size: pageSize });
     if (filters.search) query.set("search", filters.search);
     if (filters.is_active !== undefined) query.set("is_active", filters.is_active);
+    if (filters.tier) query.set("tier", filters.tier);
     return this.request("/admin/customers?" + query);
   },
   customer(id) {

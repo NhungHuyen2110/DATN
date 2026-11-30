@@ -37,6 +37,13 @@ class CartTests(profile.ProfileTests):
 
     def cart_call(self, method="GET", path="/cart", body=None, other=False, anonymous=False):
         cookie = None if anonymous else "lumiere_session=" + ("second-token" if other else "test-token")
+        # Test clients explicitly select their cart, just like the storefront.
+        if method == "POST" and path in ("/orders", "/checkout/quote") and body is not None:
+            if 'cart_item_ids' not in body and 'buy_now' not in body:
+                with Session(self.engine) as db:
+                    ids = list(db.scalars(sa.select(self.CartItem.id).join(self.Cart).where(
+                        self.Cart.user_id == (2 if other else 1)).order_by(self.CartItem.id)))
+                body = {**body, 'cart_item_ids': ids}
         return self.call(method=method, path=path, body=body, cookie=cookie)
 
     def add(self, quantity=1, product_id=1, **kwargs):

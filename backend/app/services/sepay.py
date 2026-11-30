@@ -154,6 +154,8 @@ def webhook(db, payload, config):
             payment.provider_transaction_id = ident
             payment.verified_at = datetime.now(timezone.utc)
             order.payment_status = "paid"
+            from app.services.loyalty import reconcile_order
+            reconcile_order(db, order)
         if event.outcome not in {"paid", "outgoing"} and payment.status != "succeeded":
             payment.review_required = True
         db.flush()

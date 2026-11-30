@@ -4,10 +4,10 @@ from contextlib import contextmanager
 from decimal import Decimal, localcontext
 
 from fastapi import HTTPException
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import case, delete, func, or_, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
-from app.models import Order, Role, User, UserSession
+from app.models import LoyaltyAccount, Order, Role, User, UserSession
 from app.schemas.auth import StaffAccountResponse
 from app.services.dashboard import classify, payment_summary_query
 from app.services.orders import lock_user
@@ -45,12 +45,17 @@ def responses(db, users):
         for row in db.execute(query).mappings():
             if classify(row)[0]:
                 spent[row["user_id"]] += row["total_vnd"]
+    from app.services.loyalty import tier
+    points = dict(db.execute(select(LoyaltyAccount.user_id, LoyaltyAccount.total_points).where(LoyaltyAccount.user_id.in_(ids))).all())
+    available = dict(db.execute(select(LoyaltyAccount.user_id, LoyaltyAccount.available_points).where(LoyaltyAccount.user_id.in_(ids))).all())
     return [dict(StaffAccountResponse.model_validate(user).model_dump(),
-                 order_count=counts.get(user.id, 0), total_spent_vnd=spent[user.id])
+                 order_count=counts.get(user.id, 0), total_spent_vnd=spent[user.id],
+                 total_points=int(points.get(user.id, 0)), qualifying_points=int(points.get(user.id, 0)),
+                 available_points=int(available.get(user.id, 0)), tier=tier(points.get(user.id, 0)))
             for user in users]
 
 
-def list_customers(db, page, page_size, search=None, is_active=None):
+def list_customers(db, page, page_size, search=None, is_active=None, tier=None):
     query = customer_query()
     if search:
         # Treat SQL LIKE metacharacters as literal search text.
@@ -60,9 +65,16 @@ def list_customers(db, page, page_size, search=None, is_active=None):
                                  for column in (User.full_name, User.email, User.phone))))
     if is_active is not None:
         query = query.where(User.is_active == is_active)
+    points = func.coalesce(LoyaltyAccount.total_points, 0)
+    from app.core.loyalty_policy import VIP_POINTS, PRO_POINTS
+    tier_expr = case((points >= PRO_POINTS, "pro"), (points >= VIP_POINTS, "vip"), else_="member")
+    query = query.outerjoin(LoyaltyAccount, LoyaltyAccount.user_id == User.id)
+    counts = dict(db.execute(select(tier_expr, func.count()).select_from(User).join(Role).outerjoin(LoyaltyAccount).where(Role.name == "customer").group_by(tier_expr)).all())
+    if tier:
+        query = query.where(tier_expr == tier)
     total = db.scalar(select(func.count()).select_from(query.subquery()))
     users = db.scalars(query.order_by(User.id).offset((page - 1) * page_size).limit(page_size)).all()
-    return {"items": responses(db, users), "total": total, "page": page, "page_size": page_size}
+    return {"items": responses(db, users), "total": total, "page": page, "page_size": page_size, "tier_counts": {t: counts.get(t, 0) for t in ("member", "vip", "pro")}}
 
 
 def customer_detail(db, customer_id):

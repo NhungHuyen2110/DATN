@@ -32,8 +32,39 @@
   let cartBusy = false;
   let cartSelection = new Set();
   let cartShippingPolicy = null;
-  const selectiveCheckout = page === "checkout" &&
-    new URLSearchParams(location.search).get("selection") === "cart";
+  const selectiveCheckout = page === "checkout";
+  let checkoutIntent = null;
+  const checkoutKey = () => "lumiere_checkout:" + new URLSearchParams(location.search).get("intent");
+  const checkoutEpoch = () => localStorage.getItem("lumiere_checkout_epoch");
+  if (page === "checkout") {
+    window.addEventListener("storage", event => { if (event.key === "lumiere_checkout_epoch") location.reload(); });
+    window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
+  }
+  function startCheckout(scope) {
+    const id = crypto.randomUUID();
+    sessionStorage.setItem("lumiere_checkout:" + id, JSON.stringify({
+      userId: user.id, epoch: checkoutEpoch(), created: Date.now(), scope
+    }));
+    location.assign(root + "pages/checkout.html?intent=" + id);
+  }
+  function loadCheckoutIntent() {
+    try {
+      const intent = JSON.parse(sessionStorage.getItem(checkoutKey()));
+      if (!intent || intent.userId !== user?.id || intent.epoch !== checkoutEpoch() ||
+          Date.now() - intent.created > 2 * 60 * 60 * 1000 || intent.created > Date.now()) return;
+      const scope = intent.scope;
+      const positive = n => Number.isInteger(n) && n > 0 && n <= 2147483647;
+      if (scope.buy_now && !scope.cart_item_ids && positive(scope.buy_now.product_id) && positive(scope.buy_now.quantity)) {
+        checkoutIntent = intent;
+      } else if (!scope.buy_now && Array.isArray(scope.cart_item_ids) && scope.cart_item_ids.length &&
+          scope.cart_item_ids.every(positive) && new Set(scope.cart_item_ids).size === scope.cart_item_ids.length) {
+        checkoutIntent = intent;
+        cartSelection = new Set(scope.cart_item_ids);
+      }
+    } catch { /* Missing, expired or malformed intents never expand to the whole cart. */ }
+  }
+  const checkoutScope = () => checkoutIntent?.scope || {};
+  const directPurchase = () => checkoutScope().buy_now;
   const selectionKey = () => `lumiere_cart_selection:${user?.id}:${cartData.id}`;
   function storeSelection() {
     try { sessionStorage.setItem(selectionKey(), JSON.stringify([...cartSelection])); }
@@ -51,7 +82,13 @@
     storeSelection();
   }
   const selectedLines = () => cartLines().filter(i => i.available && cartSelection.has(i.itemId));
-  const checkoutLines = () => selectiveCheckout ? selectedLines() : cartLines().filter(i => i.p.is_visible !== false);
+  const checkoutLines = () => {
+    const direct = directPurchase();
+    if (!direct) return selectedLines();
+    const p = product(direct.product_id);
+    if (!p || p.is_visible === false || p.is_available === false || p.stock < direct.quantity) return [];
+    return [{p, qty: direct.quantity, unitPrice: p.price, lineTotal: p.price * direct.quantity, available: true}];
+  };
   const favorites = () => read(FAV, []);
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
   const product = (id) => P.find((p) => p.id === Number(id));
@@ -169,7 +206,7 @@
                 <path d="m3 7 9 6 9-6"/>
               </svg>
 
-              <span>contact@lumiere.vn</span>
+              <span>lumiere.clientcare@gmail.com</span>
             </div>
 
             <div class="footer-contact-row footer-address">
@@ -481,7 +518,7 @@
                     <path d="m3 7 9 6 9-6"/>
                 </svg>
 
-                <span>contact@lumiere.vn</span>
+                <span>lumiere.clientcare@gmail.com</span>
             </div>
 
         </div>
@@ -913,7 +950,14 @@
       .filter((x) => x.p && Number.isInteger(x.qty) && x.qty > 0);
   const subtotal = () => (page === "checkout" ? checkoutLines() : selectedLines())
     .reduce((sum, i) => sum + i.lineTotal, 0);
-  const shipping = () => !subtotal() || !cartShippingPolicy ? 0 :
+  function validateShippingPolicy(policy) {
+    if (!policy || [policy.flat_fee_vnd, policy.free_from_vnd].some(value =>
+      value == null || String(value).trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0)) {
+      throw Error("Chưa xác nhận được chính sách vận chuyển.");
+    }
+    return policy;
+  }
+  const shipping = () => !cartShippingPolicy ? null :
     (subtotal() >= Number(cartShippingPolicy.free_from_vnd) ? 0 : Number(cartShippingPolicy.flat_fee_vnd));
   const itemsHtml = () =>
     cartLines()
@@ -1708,9 +1752,7 @@
       buyButton.textContent = "ĐANG XỬ LÝ...";
 
       try {
-        cartData = await LUMIERE_API.addCartItem(Number(p.id), quantity);
-
-        location.href = root + "pages/checkout.html";
+        startCheckout({buy_now: {product_id: Number(p.id), quantity}});
       } catch (error) {
         notify(error.message || "Không thể thêm sản phẩm.", true);
       } finally {
@@ -1776,8 +1818,9 @@
         <h2>Tóm tắt đơn hàng</h2>
         <div class="summary-line"><span>Sản phẩm đã chọn</span><strong>${chosen}</strong></div>
         <div class="summary-line"><span>Tạm tính</span><strong id="cart-subtotal">${money(subtotal())}</strong></div>
-        <div class="summary-line"><span>Phí vận chuyển dự kiến</span><strong id="cart-shipping">${!chosen || cartShippingPolicy ? money(shipping()) : "Tính khi đặt hàng"}</strong></div>
-        <div class="summary-line total"><span>Tổng cộng</span><strong class="price" id="cart-total">${money(subtotal() + shipping())}</strong></div>
+        <div class="summary-line"><span>Phí vận chuyển dự kiến</span><strong id="cart-shipping">${!chosen ? "—" : cartShippingPolicy ? (shipping() === 0 ? "Miễn phí" : money(shipping())) : "Chưa xác nhận"}</strong></div>
+        <p id="cart-shipping-note" class="mini-note" ${chosen && cartShippingPolicy ? "" : "hidden"}>${chosen && cartShippingPolicy ? (shipping() === 0 ? "Đơn hàng của bạn được miễn phí vận chuyển." : `Mua thêm ${money(Number(cartShippingPolicy.free_from_vnd) - subtotal())} để được miễn phí vận chuyển.`) : ""}</p>
+        <div class="summary-line total"><span>Tổng cộng</span><strong class="price" id="cart-total">${!chosen ? money(0) : cartShippingPolicy ? money(subtotal() + shipping()) : "Chưa xác nhận"}</strong></div>
         <p class="mini-note">${chosen ? "Tổng tiền chính thức được xác nhận khi đặt hàng. Mã giảm giá được áp dụng tại Checkout." : "Vui lòng chọn sản phẩm để tiếp tục."}</p>
         <button id="cart-checkout" class="button button-dark button-wide" ${chosen && !cartBusy ? "" : "disabled"}>Thanh toán (${chosen}) →</button>
       </aside>
@@ -1800,7 +1843,8 @@
     $("#cart-checkout").onclick = () => {
       if (cartBusy || !selectedLines().length) return;
       storeSelection();
-      location.assign("checkout.html?selection=cart");
+      try { startCheckout({cart_item_ids: [...cartSelection]}); }
+      catch { notify("Không thể lưu lựa chọn thanh toán. Vui lòng cho phép lưu trữ phiên.", true); }
     };
     $("#cart-delete-selected").onclick = async () => {
       if (cartBusy || !cartSelection.size || !confirm("Xóa các sản phẩm đã chọn khỏi giỏ hàng?")) return;
@@ -1911,7 +1955,7 @@
   function auth(which) {
     const reg = which === "register",
       forgot = which === "forgot-password";
-    content.innerHTML = `<section class="auth-page"><div class="auth-photo"><div><div class="eyebrow">LUMIÈRE FINE JEWELRY</div><h2>Vẻ đẹp mang<br>dấu ấn riêng</h2><p>Tinh tế trong từng khoảnh khắc</p></div></div><div class="auth-form"><div class="eyebrow">MY LUMIÈRE</div><h2>${forgot ? "Quên mật khẩu" : reg ? "Tạo tài khoản" : "Đăng nhập"}</h2><p class="page-subtitle">${forgot ? "Nhập địa chỉ email đã đăng ký để khôi phục tài khoản." : reg ? "Khám phá những đặc quyền dành riêng cho bạn" : "Chào mừng bạn trở lại."}</p>${errorBox}${forgot ? '<p class="demo-note">Chưa có API quên mật khẩu. Backend cần triển khai token một lần có thời hạn, gửi qua email. Không hiển thị thông tin tài khoản có tồn tại hay không.</p>' + formField("email", "Email", "email", "required") + '<button class="button button-dark button-wide" id="forgot-demo">GỬI YÊU CẦU (CHƯA KÍCH HOẠT)</button>' : `<form id="auth-form">${reg ? formField("full_name", "Họ tên", "text", 'minlength="2" maxlength="150" required autocomplete="name"') + formField("phone", "Số điện thoại", "tel", 'pattern="0[0-9]{9}" autocomplete="tel"') : ""}${formField("email", "Email", "email", 'required autocomplete="example@gmail.com"')}${formField("password", "Mật khẩu", "password", `${reg ? 'minlength="8" maxlength="128" autocomplete="new-password"' : 'autocomplete="current-password"'} required`)}${reg ? formField("confirm", "Nhập lại mật khẩu", "password", 'minlength="8" required autocomplete="new-password"') : ""}<label class="mini-note"><input id="show-password" type="checkbox"> Hiện mật khẩu</label><button id="auth-submit" class="button button-dark button-wide">${reg ? "ĐĂNG KÝ" : "ĐĂNG NHẬP"}</button></form>`}<p class="mini-note">${reg ? 'Đã có tài khoản? <a class="inline-link" href="login.html">Đăng nhập</a>' : 'Chưa có tài khoản? <a class="inline-link" href="register.html">Đăng ký</a>'}</p>${!reg && !forgot ? '<p><a class="inline-link" href="forgot-password.html">Quên mật khẩu?</a></p>' : ""}</div></section>`;
+    content.innerHTML = `<section class="auth-page"><div class="auth-photo"><div><div class="eyebrow">LUMIÈRE FINE JEWELRY</div><h2>Vẻ đẹp mang<br>dấu ấn riêng</h2><p>Tinh tế trong từng khoảnh khắc</p></div></div><div class="auth-form"><div class="eyebrow">MY LUMIÈRE</div><h2>${forgot ? "Quên mật khẩu" : reg ? "Tạo tài khoản" : "Đăng nhập"}</h2><p class="page-subtitle">${forgot ? "Nhập địa chỉ email đã đăng ký để khôi phục tài khoản." : reg ? "Khám phá những đặc quyền dành riêng cho bạn" : "Chào mừng bạn trở lại."}</p>${errorBox}${forgot ? '<p class="demo-note">Nhập email đã đăng ký để nhận hướng dẫn đặt lại mật khẩu. Liên kết có hiệu lực trong 15 phút và chỉ sử dụng một lần.</p>' + formField("email", "Email", "email", "required") + '<button class="button button-dark button-wide" id="forgot-demo">GỬI YÊU CẦU KHÔI PHỤC</button>' : `<form id="auth-form">${reg ? formField("full_name", "Họ tên", "text", 'minlength="2" maxlength="150" required autocomplete="name"') + formField("phone", "Số điện thoại", "tel", 'pattern="0[0-9]{9}" autocomplete="tel"') : ""}${formField("email", "Email", "email", 'required autocomplete="example@gmail.com"')}${formField("password", "Mật khẩu", "password", `${reg ? 'minlength="8" maxlength="128" autocomplete="new-password"' : 'autocomplete="current-password"'} required`)}${reg ? formField("confirm", "Nhập lại mật khẩu", "password", 'minlength="8" required autocomplete="new-password"') : ""}<label class="mini-note"><input id="show-password" type="checkbox"> Hiện mật khẩu</label><button id="auth-submit" class="button button-dark button-wide">${reg ? "ĐĂNG KÝ" : "ĐĂNG NHẬP"}</button></form>`}<p class="mini-note">${reg ? 'Đã có tài khoản? <a class="inline-link" href="login.html">Đăng nhập</a>' : 'Chưa có tài khoản? <a class="inline-link" href="register.html">Đăng ký</a>'}</p>${!reg && !forgot ? '<p><a class="inline-link" href="forgot-password.html">Quên mật khẩu?</a></p>' : ""}</div></section>`;
     if (forgot) {
       $("#forgot-demo").onclick = () =>
         demo("Yêu cầu khôi phục chưa có backend.");
@@ -2183,10 +2227,11 @@
               </div>
 
               <div class="summary-line">
-                <span>Giảm giá</span>
-                <strong>−${money(order.discount_vnd)}</strong>
+                <span>Mã giảm giá ${esc(order.coupon_code || "")}</span>
+                <strong>−${money(order.coupon_discount_vnd ?? order.discount_vnd)}</strong>
               </div>
 
+              ${Number(order.redeemed_points) > 0 && Number(order.points_discount_vnd) > 0 ? `<div class="summary-line"><span>Điểm thưởng (${Number(order.redeemed_points).toLocaleString('vi-VN')} điểm)</span><strong>−${money(order.points_discount_vnd)}</strong></div>` : ''}
               <div class="summary-line customer-order-grandtotal">
                 <span>Tổng thanh toán</span>
                 <strong>${money(order.total_vnd)}</strong>
@@ -2197,6 +2242,7 @@
 
         </div>`;
 
+        import("./loyalty-ui.js?v=20261130p2").then(module => module.order(content.querySelector(".customer-order-summary"), order.id)).catch(error => notify(error.message, true));
         return;
       }
 
@@ -2637,7 +2683,12 @@
     }
   }
 
+  let accountDispose = () => {};
+  let accountNavigate = () => {};
+  if (page === 'account') window.addEventListener('hashchange', () => accountNavigate());
   function account() {
+    accountDispose();
+    accountDispose = () => {};
     if (!user) {
       content.innerHTML = `
       <div class="empty-panel">
@@ -2649,6 +2700,7 @@
       return;
     }
 
+    const customerAccount = user.role === "customer" || user.role?.name === "customer";
     const initial = String(user.full_name || "L")
       .trim()
       .charAt(0)
@@ -2675,13 +2727,12 @@
         <nav class="my-account-nav"
              aria-label="Điều hướng tài khoản">
 
-          <a href="account.html"
-             class="is-active"
-             aria-current="page">
+          <a href="#profile" data-account-tab="profile">
             <span>Thông tin cá nhân</span>
             <span>›</span>
           </a>
 
+          ${customerAccount ? `<a href="#membership" data-account-tab="membership"><span>Thành viên & điểm thưởng</span><span>›</span></a>` : ''}
           <a href="orders.html">
             <span>Đơn hàng của tôi</span>
             <span>›</span>
@@ -2707,7 +2758,8 @@
 
       </aside>
 
-      <section class="panel my-account-profile">
+      <div class="my-account-content">
+      <section class="panel my-account-profile" data-account-profile>
 
         <div class="my-account-heading">
           <div class="eyebrow">MY LUMIÈRE</div>
@@ -2743,7 +2795,11 @@
 
         </form>
       </section>
-
+      ${customerAccount ? `<section class="account-membership" data-account-membership hidden>
+        <div class="my-account-heading account-membership-heading"><div class="eyebrow">MY LUMIÈRE</div><h2>Thành viên & điểm thưởng</h2><p>Khám phá đặc quyền dành riêng cho bạn</p></div>
+        <div data-account-loyalty></div>
+      </section>` : ''}
+      </div>
     </div>`;
 
     $("#profile-form").onsubmit = async (event) => {
@@ -2778,6 +2834,39 @@
     };
 
     $("#logout-main").onclick = logout;
+    let mounted = false;
+    const layout = content.querySelector('.my-account-layout');
+    const profile = layout.querySelector('[data-account-profile]');
+    const membership = layout.querySelector('[data-account-membership]');
+    const badge = layout.querySelector('.my-account-member');
+    if (customerAccount) {
+      LUMIERE_API.request('/loyalty/me').then(me => {
+        if (!layout.isConnected || mounted || !['member','vip','pro'].includes(me.tier)) return;
+        badge.textContent = me.tier.toUpperCase(); badge.dataset.tier = me.tier;
+      }).catch(() => { /* Keep the neutral badge when the membership API cannot be read. */ });
+    }
+    accountNavigate = () => {
+      if (!layout.isConnected) return;
+      const showMembership = customerAccount && location.hash === '#membership';
+      profile.hidden = showMembership;
+      if (membership) membership.hidden = !showMembership;
+      layout.querySelectorAll('[data-account-tab]').forEach(link => {
+        const active = link.dataset.accountTab === (showMembership ? 'membership' : 'profile');
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+      });
+      if (showMembership && !mounted) {
+        mounted = true;
+        const mount = layout.querySelector('[data-account-loyalty]');
+        import('./customer-loyalty.js?v=20261130ui2').then(module => module.account(mount)).then(dispose => {
+          if (!mount.isConnected) { dispose?.(); return; }
+          accountDispose = dispose || (() => {});
+        }).catch(error => {
+          if (mount.isConnected) { mount.textContent = error.message; mounted = false; }
+        });
+      }
+    };
+    accountNavigate();
   }
 
   async function wishlist() {
@@ -2896,13 +2985,17 @@
   }
 
   function checkout() {
-    if (selectiveCheckout && (!cartSelection.size || [...cartSelection].some(id =>
-      !cartData.items.some(i => i.id === id && i.in_stock)))) {
+    if (!checkoutIntent || (!directPurchase() && (!cartSelection.size || [...cartSelection].some(id =>
+      !cartData.items.some(i => i.id === id && i.in_stock))))) {
       content.innerHTML = '<div class="empty-panel">Lựa chọn không còn hợp lệ hoặc chưa có sản phẩm được chọn. <a href="cart.html">Vui lòng kiểm tra lại giỏ hàng.</a></div>';
       return;
     }
+    if (!user) {
+      content.innerHTML = '<div class="empty-panel">Đăng nhập để thanh toán và sử dụng điểm thưởng. <a href="login.html">Đăng nhập</a></div>';
+      return;
+    }
     const orderLines = checkoutLines();
-    const expectedItems = orderLines.map(i => ({ id: i.itemId, quantity: i.qty, price: i.unitPrice }));
+    const expectedItems = orderLines.map(i => ({ id: i.itemId, productId: i.p.id, quantity: i.qty, price: i.unitPrice }));
     let submitting = false;
     if (!orderLines.length) {
       content.innerHTML =
@@ -2939,44 +3032,18 @@
           ${formField("address", "Địa chỉ nhận hàng", "text", 'required minlength="5"')}
           ${formField("province", "Tỉnh / thành phố", "text", "required")}
 
-          <h3 class="checkout-section-title">02 — Ưu đãi</h3>
+          <h3 class="checkout-section-title">02 — Thanh toán</h3>
 
-          ${formField("coupon-code", "Mã giảm giá", "text", 'maxlength="24" autocomplete="off"')}
-
-          <div class="coupon-actions">
-            <button id="coupon-validate" class="button button-outline" type="button">
-              Áp dụng mã
-            </button>
-            <button id="coupon-remove" class="button button-outline" type="button" hidden>
-              Bỏ mã
-            </button>
-          </div>
-
-          <p id="coupon-result" role="status" aria-live="polite"></p>
-
-          <h3 class="checkout-section-title">03 — Thanh toán</h3>
-
-          <div class="field">
-            <label for="payment-method">Phương thức thanh toán</label>
-
-            <select id="payment-method">
-              <option value="cod">Thanh toán khi nhận hàng (COD)</option>
-              <option value="sepay" disabled>VietQR · Chưa khả dụng</option>
-            </select>
-
-            <small id="sepay-status" class="mini-note">
-              Đang kiểm tra phương thức thanh toán...
-            </small>
-          </div>
-
-          <button class="button button-dark button-wide" type="submit">
-            XÁC NHẬN ĐẶT HÀNG
-          </button>
+          <fieldset class="checkout-payment-options"><legend class="sr-only">Phương thức thanh toán</legend>
+            <label class="checkout-payment-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h18v14H3z"/><circle cx="12" cy="12" r="3"/></svg><span><strong>Thanh toán khi nhận hàng – COD</strong><small>Thanh toán khi nhận được đơn hàng.</small></span><input type="radio" name="payment-method" value="cod" checked></label>
+            <label class="checkout-payment-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 8 9-5 9 5H3Zm2 3v7m7-7v7m7-7v7M3 21h18"/></svg><span><strong>Chuyển khoản ngân hàng – VietQR</strong><small>Quét mã QR để chuyển khoản an toàn.</small></span><input type="radio" name="payment-method" value="sepay" disabled></label>
+          </fieldset>
+          <p id="sepay-status" class="mini-note" role="status">Đang kiểm tra phương thức thanh toán…</p>
         </form>
       </section>
 
       <aside class="summary-card">
-        <h2>Tóm tắt đơn hàng</h2>
+        <h2>Đơn hàng của bạn</h2>
 
         ${orderLines
           .map(
@@ -3001,6 +3068,22 @@
           )
           .join("")}
 
+<div class="checkout-coupon">          <h3 id="coupon-heading">Mã giảm giá</h3>
+
+          <div class="field"><input id="coupon-code" type="text" maxlength="24" autocomplete="off" placeholder="Nhập mã giảm giá" aria-labelledby="coupon-heading"></div>
+
+          <div class="coupon-actions">
+            <button id="coupon-validate" class="button button-outline" type="button">
+              Áp dụng
+            </button>
+            <button id="coupon-remove" class="button button-outline" type="button" hidden>
+              Bỏ mã
+            </button>
+          </div>
+
+          <p id="coupon-result" role="status" aria-live="polite"></p>
+
+</div><section id="checkout-rewards" class="checkout-rewards" aria-label="Sử dụng điểm thưởng"><p role="status">Đang kiểm tra điểm thưởng…</p></section>
         <div class="summary-line">
           <span>Tạm tính</span>
           <strong id="checkout-subtotal">${money(subtotal())}</strong>
@@ -3014,6 +3097,7 @@
           <strong id="checkout-discount"></strong>
         </div>
 
+        <div class="summary-line" id="checkout-points-row" hidden><span>Điểm thưởng (<span id="checkout-points-count"></span> điểm)</span><strong id="checkout-points-discount"></strong></div>
         <div class="summary-line">
           <span>Phí vận chuyển dự kiến</span>
           <strong id="checkout-shipping">Đang tính...</strong>
@@ -3024,14 +3108,34 @@
           <strong id="checkout-total">${money(subtotal())}</strong>
         </div>
 
+        <p class="mini-note">Dự kiến nhận <strong id="checkout-loyalty-points">0</strong> điểm. Điểm chỉ được cộng khi đã giao hàng và thanh toán, không tính phí vận chuyển.</p>
         <p id="checkout-shipping-note" class="mini-note">
           Phí vận chuyển chính xác được xác nhận khi đặt hàng.
         </p>
+        <button id="checkout-submit" form="checkout-form" class="button button-dark button-wide" type="submit" disabled>XÁC NHẬN ĐẶT HÀNG</button>
+        <a class="button button-outline button-wide checkout-back" href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>QUAY LẠI GIỎ HÀNG</a>
+        <p id="checkout-error" role="alert"></p>
       </aside>
     </div>`;
 
+    $("#recipient").value = user.full_name || "";
+    $("#phone").value = user.phone || "";
+    let rewards;
+    const rewardReady = import('./checkout-rewards.js?v=20261130buy1').then(module => module.checkoutRewards({
+      host: $('#checkout-rewards'), customer: user?.role === 'customer', busy: () => submitting || validating > 0,
+      state: () => ({...checkoutScope(), coupon_code:couponCode,
+        recipient:get('recipient'), phone:get('phone'), address:get('address'), province:get('province'),
+        payment:document.querySelector('input[name="payment-method"]:checked')?.value}),
+      phase1Summary:syncSummary
+    })).then(controller => rewards = controller).catch(error => {
+      $('#checkout-error').textContent = 'Chưa tải được báo giá. Vui lòng tải lại trang. ' + error.message;
+      throw error;
+    });
+    // Mark rejection as handled while keeping submit dependent on the same promise.
+    rewardReady.catch(() => {});
     let couponCode = null;
     let sepayReady = false;
+    let shippingKnown = false;
     let couponAmounts = null,
       shippingCost = 0,
       couponRevision = 0,
@@ -3046,6 +3150,8 @@
       already_used: "Bạn đã dùng mã này.",
       min_order: "Đơn hàng chưa đạt giá trị tối thiểu của mã.",
       invalid_discount: "Mức giảm không phù hợp với đơn hàng này.",
+      tier_mismatch: "Mã ưu đãi không áp dụng cho hạng thành viên của bạn.",
+      daily_benefit_used: "Bạn đã sử dụng ưu đãi thành viên hôm nay.",
       counter_capacity: "Mã đã đạt giới hạn sử dụng.",
     };
 
@@ -3053,6 +3159,10 @@
       if (!$("#checkout-form")) return;
 
       const discount = Number(couponAmounts?.discount_vnd || 0);
+      const cents = value => { const [whole, part = ""] = String(value).split("."); return BigInt(whole) * 100n + BigInt((part + "00").slice(0, 2)); };
+      const selectedIds = new Set(checkoutLines().map(line => line.itemId));
+      const amount = couponAmounts ? cents(couponAmounts.subtotal_vnd) : cartData.items.filter(item => selectedIds.has(item.id)).reduce((sum, item) => sum + cents(item.line_total_vnd), 0n);
+      $("#checkout-loyalty-points").textContent = String((amount - cents(couponAmounts?.discount_vnd || "0")) / 1000000n);
 
       $("#checkout-subtotal").textContent = money(
         couponAmounts?.subtotal_vnd ?? subtotal(),
@@ -3068,19 +3178,21 @@
           discount
         : shippingCost;
 
-      $("#checkout-shipping").textContent = money(fee);
+      $("#checkout-shipping").textContent = shippingKnown || couponAmounts ? (fee === 0 ? "Miễn phí" : money(fee)) : "Chưa xác nhận";
 
-      $("#checkout-total").textContent = money(
+      $("#checkout-total").textContent = shippingKnown || couponAmounts ? money(
         couponAmounts?.total_vnd ?? subtotal() + shippingCost,
-      );
+      ) : "Chưa xác nhận";
 
       $("#coupon-remove").hidden = !couponCode;
+      rewards?.sync();
     }
 
     function resetCoupon() {
       couponCode = null;
       couponAmounts = null;
       syncSummary();
+      rewards?.refresh();
     }
 
     async function applyCoupon() {
@@ -3099,7 +3211,10 @@
       output.textContent = "Đang kiểm tra mã…";
 
       try {
-        const result = await LUMIERE_API.validateCoupon(code, selectiveCheckout ? [...cartSelection] : undefined);
+        const quote = await LUMIERE_API.request('/checkout/quote', {method:'POST',
+          body: JSON.stringify({...checkoutScope(), coupon_code:code, redeemed_points:0})});
+        const result = {valid:true, coupon_code:code, subtotal_vnd:quote.subtotal_vnd,
+          discount_vnd:quote.coupon_discount_vnd, total_vnd:quote.total_vnd};
 
         if (
           revision !== couponRevision ||
@@ -3117,6 +3232,7 @@
         $("#coupon-code").value = couponCode;
 
         syncSummary();
+        await rewards?.refresh();
 
         output.textContent = `Đã áp dụng ${couponCode}: giảm ${money(result.discount_vnd)}.`;
 
@@ -3131,6 +3247,7 @@
       } finally {
         validating--;
         $("#coupon-validate").disabled = validating > 0;
+        rewards?.sync();
       }
     }
 
@@ -3138,22 +3255,20 @@
       .then((methods) => {
         if (!$("#checkout-form")) return;
 
-        const sepay = $('#payment-method option[value="sepay"]');
+        const sepay = $('input[name="payment-method"][value="sepay"]');
 
         sepayReady = methods.sepay?.enabled === true;
         sepay.disabled = !sepayReady;
 
-        sepay.textContent = sepayReady
-          ? "Chuyển khoản ngân hàng – VietQR"
-          : "VietQR · Chưa khả dụng";
-
         $("#sepay-status").textContent =
           methods.sepay?.message || "Thanh toán VietQR chưa khả dụng.";
 
-        const fee = Number(methods.shipping?.flat_fee_vnd || 0);
-        const freeFrom = Number(methods.shipping?.free_from_vnd || 0);
+        const policy = validateShippingPolicy(methods.shipping);
+        const fee = Number(policy.flat_fee_vnd);
+        const freeFrom = Number(policy.free_from_vnd);
 
         shippingCost = subtotal() >= freeFrom ? 0 : fee;
+        shippingKnown = true;
 
         syncSummary();
 
@@ -3201,35 +3316,47 @@
         return;
       }
 
-      const button = event.currentTarget.querySelector('button[type="submit"]');
+      const button = $("#checkout-submit");
       submitting = true;
       button.disabled = true;
 
       try {
-        if (get("coupon-code")) {
+        await rewardReady;
+        if (get("coupon-code") && get("coupon-code").toUpperCase() !== couponCode) {
           if (!(await applyCoupon())) {
-            alert($("#coupon-result").textContent);
-            submitting = false;
-            button.disabled = false;
-            return;
+            throw Error($("#coupon-result").textContent);
           }
-        } else {
-          resetCoupon();
         }
 
-        const method = get("payment-method");
+        const method = document.querySelector('input[name="payment-method"]:checked').value;
 
         if (method === "sepay" && !sepayReady)
           throw Error("VietQR chưa được cấu hình hợp lệ. Hãy chọn COD.");
 
-        const latest = await LUMIERE_API.getCart();
-        const fresh = selectiveCheckout ? latest.items.filter(i => cartSelection.has(i.id)) : latest.items;
-        if (fresh.length !== expectedItems.length || expectedItems.some(expected => {
-          const item = fresh.find(i => i.id === expected.id);
-          return !item || item.in_stock === false || item.quantity !== expected.quantity || Number(item.unit_price_vnd) !== expected.price;
-        })) throw Error("Giỏ hàng, giá hoặc tồn kho đã thay đổi. Vui lòng quay lại giỏ hàng để kiểm tra trước khi đặt đơn.");
+        const currentUser = await LUMIERE_API.me();
+        if (currentUser.id !== checkoutIntent.userId || checkoutEpoch() !== checkoutIntent.epoch ||
+            !sessionStorage.getItem(checkoutKey()) || Date.now() - checkoutIntent.created > 2 * 60 * 60 * 1000) {
+          throw Error("Phiên thanh toán đã thay đổi. Vui lòng chọn sản phẩm lại.");
+        }
+        if (directPurchase()) {
+          const expected = expectedItems[0];
+          const fresh = await LUMIERE_API.product(expected.productId);
+          if (fresh.is_visible === false || fresh.is_available === false || fresh.stock < expected.quantity ||
+              Number(fresh.price_vnd) !== expected.price) throw Error("Giá hoặc tồn kho đã thay đổi. Vui lòng chọn sản phẩm lại.");
+        } else {
+          const latest = await LUMIERE_API.getCart();
+          const fresh = latest.items.filter(i => cartSelection.has(i.id));
+          if (fresh.length !== expectedItems.length || expectedItems.some(expected => {
+            const item = fresh.find(i => i.id === expected.id);
+            return !item || item.in_stock === false || item.quantity !== expected.quantity || Number(item.unit_price_vnd) !== expected.price;
+          })) throw Error("Giỏ hàng, giá hoặc tồn kho đã thay đổi. Vui lòng quay lại giỏ hàng để kiểm tra trước khi đặt đơn.");
+        }
+        const rewardRequest = await rewards.prepare();
+        if (document.querySelector('input[name="payment-method"]:checked').value !== method) throw Error('Phương thức thanh toán đã thay đổi. Vui lòng xác nhận lại.');
+        document.querySelectorAll('#checkout-form input, .checkout-coupon button, .checkout-coupon input').forEach(input => input.disabled = true);
         const order = await LUMIERE_API.createOrder({
-          ...(selectiveCheckout ? { cart_item_ids: [...cartSelection] } : {}),
+          ...rewardRequest,
+          ...checkoutScope(),
           recipient_name: get("recipient"),
           phone: get("phone"),
           address: get("address") + ", " + get("province"),
@@ -3237,7 +3364,8 @@
           ...(couponCode ? { coupon_code: couponCode } : {}),
         });
 
-        const purchasedIds = new Set(expectedItems.map(i => i.id));
+        sessionStorage.removeItem(checkoutKey());
+        const purchasedIds = new Set(directPurchase() ? [] : expectedItems.map(i => i.id));
         cartData.items = cartData.items.filter(i => !purchasedIds.has(i.id));
         cartData.total_quantity = cartData.items.reduce((sum, i) => sum + i.quantity, 0);
         cartData.subtotal_vnd = String(cartData.items.reduce((sum, i) => sum + Number(i.line_total_vnd), 0));
@@ -3311,9 +3439,12 @@
 
         </section>`;
       } catch (error) {
-        alert(error.message);
+        $('#checkout-error').textContent = error.message;
         submitting = false;
+        document.querySelectorAll('#checkout-form input, .checkout-coupon button, .checkout-coupon input').forEach(input => input.disabled = false);
+        $('input[name="payment-method"][value="sepay"]').disabled = !sepayReady;
         button.disabled = false;
+        rewards?.sync();
       }
     };
   }
@@ -3669,8 +3800,8 @@
     </div>
     <div>
       <strong>Email liên hệ</strong>
-      <a href="mailto:contact@lumiere.vn">
-        contact@lumiere.vn
+      <a href="mailto:lumiere.clientcare@gmail.com">
+        lumiere.clientcare@gmail.com
       </a>
     </div>
   </div>
@@ -3838,6 +3969,8 @@
   });
   $("#nav-logout").onclick = logout;
   (async () => {
+    // Static pages such as policies own their content renderer and mount point.
+    if (!content) return;
     content.innerHTML =
       '<div class="empty-panel">Đang tải danh mục từ Business API…</div>';
     const [productsResult, authResult] = await Promise.allSettled([
@@ -3863,9 +3996,10 @@
       try {
         cartData = await LUMIERE_API.getCart();
         loadSelection();
+        if (page === "checkout") loadCheckoutIntent();
         if (page === "cart") {
           reconcileSelection();
-          try { cartShippingPolicy = (await LUMIERE_API.paymentMethods()).shipping; }
+          try { cartShippingPolicy = validateShippingPolicy((await LUMIERE_API.paymentMethods()).shipping); }
           catch { /* Checkout will confirm shipping on the server. */ }
         }
       } catch (error) {
@@ -4147,10 +4281,9 @@ document.head.appendChild(reviewStyles);
                 </ol>
 
                 <h3>2. Thời gian và chi phí vận chuyển</h3>
-                <p>Phụ thuộc vào địa chỉ nhận hàng,
-                phương thức vận chuyển và tình trạng đơn hàng.
-                Khách hàng cần kiểm tra thông tin trước khi
-                xác nhận đặt hàng.</p>
+                <p>Phí vận chuyển tiêu chuẩn là 30.000đ trên toàn quốc.
+                LUMIÈRE miễn phí vận chuyển cho đơn hàng có giá trị tiền hàng
+                từ 2.000.000đ trở lên, trước khi áp dụng mã giảm giá và điểm thưởng.</p>
 
                 <h3>3. Theo dõi đơn hàng</h3>
                 <p>Đăng nhập vào tài khoản và truy cập mục

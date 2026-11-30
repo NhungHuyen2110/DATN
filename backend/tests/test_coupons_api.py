@@ -299,7 +299,8 @@ class CouponTests(payment_tests.PaymentTests):
         self.coupon_cart()
         with patch.object(Session, "scalar", scalar), patch.object(Session, "scalars", scalars):
             order = self.coupon_order()[1]
-        locks = [sql for sql in statements if "FOR UPDATE" in sql]
+        locks = [sql for sql in statements if "FOR UPDATE" in sql or "FOR NO KEY UPDATE" in sql]
+        self.assertIn("FOR NO KEY UPDATE", locks[0])
         for sql, table in zip(locks, ("users", "cart_items", "products", "coupons")):
             self.assertIn("FROM " + table, sql)
         self.assertEqual(len(locks), 4)

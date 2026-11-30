@@ -44,6 +44,10 @@ class User(Base):
         nullable=False
     )
 
+    marketing_opt_in: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    marketing_consented_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    marketing_token: Mapped[str | None] = mapped_column(String(64), unique=True)
+
     role: Mapped["Role"] = relationship(
         "Role", back_populates="users"
     )

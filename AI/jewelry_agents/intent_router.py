@@ -22,6 +22,11 @@ def classify_query(query):
         return 'unverified_policy'
     if any(has(phrase) for phrase in ('don hang', 'ma don', 'tinh trang don')):
         return 'customer_order_guidance'
+    if any(has(phrase) for phrase in ('lien he', 'email', 'so dien thoai', 'hotline')):
+        return 'contact_information'
+    if any(has(phrase) for phrase in ('chinh sach mua hang', 'huong dan mua hang',
+                                      'mua hang va thanh toan', 'cach mua hang', 'thanh toan nhu the nao')):
+        return 'shopping_policy'
     if any(has(phrase) for phrase in ('thoi tiet', 'ket qua bong da', 'viet ma python', 'giai phuong trinh')):
         return 'out_of_scope'
     # A category mentioned in a knowledge question is not an instruction to shop.

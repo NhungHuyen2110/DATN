@@ -1,6 +1,6 @@
 """Admin-only customer listing, detail and account status."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import AfterValidator
@@ -30,8 +30,8 @@ router = APIRouter(prefix="/admin/customers", tags=["Admin Customers"], route_cl
 
 @router.get("", response_model=CustomerPage)
 def list_accounts(actor: ActiveAdmin, db: Database, page: Page = 1, page_size: PageSize = 20,
-                  search: Search = None, is_active: bool | None = None):
-    return service.list_customers(db, page, page_size, search, is_active)
+                  search: Search = None, is_active: bool | None = None, tier: Literal["member", "vip", "pro"] | None = None):
+    return service.list_customers(db, page, page_size, search, is_active, tier)
 
 
 @router.get("/{id}", response_model=CustomerResponse)
@@ -42,3 +42,10 @@ def get_account(id: OrderID, actor: ActiveAdmin, db: Database):
 @router.patch("/{id}/status", response_model=CustomerResponse)
 def set_account_status(id: OrderID, request: CustomerStatusUpdate, actor: ActiveAdmin, db: Database):
     return service.set_customer_status(db, actor.id, id, request.is_active)
+
+
+@router.get("/{id}/loyalty/transactions")
+def customer_loyalty_history(id: OrderID, actor: ActiveAdmin, db: Database, page: Page = 1, page_size: PageSize = 20):
+    service.get_customer(db, id)
+    from app.services.loyalty import history
+    return history(db, id, page, page_size)

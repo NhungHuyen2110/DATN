@@ -77,10 +77,10 @@ class OrderTests(cart_tests.CartTests):
         self.assertEqual(detail["items"], body["items"])
 
     def test_empty_cart_and_duplicate_submit(self):
-        self.assertEqual(self.checkout()[0], 409)
+        self.assertEqual(self.checkout()[0], 422)
         self.add()
         self.assertEqual(self.checkout()[0], 201)
-        self.assertEqual(self.checkout()[0], 409)
+        self.assertEqual(self.checkout()[0], 422)
         self.assertEqual(self.order_count(), 1)
 
     def test_out_of_stock_retains_cart_without_order(self):
@@ -250,8 +250,9 @@ class OrderTests(cart_tests.CartTests):
         self.add()
         with patch.object(Session, "_execute_internal", record):
             self.assertEqual(self.checkout()[0], 201)
-        locks = [sql for sql in statements if "FOR UPDATE" in sql]
+        locks = [sql for sql in statements if "FOR UPDATE" in sql or "FOR NO KEY UPDATE" in sql]
         self.assertIn("FROM users", locks[0])
+        self.assertIn("FOR NO KEY UPDATE", locks[0])
         self.assertIn("FROM cart_items", locks[1])
         self.assertIn("FROM products", locks[2])
         self.assertIn("ORDER BY products.id", locks[2])

@@ -1265,6 +1265,8 @@ body:has(.staff-orders-panel) .backend-console>h2{margin:0 0 20px;font-size:26px
 .staff-orders-panel .ap-pager button{border-radius:6px;}
 /* MANAGEMENT - ORDER DETAIL MODAL */
 .staff-order-dialog{width:min(780px,calc(100% - 28px));}
+.staff-order-dialog .stock-dialog-head>div{min-width:0;}
+.staff-order-dialog .stock-dialog-head h2{overflow-wrap:anywhere;}
 .staff-order-eyebrow{display:block;font-size:10px;color:#ad8955;letter-spacing:.12em;margin-bottom:8px;}
 .staff-order-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0;}
 .staff-order-info>div{background:#f0eae1;border-radius:8px;padding:18px;overflow-wrap:anywhere;}
@@ -3156,3 +3158,467 @@ body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"
   body:is([data-area="admin"],[data-area="staff"]):not([data-page="admin-products"]) #page-root .backend-console > h2 { font-size: 26px; }
 }
 body[data-page="product-detail"] .product-description{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow-y:auto}
+/* ========================================
+   LUMIERE - ADMIN CUSTOMERS LOYALTY
+   ======================================== */
+
+/* KPI cards */
+body[data-page="admin-customers"] .customer-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+body[data-page="admin-customers"] .customer-kpis .order-kpi {
+    min-width: 0;
+    padding: 18px 14px;
+    border-radius: 10px;
+}
+
+.customer-kpi-total {
+    border-top: 3px solid #817568;
+}
+
+.customer-kpi-member {
+    border-top: 3px solid #a9a19a;
+}
+
+.customer-kpi-vip {
+    border-top: 3px solid #c5a46d;
+}
+
+.customer-kpi-pro {
+    border-top: 3px solid #605341;
+}
+
+.customer-kpi-vip strong {
+    color: #a4834e;
+}
+
+.customer-kpi-pro strong {
+    color: #605341;
+}
+
+/* Filters */
+body[data-page="admin-customers"] .management-customers-toolbar {
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    gap: 12px;
+    align-items: end;
+}
+
+/* Table layout */
+body[data-page="admin-customers"] #page-root
+.management-customers-panel .management-customers-table {
+    width: 100%;
+    min-width: 780px;
+    table-layout: fixed;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(1) {
+    width: 23%;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(2) {
+    width: 12%;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(3) {
+    width: 7%;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(4) {
+    width: 14%;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(5) {
+    width: 10%;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(6) {
+    width: 15%;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(7) {
+    width: 13%;
+}
+
+body[data-page="admin-customers"]
+.management-customers-table th:nth-child(8) {
+    width: 6%;
+}
+
+body[data-page="admin-customers"] #page-root
+.backend-console .management-customers-table th,
+body[data-page="admin-customers"] #page-root
+.backend-console .management-customers-table td {
+    padding: 14px 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+/* Customer identity */
+body[data-page="admin-customers"] .customer-identity {
+    gap: 8px;
+}
+
+body[data-page="admin-customers"] .customer-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+body[data-page="admin-customers"]
+.customer-identity-copy small {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* Points */
+.customer-points strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #292824;
+}
+
+body[data-page="admin-customers"] #page-root
+.customer-points small {
+    display: block;
+    margin-top: 3px;
+    color: #817568;
+    font-size: 11px;
+}
+
+body[data-page="admin-customers"] #page-root
+.customer-points .customer-available-points {
+    color: #967747;
+}
+
+/* Membership tiers */
+.customer-tier-badge {
+    display: inline-block;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.customer-tier-badge.tier-member {
+    background: #eeece8;
+    color: #77716b;
+}
+
+.customer-tier-badge.tier-vip {
+    background: #f4ead5;
+    color: #96723d;
+}
+
+.customer-tier-badge.tier-pro {
+    background: #39332b;
+    color: #e4c998;
+}
+
+/* Spending and account status */
+body[data-page="admin-customers"] .customer-spent {
+    white-space: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+body[data-page="admin-customers"]
+.management-customer-status {
+    padding: 5px 7px;
+    font-size: 11px;
+    white-space: normal;
+}
+
+/* Compact actions */
+.customer-action-menu {
+    text-align: center;
+}
+
+.customer-action-menu summary {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e1d6c7;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 20px;
+    list-style: none;
+}
+
+.customer-action-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.customer-action-menu summary:hover {
+    background: #f4eee5;
+}
+
+.customer-action-menu .customer-row-actions {
+    margin-top: 8px;
+    min-width: 0;
+}
+
+body[data-page="admin-customers"]
+.customer-action-menu[open] .button-sm {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 5px 3px;
+    font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    body[data-page="admin-customers"] .customer-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    body[data-page="admin-customers"]
+    .management-customers-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="admin-customers"] .customer-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    body[data-page="admin-customers"] .customer-kpis .order-kpi {
+        padding: 12px;
+    }
+}
+/* ========================================
+   ADMIN CUSTOMERS - COMPACT ACTIONS
+   ======================================== */
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(1) {
+    width: 22%;
+}
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(2) {
+    width: 12%;
+}
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(3) {
+    width: 7%;
+}
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(4) {
+    width: 13%;
+}
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(5) {
+    width: 9%;
+}
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(6) {
+    width: 15%;
+}
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(7) {
+    width: 12%;
+}
+
+body[data-page="admin-customers"] #page-root
+.management-customers-table th:nth-child(8) {
+    width: 10%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Icon actions */
+
+body[data-page="admin-customers"] #page-root
+.customer-row-actions.customer-icon-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+body[data-page="admin-customers"] #page-root
+.customer-icon-actions .customer-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+    border: 1px solid #e1d6c7;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.customer-icon-btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+body[data-page="admin-customers"]
+.customer-icon-btn.lock-action:hover {
+    background: #fce9e6;
+    border-color: #d9a19b;
+}
+
+body[data-page="admin-customers"]
+.customer-icon-btn.unlock-action:hover {
+    background: #e8f1e8;
+    border-color: #a8c3ac;
+}
+
+/* ========================================
+   ADMIN CUSTOMERS - DETAIL DIALOG
+   ======================================== */
+
+body[data-page="admin-customers"]
+dialog.stock-dialog.customer-detail-dialog {
+    width: min(780px, calc(100vw - 32px));
+    max-width: none;
+    max-height: 92dvh;
+    box-sizing: border-box;
+    padding: 28px;
+    overflow-y: auto;
+    border-radius: 16px;
+}
+
+body[data-page="admin-customers"]
+.customer-detail-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body[data-page="admin-customers"]
+.customer-detail-history {
+    margin: 24px 0;
+    min-width: 0;
+}
+
+.customer-detail-history h3 {
+    margin: 0 0 18px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.customer-detail-history .table-wrap {
+    border: 1px solid #e5dbcf;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.customer-detail-history .data-table {
+    min-width: 460px;
+}
+
+body[data-page="admin-customers"]
+.customer-detail-dialog .stock-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5dbcf;
+}
+
+body[data-page="admin-customers"]
+.customer-detail-dialog .loyalty-actions button {
+    padding: 8px 14px;
+    background: #fff;
+    border: 1px solid #e1d6c7;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.customer-detail-dialog .loyalty-actions button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    body[data-page="admin-customers"]
+    dialog.stock-dialog.customer-detail-dialog {
+        padding: 16px;
+    }
+
+    body[data-page="admin-customers"]
+    .customer-detail-stats strong {
+        font-size: 16px;
+    }
+}
+/* FIX SIZE - CUSTOMER ACTION ICONS */
+
+body[data-page="admin-customers"] #page-root
+.customer-icon-actions .customer-icon-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    flex: 0 0 36px !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body[data-page="admin-customers"] #page-root
+.customer-icon-actions .customer-icon-btn svg {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    flex-shrink: 0 !important;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="admin-customers"]
+.customer-icon-btn {
+    color: #776345;
+}
+
+body[data-page="admin-customers"]
+.customer-icon-btn.lock-action {
+    color: #b5473c !important;
+}
+
+body[data-page="admin-customers"]
+.customer-icon-btn.unlock-action {
+    color: #34734c !important;
+}

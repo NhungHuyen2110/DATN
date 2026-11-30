@@ -1,12 +1,21 @@
-"""Configurable, deterministic shipping policy. Default keeps existing free-shipping behavior."""
+"""Flat nationwide shipping, based on merchandise before discounts.
+
+Process settings override the shipping-only fallback file. The fallback supports
+existing containers without recreation and survives an ordinary restart.
+"""
 
 from decimal import Decimal
 import os
+from pathlib import Path
+
+from dotenv import dotenv_values
 
 
 def shipping_policy():
-    raw_fee = os.getenv("SHIPPING_FLAT_VND", "0")
-    raw_free_from = os.getenv("SHIPPING_FREE_FROM_VND", "2000000")
+    path = Path(os.getenv("SHIPPING_CONFIG_FILE", "/srv/backend/.shipping.env"))
+    fallback = dotenv_values(path, interpolate=False) if path.is_file() else {}
+    raw_fee = os.getenv("SHIPPING_FLAT_VND") or fallback.get("SHIPPING_FLAT_VND") or "30000"
+    raw_free_from = os.getenv("SHIPPING_FREE_FROM_VND") or fallback.get("SHIPPING_FREE_FROM_VND") or "2000000"
     try:
         fee = Decimal(raw_fee)
         free_from = Decimal(raw_free_from)

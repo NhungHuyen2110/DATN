@@ -40,6 +40,19 @@ services:
       LUMIERE_AI_INTERNAL_URL: http://ai-api:8000
       LUMIERE_PRODUCT_IMAGE_DIR: /srv/product-uploads
       CORS_ORIGINS: http://localhost:${PUBLIC_PORT:-18080},http://127.0.0.1:${PUBLIC_PORT:-18080}
+      SHIPPING_FLAT_VND: ${SHIPPING_FLAT_VND:-30000}
+      SHIPPING_FREE_FROM_VND: ${SHIPPING_FREE_FROM_VND:-2000000}
+      PASSWORD_RESET_BASE_URL: ${PASSWORD_RESET_BASE_URL:-http://localhost:18080}
+      PASSWORD_RESET_DEMO_MODE: 'false'
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-LUMIÈRE Fine Jewelry}
+      SMTP_CONFIG_FILE: /srv/backend/.smtp.env
+      MARKETING_EMAIL_ENABLED: 'false'
+      MARKETING_PUBLIC_BASE_URL: ${MARKETING_PUBLIC_BASE_URL:-}
     volumes: [rebuild_product_images:/srv/product-uploads]
     networks: [edge, business-data, monitoring]
     mem_limit: 768m

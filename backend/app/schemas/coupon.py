@@ -23,6 +23,7 @@ Limit = Annotated[int, Field(strict=True, ge=1, le=2147483647)]
 
 
 class CouponCreate(BaseModel):
+    target_tier: Literal["all", "member", "vip", "pro"] = "all"
     model_config = ConfigDict(extra="forbid")
     code: CouponCode
     discount_type: Literal["fixed", "percent"]
@@ -61,6 +62,7 @@ class CouponCreate(BaseModel):
 
 
 class CouponPatch(BaseModel):
+    target_tier: Literal["all", "member", "vip", "pro"] | None = None
     model_config = ConfigDict(extra="forbid")
     code: CouponCode | None = None
     discount_type: Literal["fixed", "percent"] | None = None

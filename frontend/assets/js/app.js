@@ -173,25 +173,6 @@ function closeDrawer() {
   $("#overlay").hidden = true;
   document.body.classList.remove("no-scroll");
 }
-function showCart() {
-  const entries = Object.entries(state.cart)
-    .map(([id, qty]) => ({ p: getProduct(id), qty }))
-    .filter((x) => x.p);
-  const subtotal = entries.reduce((sum, { p, qty }) => sum + p.price * qty, 0);
-  const shipping = subtotal >= 2000000 || subtotal === 0 ? 0 : 30000;
-  const rows = entries.length
-    ? entries
-        .map(
-          ({ p, qty }) =>
-            `<div class="mini-item"><img src="${p.image}" alt=""><div><h3>${p.name}</h3><p>${money(p.price)}</p><div class="qty"><button data-action="decrease" data-id="${p.id}" aria-label="Giảm">−</button><span>${qty}</span><button data-action="increase" data-id="${p.id}" aria-label="Tăng">+</button></div><button class="small-link" data-action="remove" data-id="${p.id}">Xóa</button></div></div>`,
-        )
-        .join("")
-    : '<p class="empty-drawer">Giỏ hàng đang trống. Hãy khám phá sản phẩm bạn yêu thích.</p>';
-  showDrawer(
-    "Giỏ hàng",
-    `${rows}<div class="drawer-summary"><div><span>Tạm tính</span><strong>${money(subtotal)}</strong></div><div><span>Vận chuyển (minh họa)</span><strong>${money(shipping)}</strong></div><div class="total"><span>Tổng dự kiến</span><strong>${money(subtotal + shipping)}</strong></div><button class="button button-dark button-full" id="checkout-demo" ${!entries.length ? "disabled" : ""}>TIẾP TỤC ĐẶT HÀNG ↗</button><p>Giỏ hàng lưu trên thiết bị. Chưa kết nối đặt hàng/thanh toán thật.</p></div>`,
-  );
-}
 function showWishlist() {
   const items = state.favorites.map(getProduct).filter(Boolean);
   showDrawer(

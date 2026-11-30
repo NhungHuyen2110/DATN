@@ -3,106 +3,124 @@
 (() => {
   const api = window.LUMIERE_API;
   const root = document.body.dataset.root || "../../";
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
-  const money = value => Number(value || 0).toLocaleString("vi-VN") + " ₫";
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (char) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[char],
+    );
+  const money = (value) => Number(value || 0).toLocaleString("vi-VN") + " ₫";
   const statusNames = {
     pending: "Chờ xác nhận",
     confirmed: "Đã xác nhận",
     packing: "Đang đóng gói",
     shipping: "Đang giao",
     delivered: "Đã giao",
-    cancelled: "Đã hủy"
+    cancelled: "Đã hủy",
   };
-  const paymentNames = { unpaid: "Chưa thanh toán", paid: "Đã thanh toán", refunded: "Đã hoàn tiền" };
-
-  
-function shell(mount, section, role) {
-  const labels = {
-    dashboard: "Tổng quan",
-    products: "Sản phẩm",
-    orders: "Đơn hàng",
-    customers: "Khách hàng",
-    staff: "Nhân viên",
-    coupons: "Mã giảm giá",
-    inventory: "Tồn kho",
-    analytics: "Phân tích doanh thu",
-    categories: "Danh mục",
-    brands: "Thương hiệu",
-    contacts: "Liên hệ",
+  const paymentNames = {
+    unpaid: "Chưa thanh toán",
+    paid: "Đã thanh toán",
+    refunded: "Đã hoàn tiền",
   };
 
-  const icons = {
-    dashboard: `
+  function shell(mount, section, role) {
+    const labels = {
+      dashboard: "Tổng quan",
+      products: "Sản phẩm",
+      orders: "Đơn hàng",
+      customers: "Khách hàng",
+      marketing: "Email Marketing",
+      staff: "Nhân viên",
+      coupons: "Mã giảm giá",
+      inventory: "Tồn kho",
+      analytics: "Phân tích doanh thu",
+      categories: "Danh mục",
+      brands: "Thương hiệu",
+      contacts: "Liên hệ",
+    };
+
+    const icons = {
+      dashboard: `
       <rect x="3" y="3" width="7" height="7" rx="1"/>
       <rect x="14" y="3" width="7" height="7" rx="1"/>
       <rect x="3" y="14" width="7" height="7" rx="1"/>
       <rect x="14" y="14" width="7" height="7" rx="1"/>
     `,
 
-    products: `
+      products: `
       <path d="M6 3h12l4 6-10 12L2 9Z"/>
       <path d="M2 9h20M6 3l6 18 6-18"/>
     `,
 
-    orders: `
+      orders: `
       <rect x="5" y="4" width="14" height="17" rx="2"/>
       <path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/>
     `,
 
-    customers: `
+      customers: `
       <circle cx="9" cy="7" r="3"/>
       <path d="M3 21v-3a6 6 0 0 1 12 0v3"/>
       <path d="M16 4a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/>
     `,
+      marketing: `
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <path d="m3 7 9 6 9-6"/>
+      <path d="m3 17 6-6M21 17l-6-6"/>
+    `,
 
-    staff: `
+      staff: `
       <circle cx="12" cy="7" r="4"/>
       <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
     `,
 
-    coupons: `
+      coupons: `
       <path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z"/>
       <path d="m9 15 6-6"/>
       <circle cx="9" cy="9" r=".7"/>
       <circle cx="15" cy="15" r=".7"/>
     `,
 
-    inventory: `
+      inventory: `
       <path d="m12 3 9 5v8l-9 5-9-5V8Z"/>
       <path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/>
     `,
 
-    analytics: `
+      analytics: `
       <path d="M3 3v18h18"/>
       <path d="M7 16v-5M12 16V7M17 16V4"/>
     `,
 
-    categories: `
+      categories: `
       <rect x="3" y="3" width="7" height="7" rx="1"/>
       <rect x="14" y="3" width="7" height="7" rx="1"/>
       <rect x="3" y="14" width="7" height="7" rx="1"/>
       <rect x="14" y="14" width="7" height="7" rx="1"/>
     `,
 
-    brands: `
+      brands: `
       <path d="M3 3h9l9 9-9 9-9-9Z"/>
       <circle cx="7.5" cy="7.5" r="1"/>
     `,
 
-    contacts: `
+      contacts: `
       <rect x="3" y="5" width="18" height="14" rx="2"/>
       <path d="m3 7 9 6 9-6"/>
     `,
 
-    store: `
+      store: `
       <path d="M3 9l2-5h14l2 5v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/>
       <path d="M5 14v7h14v-7M9 21v-6h6v6"/>
     `,
-  };
+    };
 
-  const menuIcon = (key) => `
+    const menuIcon = (key) => `
     <svg class="management-nav-icon"
       viewBox="0 0 24 24"
       fill="none"
@@ -111,15 +129,15 @@ function shell(mount, section, role) {
     </svg>
   `;
 
-  const links =
-    role === "staff"
-      ? [
-          ["orders", "Đơn hàng"],
-          ["inventory", "Tồn kho"],
-        ]
-      : Object.entries(labels);
+    const links =
+      role === "staff"
+        ? [
+            ["orders", "Đơn hàng"],
+            ["inventory", "Tồn kho"],
+          ]
+        : Object.entries(labels);
 
-  mount.innerHTML = `
+    mount.innerHTML = `
     <div class="admin-layout">
 
       <nav class="admin-side"
@@ -172,9 +190,8 @@ function shell(mount, section, role) {
     </div>
   `;
 
-  return mount.querySelector("#console-body");
-}
-
+    return mount.querySelector("#console-body");
+  }
 
   function showError(target, error) {
     target.innerHTML = `<div class="form-alert" role="alert">${esc(error.message || error)}</div>`;
@@ -237,7 +254,6 @@ function shell(mount, section, role) {
     );
   }
 
-
   async function loadAllProducts(admin = false, staff = false) {
     const rows = [];
     let page = 1;
@@ -245,7 +261,9 @@ function shell(mount, section, role) {
     do {
       const payload = admin
         ? await api.adminProducts(page, 100)
-        : staff ? await api.request(`/staff/products?page=${page}&page_size=100`) : await api.products(page, 100);
+        : staff
+          ? await api.request(`/staff/products?page=${page}&page_size=100`)
+          : await api.products(page, 100);
       rows.push(...payload.items);
       total = payload.total;
       page += 1;
@@ -806,6 +824,12 @@ function shell(mount, section, role) {
           </table>
         </div>
 
+        <div class="order-amount-breakdown">
+          <div class="summary-line"><span>Tiền hàng</span><strong>${money(order.subtotal_vnd)}</strong></div>
+          <div class="summary-line"><span>Giảm giá coupon</span><strong>−${money(order.coupon_discount_vnd ?? order.discount_vnd)}</strong></div>
+          <div class="summary-line"><span>Giảm bằng điểm thưởng</span><strong>−${money(order.points_discount_vnd)}</strong></div>
+          <div class="summary-line"><span>Phí vận chuyển</span><strong>${money(order.shipping_vnd)}</strong></div>
+        </div>
         <div class="staff-order-total">
           <span>Tổng thanh toán</span>
           <strong>${money(order.total_vnd ?? summary.total_vnd)}</strong>
@@ -962,34 +986,35 @@ function shell(mount, section, role) {
     });
   }
 
-  
-async function renderCustomers(target) {
-  let page = 1;
-  let search = "";
-  let active = "";
-  const pageSize = 10;
+  async function renderCustomers(target) {
+    let page = 1;
+    let search = "";
+    let active = "";
+    let tier = "";
+    const pageSize = 10;
 
-  async function draw() {
-    const filters = {
-      search,
-      ...(active === "" ? {} : { is_active: active === "active" }),
-    };
+    async function draw() {
+      const filters = {
+        search,
+        ...(tier ? { tier } : {}),
+        ...(active === "" ? {} : { is_active: active === "active" }),
+      };
 
-    const [result, all, activeResult, lockedResult] = await Promise.all([
-      api.adminCustomers(page, pageSize, filters),
-      api.adminCustomers(1, 1, {}),
-      api.adminCustomers(1, 1, { is_active: true }),
-      api.adminCustomers(1, 1, { is_active: false }),
-    ]);
+      const [result, all, activeResult, lockedResult] = await Promise.all([
+        api.adminCustomers(page, pageSize, filters),
+        api.adminCustomers(1, 1, {}),
+        api.adminCustomers(1, 1, { is_active: true }),
+        api.adminCustomers(1, 1, { is_active: false }),
+      ]);
 
-    const totalPages = Math.max(1, Math.ceil(result.total / pageSize));
+      const totalPages = Math.max(1, Math.ceil(result.total / pageSize));
 
-    if (page > totalPages) {
-      page = totalPages;
-      return draw();
-    }
+      if (page > totalPages) {
+        page = totalPages;
+        return draw();
+      }
 
-    target.innerHTML = `
+      target.innerHTML = `
       <div class="panel management-customers-panel">
 
         <p class="customers-description">
@@ -998,22 +1023,28 @@ async function renderCustomers(target) {
 
         <div class="customer-kpis">
 
-          <article class="order-kpi">
+          <article class="order-kpi customer-kpi-total">
             <span>Tổng khách hàng</span>
             <strong>${all.total}</strong>
-            <small>Toàn bộ tài khoản khách hàng</small>
+            <small>Toàn bộ tài khoản</small>
           </article>
 
-          <article class="order-kpi">
-            <span>Đang hoạt động</span>
-            <strong>${activeResult.total}</strong>
-            <small>Tài khoản đang được sử dụng</small>
+          <article class="order-kpi customer-kpi-member">
+            <span>MEMBER</span>
+            <strong>${all.tier_counts?.member ?? "—"}</strong>
+            <small>Thành viên tiêu chuẩn</small>
           </article>
 
-          <article class="order-kpi">
-            <span>Đã khóa</span>
-            <strong>${lockedResult.total}</strong>
-            <small>Tài khoản bị hạn chế truy cập</small>
+          <article class="order-kpi customer-kpi-vip">
+            <span>VIP</span>
+            <strong>${all.tier_counts?.vip ?? "—"}</strong>
+            <small>Thành viên ưu tiên</small>
+          </article>
+
+          <article class="order-kpi customer-kpi-pro">
+            <span>PRO</span>
+            <strong>${all.tier_counts?.pro ?? "—"}</strong>
+            <small>Thành viên cao cấp</small>
           </article>
 
         </div>
@@ -1022,6 +1053,7 @@ async function renderCustomers(target) {
           <h3>Danh sách khách hàng</h3>
         </div>
 
+        
         <div class="management-customers-toolbar">
 
           <label>
@@ -1031,6 +1063,24 @@ async function renderCustomers(target) {
               type="search"
               value="${esc(search)}"
               placeholder="Tìm tên, email, số điện thoại...">
+          </label>
+
+          <label>
+            <span>Hạng thành viên</span>
+
+            <select id="customer-tier">
+              <option value="">Tất cả hạng</option>
+              ${["member", "vip", "pro"]
+                .map(
+                  (t) => `
+                <option value="${t}"
+                  ${tier === t ? "selected" : ""}>
+                  ${t.toUpperCase()}
+                </option>
+              `,
+                )
+                .join("")}
+            </select>
           </label>
 
           <label>
@@ -1068,7 +1118,7 @@ async function renderCustomers(target) {
                 <th>Khách hàng</th>
                 <th>Ngày tham gia</th>
                 <th>Số đơn</th>
-                <th>Chi tiêu</th>
+                <th>Điểm</th><th>Hạng</th><th>Chi tiêu</th>
                 <th>Trạng thái</th>
                 <th>Thao tác</th>
               </tr>
@@ -1117,6 +1167,30 @@ async function renderCustomers(target) {
 
                   <td>${customer.order_count}</td>
 
+                  <td class="customer-points">
+                    <strong>
+                      ${Number(customer.qualifying_points ?? customer.total_points ?? 0).toLocaleString("vi-VN")}
+                    </strong>
+
+                    <small>Điểm xét hạng</small>
+
+                    <small class="customer-available-points">
+                      Khả dụng:
+                      ${
+                        customer.available_points == null
+                          ? "—"
+                          : Number(customer.available_points).toLocaleString(
+                              "vi-VN",
+                            )
+                      }
+                    </small>
+                  </td>
+
+                  <td>
+                    <span class="customer-tier-badge tier-${esc(customer.tier)}">
+                      ${esc(customer.tier.toUpperCase())}
+                    </span>
+                  </td>
                   <td class="customer-spent">
                     ${money(customer.total_spent_vnd)}
                   </td>
@@ -1131,20 +1205,45 @@ async function renderCustomers(target) {
                   </td>
 
                   <td>
-                    <div class="customer-row-actions">
+                    <div class="customer-row-actions customer-icon-actions">
 
-                      <button class="button-sm"
+                      <button class="button-sm customer-icon-btn"
                         type="button"
-                        data-detail="${customer.id}">
-                        Chi tiết
+                        data-detail="${customer.id}"
+                        title="Xem chi tiết"
+                        aria-label="Xem chi tiết">
+
+                        <svg viewBox="0 0 24 24" fill="none">
+                          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                          <circle cx="12" cy="12" r="3"/>
+                        </svg>
+
                       </button>
 
-                      <button class="button-sm customer-toggle
+                      <button class="button-sm customer-icon-btn customer-toggle
                         ${customer.is_active ? "lock-action" : "unlock-action"}"
                         type="button"
-                        data-toggle="${customer.id}">
+                        data-toggle="${customer.id}"
+                        title="${customer.is_active ? "Khóa tài khoản" : "Mở khóa tài khoản"}"
+                        aria-label="${customer.is_active ? "Khóa tài khoản" : "Mở khóa tài khoản"}">
 
-                        ${customer.is_active ? "Khóa tài khoản" : "Mở khóa"}
+                        ${
+                          customer.is_active
+                            ? `
+                          <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="5" y="10" width="14" height="11" rx="2"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                            <path d="M12 14v3"/>
+                          </svg>
+                        `
+                            : `
+                          <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="5" y="10" width="14" height="11" rx="2"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0"/>
+                            <path d="M12 14v3"/>
+                          </svg>
+                        `
+                        }
 
                       </button>
 
@@ -1157,7 +1256,7 @@ async function renderCustomers(target) {
                   .join("") ||
                 `
                 <tr>
-                  <td colspan="6" class="customer-empty">
+                  <td colspan="8" class="customer-empty">
                     Không tìm thấy khách hàng phù hợp.
                   </td>
                 </tr>
@@ -1191,50 +1290,55 @@ async function renderCustomers(target) {
       </div>
     `;
 
-    const searchInput = target.querySelector("#customer-search");
-    const statusFilter = target.querySelector("#customer-active");
+      target.querySelector("#customer-tier").onchange = (event) => {
+        tier = event.target.value;
+        page = 1;
+        draw().catch(showErrorToast);
+      };
+      const searchInput = target.querySelector("#customer-search");
+      const statusFilter = target.querySelector("#customer-active");
 
-    searchInput.addEventListener("change", () => {
-      search = searchInput.value.trim();
-      page = 1;
-      draw().catch((error) => showErrorToast(error));
-    });
+      searchInput.addEventListener("change", () => {
+        search = searchInput.value.trim();
+        page = 1;
+        draw().catch((error) => showErrorToast(error));
+      });
 
-    searchInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        searchInput.blur();
-      }
-    });
+      searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          searchInput.blur();
+        }
+      });
 
-    statusFilter.addEventListener("change", () => {
-      active = statusFilter.value;
-      page = 1;
-      draw().catch((error) => showErrorToast(error));
-    });
+      statusFilter.addEventListener("change", () => {
+        active = statusFilter.value;
+        page = 1;
+        draw().catch((error) => showErrorToast(error));
+      });
 
-    target.querySelector("#customer-prev").onclick = () => {
-      page--;
-      draw().catch((error) => showErrorToast(error));
-    };
+      target.querySelector("#customer-prev").onclick = () => {
+        page--;
+        draw().catch((error) => showErrorToast(error));
+      };
 
-    target.querySelector("#customer-next").onclick = () => {
-      page++;
-      draw().catch((error) => showErrorToast(error));
-    };
+      target.querySelector("#customer-next").onclick = () => {
+        page++;
+        draw().catch((error) => showErrorToast(error));
+      };
 
-    // Modal xem chi tiết khách hàng
+      // Modal xem chi tiết khách hàng
 
-    target.querySelectorAll("[data-detail]").forEach((button) => {
-      button.onclick = async () => {
-        button.disabled = true;
+      target.querySelectorAll("[data-detail]").forEach((button) => {
+        button.onclick = async () => {
+          button.disabled = true;
 
-        try {
-          const customer = await api.customer(button.dataset.detail);
+          try {
+            const customer = await api.customer(button.dataset.detail);
 
-          const dialog = document.createElement("dialog");
-          dialog.className = "stock-dialog customer-detail-dialog";
+            const dialog = document.createElement("dialog");
+            dialog.className = "stock-dialog customer-detail-dialog";
 
-          dialog.innerHTML = `
+            dialog.innerHTML = `
             <div class="stock-dialog-head">
               <h2>Chi tiết khách hàng</h2>
               <button type="button" data-close
@@ -1292,6 +1396,42 @@ async function renderCustomers(target) {
                 <strong>${money(customer.total_spent_vnd)}</strong>
               </article>
 
+              <article>
+                <span>Hạng thành viên</span>
+                <strong>
+                  ${esc(String(customer.tier || "—").toUpperCase())}
+                </strong>
+              </article>
+
+              <article>
+                <span>Điểm xét hạng</span>
+                <strong>
+                  ${Number(customer.qualifying_points ?? customer.total_points ?? 0).toLocaleString("vi-VN")}
+                </strong>
+              </article>
+
+              <article>
+                <span>Điểm khả dụng</span>
+                <strong>
+                  ${
+                    customer.available_points == null
+                      ? "—"
+                      : Number(customer.available_points).toLocaleString("vi-VN")
+                  }
+                </strong>
+              </article>
+
+              <article>
+                <span>Giá trị điểm khả dụng</span>
+                <strong>
+                  ${
+                    customer.available_points == null
+                      ? "—"
+                      : money(customer.available_points * 100)
+                  }
+                </strong>
+              </article>
+
             </div>
 
             <div class="stock-dialog-actions">
@@ -1301,38 +1441,57 @@ async function renderCustomers(target) {
             </div>
           `;
 
-          target.appendChild(dialog);
+            target.appendChild(dialog);
 
-          dialog.querySelectorAll("[data-close]").forEach((close) => {
-            close.onclick = () => dialog.close();
-          });
+            dialog.querySelectorAll("[data-close]").forEach((close) => {
+              close.onclick = () => dialog.close();
+            });
 
-          dialog.addEventListener("close", () => dialog.remove());
-          dialog.showModal();
-        } catch (error) {
-          showErrorToast(error);
-        } finally {
-          button.disabled = false;
-        }
-      };
-    });
+            dialog.addEventListener("close", () => dialog.remove());
 
-    // Modal xác nhận khóa hoặc mở khóa
+            const ledger = document.createElement("div");
+            ledger.className = "customer-detail-history";
 
-    target.querySelectorAll("[data-toggle]").forEach((button) => {
-      button.onclick = () => {
-        const customer = result.items.find(
-          (item) => Number(item.id) === Number(button.dataset.toggle),
-        );
+            const footer = dialog.querySelector(".stock-dialog-actions");
 
-        if (!customer) return;
+            if (footer) {
+              footer.before(ledger);
+            } else {
+              dialog.append(ledger);
+            }
 
-        const locking = customer.is_active;
+            dialog.showModal();
 
-        const dialog = document.createElement("dialog");
-        dialog.className = "stock-dialog customer-confirm-dialog";
+            const loyaltyModule = await import("./loyalty-ui.js");
 
-        dialog.innerHTML = `
+            await loyaltyModule.history(
+              ledger,
+              `/admin/customers/${customer.id}/loyalty/transactions`,
+            );
+          } catch (error) {
+            showErrorToast(error);
+          } finally {
+            button.disabled = false;
+          }
+        };
+      });
+
+      // Modal xác nhận khóa hoặc mở khóa
+
+      target.querySelectorAll("[data-toggle]").forEach((button) => {
+        button.onclick = () => {
+          const customer = result.items.find(
+            (item) => Number(item.id) === Number(button.dataset.toggle),
+          );
+
+          if (!customer) return;
+
+          const locking = customer.is_active;
+
+          const dialog = document.createElement("dialog");
+          dialog.className = "stock-dialog customer-confirm-dialog";
+
+          dialog.innerHTML = `
           <div class="stock-dialog-head">
             <h2>${locking ? "Khóa tài khoản" : "Mở khóa tài khoản"}</h2>
             <button type="button" data-close
@@ -1375,81 +1534,79 @@ async function renderCustomers(target) {
           </div>
         `;
 
-        target.appendChild(dialog);
+          target.appendChild(dialog);
 
-        const save = dialog.querySelector("#customer-toggle-save");
-        const errorBox = dialog.querySelector("#customer-toggle-error");
-        const closes = dialog.querySelectorAll("[data-close]");
+          const save = dialog.querySelector("#customer-toggle-save");
+          const errorBox = dialog.querySelector("#customer-toggle-error");
+          const closes = dialog.querySelectorAll("[data-close]");
 
-        let saving = false;
+          let saving = false;
 
-        closes.forEach((close) => {
-          close.onclick = () => dialog.close();
-        });
+          closes.forEach((close) => {
+            close.onclick = () => dialog.close();
+          });
 
-        dialog.addEventListener("close", () => dialog.remove());
+          dialog.addEventListener("close", () => dialog.remove());
 
-        dialog.addEventListener("cancel", (event) => {
-          if (saving) event.preventDefault();
-        });
+          dialog.addEventListener("cancel", (event) => {
+            if (saving) event.preventDefault();
+          });
 
-        save.onclick = async () => {
-          if (saving) return;
+          save.onclick = async () => {
+            if (saving) return;
 
-          saving = true;
-          save.disabled = true;
-          save.textContent = "Đang xử lý...";
-          errorBox.hidden = true;
+            saving = true;
+            save.disabled = true;
+            save.textContent = "Đang xử lý...";
+            errorBox.hidden = true;
 
-          closes.forEach((close) => (close.disabled = true));
+            closes.forEach((close) => (close.disabled = true));
 
-          try {
-            await api.setCustomerStatus(customer.id, !locking);
-          } catch (error) {
-            errorBox.textContent = error.message;
-            errorBox.hidden = false;
+            try {
+              await api.setCustomerStatus(customer.id, !locking);
+            } catch (error) {
+              errorBox.textContent = error.message;
+              errorBox.hidden = false;
 
-            saving = false;
-            save.disabled = false;
-            save.textContent = locking ? "Xác nhận khóa" : "Xác nhận mở khóa";
+              saving = false;
+              save.disabled = false;
+              save.textContent = locking ? "Xác nhận khóa" : "Xác nhận mở khóa";
 
-            closes.forEach((close) => (close.disabled = false));
-            return;
-          }
+              closes.forEach((close) => (close.disabled = false));
+              return;
+            }
 
-          dialog.close();
+            dialog.close();
 
-          showSuccessToast(
-            locking
-              ? "Đã khóa tài khoản khách hàng."
-              : "Đã mở khóa tài khoản khách hàng.",
-          );
+            showSuccessToast(
+              locking
+                ? "Đã khóa tài khoản khách hàng."
+                : "Đã mở khóa tài khoản khách hàng.",
+            );
 
-          try {
-            await draw();
-          } catch (error) {
-            showError(target, error);
-          }
+            try {
+              await draw();
+            } catch (error) {
+              showError(target, error);
+            }
+          };
+
+          dialog.showModal();
         };
+      });
+    }
 
-        dialog.showModal();
-      };
-    });
+    await draw();
   }
 
-  await draw();
-}
+  async function renderStaff(target) {
+    let currentPage = 1;
+    let search = "";
+    let active = "";
 
+    const pageSize = 10;
 
-  
-async function renderStaff(target) {
-  let currentPage = 1;
-  let search = "";
-  let active = "";
-
-  const pageSize = 10;
-
-  const avatar = `
+    const avatar = `
     <div class="customer-avatar">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <circle cx="12" cy="8" r="3.5"/>
@@ -1458,35 +1615,35 @@ async function renderStaff(target) {
     </div>
   `;
 
-  function normalize(value) {
-    return String(value ?? "")
-      .toLocaleLowerCase("vi")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/đ/g, "d")
-      .trim();
-  }
-
-  async function draw() {
-    const result = await api.adminStaff(1, 20);
-    const rows = [...result.items];
-
-    let nextPage = 2;
-
-    while (rows.length < result.total) {
-      const next = await api.adminStaff(nextPage, 20);
-
-      if (!next.items.length) break;
-
-      rows.push(...next.items);
-      nextPage++;
+    function normalize(value) {
+      return String(value ?? "")
+        .toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
     }
 
-    const activeCount = rows.filter((staff) => staff.is_active).length;
+    async function draw() {
+      const result = await api.adminStaff(1, 20);
+      const rows = [...result.items];
 
-    const lockedCount = rows.filter((staff) => !staff.is_active).length;
+      let nextPage = 2;
 
-    target.innerHTML = `
+      while (rows.length < result.total) {
+        const next = await api.adminStaff(nextPage, 20);
+
+        if (!next.items.length) break;
+
+        rows.push(...next.items);
+        nextPage++;
+      }
+
+      const activeCount = rows.filter((staff) => staff.is_active).length;
+
+      const lockedCount = rows.filter((staff) => !staff.is_active).length;
+
+      target.innerHTML = `
       <div class="panel management-staff-panel">
 
         <div class="management-staff-head">
@@ -1660,92 +1817,94 @@ async function renderStaff(target) {
       </div>
     `;
 
-    const searchInput = target.querySelector("#staff-search");
-    const statusFilter = target.querySelector("#staff-active");
+      const searchInput = target.querySelector("#staff-search");
+      const statusFilter = target.querySelector("#staff-active");
 
-    const previous = target.querySelector("#staff-prev");
-    const next = target.querySelector("#staff-next");
+      const previous = target.querySelector("#staff-prev");
+      const next = target.querySelector("#staff-next");
 
-    const tableRows = [...target.querySelectorAll("[data-staff-id]")];
+      const tableRows = [...target.querySelectorAll("[data-staff-id]")];
 
-    statusFilter.value = active;
+      statusFilter.value = active;
 
-    function applyFilters(resetPage = false) {
-      if (resetPage) currentPage = 1;
+      function applyFilters(resetPage = false) {
+        if (resetPage) currentPage = 1;
 
-      const keyword = normalize(search);
+        const keyword = normalize(search);
 
-      const matched = rows.filter((staff) => {
-        const searchable = normalize(
-          `${staff.full_name} ${staff.email} ${staff.phone || ""}`,
+        const matched = rows.filter((staff) => {
+          const searchable = normalize(
+            `${staff.full_name} ${staff.email} ${staff.phone || ""}`,
+          );
+
+          return (
+            searchable.includes(keyword) &&
+            (!active ||
+              (active === "active" && staff.is_active) ||
+              (active === "locked" && !staff.is_active))
+          );
+        });
+
+        const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+
+        currentPage = Math.min(currentPage, totalPages);
+
+        const start = (currentPage - 1) * pageSize;
+
+        const visible = new Set(
+          matched
+            .slice(start, start + pageSize)
+            .map((staff) => String(staff.id)),
         );
 
-        return (
-          searchable.includes(keyword) &&
-          (!active ||
-            (active === "active" && staff.is_active) ||
-            (active === "locked" && !staff.is_active))
-        );
-      });
+        tableRows.forEach((row) => {
+          row.hidden = !visible.has(row.dataset.staffId);
+        });
 
-      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+        target.querySelector("#staff-empty").hidden = matched.length !== 0;
 
-      currentPage = Math.min(currentPage, totalPages);
+        target.querySelector("#staff-count").textContent =
+          `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} nhân viên`;
 
-      const start = (currentPage - 1) * pageSize;
+        target.querySelector("#staff-page-info").textContent =
+          `Trang ${currentPage} / ${totalPages}`;
 
-      const visible = new Set(
-        matched.slice(start, start + pageSize).map((staff) => String(staff.id)),
-      );
+        previous.disabled = currentPage <= 1;
+        next.disabled = currentPage >= totalPages;
+      }
 
-      tableRows.forEach((row) => {
-        row.hidden = !visible.has(row.dataset.staffId);
-      });
+      searchInput.oninput = () => {
+        search = searchInput.value;
+        applyFilters(true);
+      };
 
-      target.querySelector("#staff-empty").hidden = matched.length !== 0;
+      statusFilter.onchange = () => {
+        active = statusFilter.value;
+        applyFilters(true);
+      };
 
-      target.querySelector("#staff-count").textContent =
-        `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} nhân viên`;
+      previous.onclick = () => {
+        currentPage--;
+        applyFilters();
+      };
 
-      target.querySelector("#staff-page-info").textContent =
-        `Trang ${currentPage} / ${totalPages}`;
+      next.onclick = () => {
+        currentPage++;
+        applyFilters();
+      };
 
-      previous.disabled = currentPage <= 1;
-      next.disabled = currentPage >= totalPages;
-    }
-
-    searchInput.oninput = () => {
-      search = searchInput.value;
-      applyFilters(true);
-    };
-
-    statusFilter.onchange = () => {
-      active = statusFilter.value;
-      applyFilters(true);
-    };
-
-    previous.onclick = () => {
-      currentPage--;
       applyFilters();
-    };
 
-    next.onclick = () => {
-      currentPage++;
-      applyFilters();
-    };
+      // Modal thêm hoặc chỉnh sửa nhân viên
 
-    applyFilters();
+      function openStaffEditor(staff = null) {
+        const editing = staff !== null;
 
-    // Modal thêm hoặc chỉnh sửa nhân viên
+        const dialog = document.createElement("dialog");
+        dialog.className = "stock-dialog staff-editor-dialog";
+        dialog.setAttribute("aria-labelledby", "staff-editor-title");
 
-    function openStaffEditor(staff = null) {
-      const editing = staff !== null;
-
-      const dialog = document.createElement("dialog");
-      dialog.className = "stock-dialog staff-editor-dialog";
-      dialog.setAttribute("aria-labelledby", "staff-editor-title");
-
-      dialog.innerHTML = `
+        dialog.innerHTML = `
         <div class="stock-dialog-head">
 
           <h2 id="staff-editor-title">
@@ -1867,143 +2026,147 @@ async function renderStaff(target) {
         </form>
       `;
 
-      target.appendChild(dialog);
+        target.appendChild(dialog);
 
-      const form = dialog.querySelector("#staff-editor-form");
-      const save = dialog.querySelector("#staff-editor-save");
-      const errorBox = dialog.querySelector("#staff-editor-error");
+        const form = dialog.querySelector("#staff-editor-form");
+        const save = dialog.querySelector("#staff-editor-save");
+        const errorBox = dialog.querySelector("#staff-editor-error");
 
-      const closes = dialog.querySelectorAll("[data-close]");
-      const password = dialog.querySelector("#staff-password");
-      const passwordToggle = dialog.querySelector("#staff-password-toggle");
+        const closes = dialog.querySelectorAll("[data-close]");
+        const password = dialog.querySelector("#staff-password");
+        const passwordToggle = dialog.querySelector("#staff-password-toggle");
 
-      let saving = false;
+        let saving = false;
 
-      if (passwordToggle) {
-        passwordToggle.onclick = () => {
-          const hidden = password.type === "password";
+        if (passwordToggle) {
+          passwordToggle.onclick = () => {
+            const hidden = password.type === "password";
 
-          password.type = hidden ? "text" : "password";
+            password.type = hidden ? "text" : "password";
 
-          passwordToggle.textContent = hidden ? "Ẩn" : "Hiện";
+            passwordToggle.textContent = hidden ? "Ẩn" : "Hiện";
+          };
+        }
+
+        closes.forEach((close) => {
+          close.onclick = () => dialog.close();
+        });
+
+        dialog.addEventListener("close", () => dialog.remove());
+
+        dialog.addEventListener("cancel", (event) => {
+          if (saving) event.preventDefault();
+        });
+
+        form.onsubmit = async (event) => {
+          event.preventDefault();
+
+          if (saving) return;
+
+          const full_name = dialog.querySelector("#staff-name").value.trim();
+
+          const email = dialog.querySelector("#staff-email").value.trim();
+
+          const phone =
+            dialog.querySelector("#staff-phone").value.trim() || null;
+
+          if (
+            !full_name ||
+            (!editing && (!email || password.value.length < 8))
+          ) {
+            errorBox.textContent = "Vui lòng nhập đầy đủ thông tin hợp lệ.";
+
+            errorBox.hidden = false;
+            return;
+          }
+
+          saving = true;
+          save.disabled = true;
+          save.textContent = "Đang lưu...";
+          errorBox.hidden = true;
+
+          closes.forEach((close) => (close.disabled = true));
+
+          try {
+            if (editing) {
+              await api.updateStaff(staff.id, {
+                full_name,
+                phone,
+              });
+            } else {
+              await api.createStaff({
+                full_name,
+                email,
+                password: password.value,
+                phone,
+              });
+            }
+          } catch (error) {
+            errorBox.textContent = error.message;
+            errorBox.hidden = false;
+
+            saving = false;
+            save.disabled = false;
+
+            save.textContent = editing ? "Lưu thay đổi" : "Tạo tài khoản";
+
+            closes.forEach((close) => (close.disabled = false));
+            return;
+          }
+
+          dialog.close();
+
+          showSuccessToast(
+            editing
+              ? "Đã cập nhật thông tin nhân viên."
+              : "Đã tạo tài khoản nhân viên thành công.",
+          );
+
+          if (!editing) {
+            currentPage = 1;
+            search = "";
+            active = "";
+          }
+
+          try {
+            await draw();
+          } catch (error) {
+            showError(target, error);
+          }
         };
+
+        dialog.showModal();
       }
 
-      closes.forEach((close) => {
-        close.onclick = () => dialog.close();
+      target.querySelector("#staff-create").onclick = () => openStaffEditor();
+
+      target.querySelectorAll("[data-edit]").forEach((button) => {
+        button.onclick = () => {
+          const staff = rows.find(
+            (item) => Number(item.id) === Number(button.dataset.edit),
+          );
+
+          if (staff) openStaffEditor(staff);
+        };
       });
 
-      dialog.addEventListener("close", () => dialog.remove());
+      // Modal xác nhận khóa hoặc mở khóa nhân viên
 
-      dialog.addEventListener("cancel", (event) => {
-        if (saving) event.preventDefault();
-      });
+      target.querySelectorAll("[data-toggle]").forEach((button) => {
+        button.onclick = () => {
+          const staff = rows.find(
+            (item) => Number(item.id) === Number(button.dataset.toggle),
+          );
 
-      form.onsubmit = async (event) => {
-        event.preventDefault();
+          if (!staff) return;
 
-        if (saving) return;
+          const locking = staff.is_active;
 
-        const full_name = dialog.querySelector("#staff-name").value.trim();
+          const dialog = document.createElement("dialog");
+          dialog.className = "stock-dialog customer-confirm-dialog";
+          dialog.setAttribute("aria-labelledby", "staff-confirm-title");
 
-        const email = dialog.querySelector("#staff-email").value.trim();
-
-        const phone = dialog.querySelector("#staff-phone").value.trim() || null;
-
-        if (!full_name || (!editing && (!email || password.value.length < 8))) {
-          errorBox.textContent = "Vui lòng nhập đầy đủ thông tin hợp lệ.";
-
-          errorBox.hidden = false;
-          return;
-        }
-
-        saving = true;
-        save.disabled = true;
-        save.textContent = "Đang lưu...";
-        errorBox.hidden = true;
-
-        closes.forEach((close) => (close.disabled = true));
-
-        try {
-          if (editing) {
-            await api.updateStaff(staff.id, {
-              full_name,
-              phone,
-            });
-          } else {
-            await api.createStaff({
-              full_name,
-              email,
-              password: password.value,
-              phone,
-            });
-          }
-        } catch (error) {
-          errorBox.textContent = error.message;
-          errorBox.hidden = false;
-
-          saving = false;
-          save.disabled = false;
-
-          save.textContent = editing ? "Lưu thay đổi" : "Tạo tài khoản";
-
-          closes.forEach((close) => (close.disabled = false));
-          return;
-        }
-
-        dialog.close();
-
-        showSuccessToast(
-          editing
-            ? "Đã cập nhật thông tin nhân viên."
-            : "Đã tạo tài khoản nhân viên thành công.",
-        );
-
-        if (!editing) {
-          currentPage = 1;
-          search = "";
-          active = "";
-        }
-
-        try {
-          await draw();
-        } catch (error) {
-          showError(target, error);
-        }
-      };
-
-      dialog.showModal();
-    }
-
-    target.querySelector("#staff-create").onclick = () => openStaffEditor();
-
-    target.querySelectorAll("[data-edit]").forEach((button) => {
-      button.onclick = () => {
-        const staff = rows.find(
-          (item) => Number(item.id) === Number(button.dataset.edit),
-        );
-
-        if (staff) openStaffEditor(staff);
-      };
-    });
-
-    // Modal xác nhận khóa hoặc mở khóa nhân viên
-
-    target.querySelectorAll("[data-toggle]").forEach((button) => {
-      button.onclick = () => {
-        const staff = rows.find(
-          (item) => Number(item.id) === Number(button.dataset.toggle),
-        );
-
-        if (!staff) return;
-
-        const locking = staff.is_active;
-
-        const dialog = document.createElement("dialog");
-        dialog.className = "stock-dialog customer-confirm-dialog";
-        dialog.setAttribute("aria-labelledby", "staff-confirm-title");
-
-        dialog.innerHTML = `
+          dialog.innerHTML = `
           <div class="stock-dialog-head">
 
             <h2 id="staff-confirm-title">
@@ -2051,80 +2214,92 @@ async function renderStaff(target) {
           </div>
         `;
 
-        target.appendChild(dialog);
+          target.appendChild(dialog);
 
-        const save = dialog.querySelector("#staff-toggle-save");
-        const errorBox = dialog.querySelector("#staff-toggle-error");
-        const closes = dialog.querySelectorAll("[data-close]");
+          const save = dialog.querySelector("#staff-toggle-save");
+          const errorBox = dialog.querySelector("#staff-toggle-error");
+          const closes = dialog.querySelectorAll("[data-close]");
 
-        let saving = false;
+          let saving = false;
 
-        closes.forEach((close) => {
-          close.onclick = () => dialog.close();
-        });
+          closes.forEach((close) => {
+            close.onclick = () => dialog.close();
+          });
 
-        dialog.addEventListener("close", () => dialog.remove());
+          dialog.addEventListener("close", () => dialog.remove());
 
-        dialog.addEventListener("cancel", (event) => {
-          if (saving) event.preventDefault();
-        });
+          dialog.addEventListener("cancel", (event) => {
+            if (saving) event.preventDefault();
+          });
 
-        save.onclick = async () => {
-          if (saving) return;
+          save.onclick = async () => {
+            if (saving) return;
 
-          saving = true;
-          save.disabled = true;
-          save.textContent = "Đang xử lý...";
-          errorBox.hidden = true;
+            saving = true;
+            save.disabled = true;
+            save.textContent = "Đang xử lý...";
+            errorBox.hidden = true;
 
-          closes.forEach((close) => (close.disabled = true));
+            closes.forEach((close) => (close.disabled = true));
 
-          try {
-            await api.setStaffStatus(staff.id, !locking);
-          } catch (error) {
-            errorBox.textContent = error.message;
-            errorBox.hidden = false;
+            try {
+              await api.setStaffStatus(staff.id, !locking);
+            } catch (error) {
+              errorBox.textContent = error.message;
+              errorBox.hidden = false;
 
-            saving = false;
-            save.disabled = false;
+              saving = false;
+              save.disabled = false;
 
-            save.textContent = locking ? "Xác nhận khóa" : "Xác nhận mở khóa";
+              save.textContent = locking ? "Xác nhận khóa" : "Xác nhận mở khóa";
 
-            closes.forEach((close) => (close.disabled = false));
-            return;
-          }
+              closes.forEach((close) => (close.disabled = false));
+              return;
+            }
 
-          dialog.close();
+            dialog.close();
 
-          showSuccessToast(
-            locking
-              ? "Đã khóa tài khoản nhân viên."
-              : "Đã mở khóa tài khoản nhân viên.",
-          );
+            showSuccessToast(
+              locking
+                ? "Đã khóa tài khoản nhân viên."
+                : "Đã mở khóa tài khoản nhân viên.",
+            );
 
-          try {
-            await draw();
-          } catch (error) {
-            showError(target, error);
-          }
+            try {
+              await draw();
+            } catch (error) {
+              showError(target, error);
+            }
+          };
+
+          dialog.showModal();
         };
+      });
+    }
 
-        dialog.showModal();
-      };
-    });
+    await draw();
   }
 
-  await draw();
-}
-
-
   async function renderProducts(target, section, role) {
-    if (role === 'admin' && section === 'products') {
-      const {renderProductManagement} = await import(new URL(root + 'assets/js/product-management.js', document.baseURI).href);
-      return renderProductManagement({target, api, root, esc, money, success: showSuccessToast, failure: showErrorToast});
+    if (role === "admin" && section === "products") {
+      const { renderProductManagement } = await import(
+        new URL(root + "assets/js/product-management.js", document.baseURI).href
+      );
+      return renderProductManagement({
+        target,
+        api,
+        root,
+        esc,
+        money,
+        success: showSuccessToast,
+        failure: showErrorToast,
+      });
     }
     const rows = await loadAllProducts(role === "admin", role === "staff");
-    const imageFor=item=>item.image_url?api.base+item.image_url:window.LUMIERE_PRODUCTS?.find(row=>row.id===item.id)?.image;
+    const imageFor = (item) =>
+      item.image_url
+        ? api.base + item.image_url
+        : window.LUMIERE_PRODUCTS?.find((row) => row.id === item.id)?.image;
     const categories = [
       ...new Set(rows.map((item) => item.category?.name || "").filter(Boolean)),
     ].sort((a, b) => a.localeCompare(b, "vi"));
@@ -2869,58 +3044,59 @@ async function renderStaff(target) {
     });
   }
 
-  
-async function renderCoupons(target) {
-  let currentPage = 1;
-  let search = "";
-  let selectedType = "";
-  let selectedStatus = "";
+  async function renderCoupons(target) {
+    let currentPage = 1;
+    let search = "";
+    let selectedType = "";
+    let selectedStatus = "";
 
-  const pageSize = 10;
+    const pageSize = 10;
 
-  function couponStatus(coupon) {
-    if (!coupon.is_active) return "paused";
-    if (Date.now() < new Date(coupon.starts_at).getTime()) return "upcoming";
-    if (Date.now() >= new Date(coupon.ends_at).getTime()) return "expired";
-    if (coupon.usage_limit != null && coupon.used_count >= coupon.usage_limit)
-      return "exhausted";
+    function couponStatus(coupon) {
+      if (!coupon.is_active) return "paused";
+      if (Date.now() < new Date(coupon.starts_at).getTime()) return "upcoming";
+      if (Date.now() >= new Date(coupon.ends_at).getTime()) return "expired";
+      if (coupon.usage_limit != null && coupon.used_count >= coupon.usage_limit)
+        return "exhausted";
 
-    return "active";
-  }
-
-  const labels = {
-    active: "Đang áp dụng",
-    upcoming: "Sắp diễn ra",
-    expired: "Hết hạn",
-    exhausted: "Hết lượt",
-    paused: "Tạm dừng",
-  };
-
-  async function draw() {
-    const result = await api.adminCoupons(1, 100);
-    const rows = [...result.items];
-
-    let nextPage = 2;
-
-    while (rows.length < result.total) {
-      const next = await api.adminCoupons(nextPage, 100);
-      if (!next.items.length) break;
-
-      rows.push(...next.items);
-      nextPage++;
+      return "active";
     }
 
-    const activeCount = rows.filter((c) => couponStatus(c) === "active").length;
+    const labels = {
+      active: "Đang áp dụng",
+      upcoming: "Sắp diễn ra",
+      expired: "Hết hạn",
+      exhausted: "Hết lượt",
+      paused: "Tạm dừng",
+    };
 
-    const upcomingCount = rows.filter(
-      (c) => couponStatus(c) === "upcoming",
-    ).length;
+    async function draw() {
+      const result = await api.adminCoupons(1, 100);
+      const rows = [...result.items];
 
-    const inactiveCount = rows.filter((c) =>
-      ["expired", "exhausted", "paused"].includes(couponStatus(c)),
-    ).length;
+      let nextPage = 2;
 
-    target.innerHTML = `
+      while (rows.length < result.total) {
+        const next = await api.adminCoupons(nextPage, 100);
+        if (!next.items.length) break;
+
+        rows.push(...next.items);
+        nextPage++;
+      }
+
+      const activeCount = rows.filter(
+        (c) => couponStatus(c) === "active",
+      ).length;
+
+      const upcomingCount = rows.filter(
+        (c) => couponStatus(c) === "upcoming",
+      ).length;
+
+      const inactiveCount = rows.filter((c) =>
+        ["expired", "exhausted", "paused"].includes(couponStatus(c)),
+      ).length;
+
+      target.innerHTML = `
       <div class="panel management-coupons-panel">
 
         <div class="management-staff-head">
@@ -3159,157 +3335,157 @@ async function renderCoupons(target) {
       </div>
     `;
 
-    const searchInput = target.querySelector("#coupon-search");
-    const typeFilter = target.querySelector("#coupon-type");
-    const statusFilter = target.querySelector("#coupon-status");
+      const searchInput = target.querySelector("#coupon-search");
+      const typeFilter = target.querySelector("#coupon-type");
+      const statusFilter = target.querySelector("#coupon-status");
 
-    const previous = target.querySelector("#coupon-prev");
-    const next = target.querySelector("#coupon-next");
+      const previous = target.querySelector("#coupon-prev");
+      const next = target.querySelector("#coupon-next");
 
-    const tableRows = [...target.querySelectorAll("[data-coupon-id]")];
+      const tableRows = [...target.querySelectorAll("[data-coupon-id]")];
 
-    typeFilter.value = selectedType;
-    statusFilter.value = selectedStatus;
+      typeFilter.value = selectedType;
+      statusFilter.value = selectedStatus;
 
-    function applyFilters(resetPage = false) {
-      if (resetPage) currentPage = 1;
+      function applyFilters(resetPage = false) {
+        if (resetPage) currentPage = 1;
 
-      const keyword = search.trim().toLowerCase();
+        const keyword = search.trim().toLowerCase();
 
-      const matched = rows.filter((coupon) => {
-        const searchable =
-          `${coupon.code} ${coupon.description || ""}`.toLowerCase();
+        const matched = rows.filter((coupon) => {
+          const searchable =
+            `${coupon.code} ${coupon.description || ""}`.toLowerCase();
 
-        return (
-          searchable.includes(keyword) &&
-          (!selectedType || coupon.discount_type === selectedType) &&
-          (!selectedStatus || couponStatus(coupon) === selectedStatus)
+          return (
+            searchable.includes(keyword) &&
+            (!selectedType || coupon.discount_type === selectedType) &&
+            (!selectedStatus || couponStatus(coupon) === selectedStatus)
+          );
+        });
+
+        const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+
+        currentPage = Math.min(currentPage, totalPages);
+
+        const start = (currentPage - 1) * pageSize;
+
+        const visible = new Set(
+          matched
+            .slice(start, start + pageSize)
+            .map((coupon) => String(coupon.id)),
         );
-      });
 
-      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+        tableRows.forEach((row) => {
+          row.hidden = !visible.has(row.dataset.couponId);
+        });
 
-      currentPage = Math.min(currentPage, totalPages);
+        target.querySelector("#coupon-empty").hidden = matched.length !== 0;
 
-      const start = (currentPage - 1) * pageSize;
+        target.querySelector("#coupon-count").textContent =
+          `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} mã giảm giá`;
 
-      const visible = new Set(
-        matched
-          .slice(start, start + pageSize)
-          .map((coupon) => String(coupon.id)),
-      );
+        target.querySelector("#coupon-page-info").textContent =
+          `Trang ${currentPage} / ${totalPages}`;
 
-      tableRows.forEach((row) => {
-        row.hidden = !visible.has(row.dataset.couponId);
-      });
+        previous.disabled = currentPage <= 1;
+        next.disabled = currentPage >= totalPages;
+      }
 
-      target.querySelector("#coupon-empty").hidden = matched.length !== 0;
+      searchInput.oninput = () => {
+        search = searchInput.value;
+        applyFilters(true);
+      };
 
-      target.querySelector("#coupon-count").textContent =
-        `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} mã giảm giá`;
+      typeFilter.onchange = () => {
+        selectedType = typeFilter.value;
+        applyFilters(true);
+      };
 
-      target.querySelector("#coupon-page-info").textContent =
-        `Trang ${currentPage} / ${totalPages}`;
+      statusFilter.onchange = () => {
+        selectedStatus = statusFilter.value;
+        applyFilters(true);
+      };
 
-      previous.disabled = currentPage <= 1;
-      next.disabled = currentPage >= totalPages;
-    }
+      previous.onclick = () => {
+        currentPage--;
+        applyFilters();
+      };
 
-    searchInput.oninput = () => {
-      search = searchInput.value;
-      applyFilters(true);
-    };
+      next.onclick = () => {
+        currentPage++;
+        applyFilters();
+      };
 
-    typeFilter.onchange = () => {
-      selectedType = typeFilter.value;
-      applyFilters(true);
-    };
-
-    statusFilter.onchange = () => {
-      selectedStatus = statusFilter.value;
-      applyFilters(true);
-    };
-
-    previous.onclick = () => {
-      currentPage--;
       applyFilters();
-    };
 
-    next.onclick = () => {
-      currentPage++;
-      applyFilters();
-    };
+      // Tận dụng modal tạo và chỉnh sửa mã hiện tại
 
-    applyFilters();
+      const openEditor = async (coupon = null) => {
+        const { openCouponEditor } = await import(
+          new URL(root + "assets/js/coupon-editor.js", document.baseURI).href
+        );
 
-    // Tận dụng modal tạo và chỉnh sửa mã hiện tại
+        openCouponEditor({
+          api,
+          coupon,
 
-    const openEditor = async (coupon = null) => {
-      const { openCouponEditor } = await import(
-        new URL(root + "assets/js/coupon-editor.js", document.baseURI).href
-      );
+          onSaved: async () => {
+            showSuccessToast(
+              coupon
+                ? "Đã cập nhật mã giảm giá."
+                : "Đã tạo mã giảm giá thành công.",
+            );
 
-      openCouponEditor({
-        api,
-        coupon,
+            if (!coupon) {
+              currentPage = 1;
+              search = "";
+              selectedType = "";
+              selectedStatus = "";
+            }
 
-        onSaved: async () => {
-          showSuccessToast(
-            coupon
-              ? "Đã cập nhật mã giảm giá."
-              : "Đã tạo mã giảm giá thành công.",
+            try {
+              await draw();
+            } catch (error) {
+              showError(target, error);
+            }
+          },
+        });
+      };
+
+      target.querySelector("#coupon-create").onclick = () =>
+        openEditor().catch(showErrorToast);
+
+      target.querySelectorAll("[data-edit]").forEach((button) => {
+        button.onclick = () => {
+          const coupon = rows.find(
+            (item) => Number(item.id) === Number(button.dataset.edit),
           );
 
-          if (!coupon) {
-            currentPage = 1;
-            search = "";
-            selectedType = "";
-            selectedStatus = "";
+          if (coupon) {
+            openEditor(coupon).catch(showErrorToast);
           }
-
-          try {
-            await draw();
-          } catch (error) {
-            showError(target, error);
-          }
-        },
+        };
       });
-    };
 
-    target.querySelector("#coupon-create").onclick = () =>
-      openEditor().catch(showErrorToast);
+      // Xác nhận tạm dừng hoặc bật lại mã
 
-    target.querySelectorAll("[data-edit]").forEach((button) => {
-      button.onclick = () => {
-        const coupon = rows.find(
-          (item) => Number(item.id) === Number(button.dataset.edit),
-        );
+      target.querySelectorAll("[data-toggle]").forEach((button) => {
+        button.onclick = () => {
+          const coupon = rows.find(
+            (item) => Number(item.id) === Number(button.dataset.toggle),
+          );
 
-        if (coupon) {
-          openEditor(coupon).catch(showErrorToast);
-        }
-      };
-    });
+          if (!coupon) return;
 
-    // Xác nhận tạm dừng hoặc bật lại mã
+          const pausing = coupon.is_active;
 
-    target.querySelectorAll("[data-toggle]").forEach((button) => {
-      button.onclick = () => {
-        const coupon = rows.find(
-          (item) => Number(item.id) === Number(button.dataset.toggle),
-        );
+          const dialog = document.createElement("dialog");
 
-        if (!coupon) return;
+          dialog.className = "stock-dialog customer-confirm-dialog";
 
-        const pausing = coupon.is_active;
+          dialog.setAttribute("aria-labelledby", "coupon-confirm-title");
 
-        const dialog = document.createElement("dialog");
-
-        dialog.className = "stock-dialog customer-confirm-dialog";
-
-        dialog.setAttribute("aria-labelledby", "coupon-confirm-title");
-
-        dialog.innerHTML = `
+          dialog.innerHTML = `
           <div class="stock-dialog-head">
 
             <h2 id="coupon-confirm-title">
@@ -3355,90 +3531,94 @@ async function renderCoupons(target) {
           </div>
         `;
 
-        target.appendChild(dialog);
+          target.appendChild(dialog);
 
-        const save = dialog.querySelector("#coupon-toggle-save");
-        const errorBox = dialog.querySelector("#coupon-toggle-error");
-        const closes = dialog.querySelectorAll("[data-close]");
+          const save = dialog.querySelector("#coupon-toggle-save");
+          const errorBox = dialog.querySelector("#coupon-toggle-error");
+          const closes = dialog.querySelectorAll("[data-close]");
 
-        let saving = false;
+          let saving = false;
 
-        closes.forEach((close) => {
-          close.onclick = () => dialog.close();
-        });
+          closes.forEach((close) => {
+            close.onclick = () => dialog.close();
+          });
 
-        dialog.addEventListener("close", () => dialog.remove());
+          dialog.addEventListener("close", () => dialog.remove());
 
-        dialog.addEventListener("cancel", (event) => {
-          if (saving) event.preventDefault();
-        });
+          dialog.addEventListener("cancel", (event) => {
+            if (saving) event.preventDefault();
+          });
 
-        save.onclick = async () => {
-          if (saving) return;
+          save.onclick = async () => {
+            if (saving) return;
 
-          saving = true;
-          save.disabled = true;
-          save.textContent = "Đang xử lý...";
-          errorBox.hidden = true;
+            saving = true;
+            save.disabled = true;
+            save.textContent = "Đang xử lý...";
+            errorBox.hidden = true;
 
-          closes.forEach((close) => (close.disabled = true));
+            closes.forEach((close) => (close.disabled = true));
 
-          try {
-            await api.setCouponStatus(coupon.id, !pausing);
-          } catch (error) {
-            errorBox.textContent = error.message;
-            errorBox.hidden = false;
+            try {
+              await api.setCouponStatus(coupon.id, !pausing);
+            } catch (error) {
+              errorBox.textContent = error.message;
+              errorBox.hidden = false;
 
-            saving = false;
-            save.disabled = false;
+              saving = false;
+              save.disabled = false;
 
-            save.textContent = pausing
-              ? "Xác nhận tạm dừng"
-              : "Xác nhận bật lại";
+              save.textContent = pausing
+                ? "Xác nhận tạm dừng"
+                : "Xác nhận bật lại";
 
-            closes.forEach((close) => (close.disabled = false));
-            return;
-          }
+              closes.forEach((close) => (close.disabled = false));
+              return;
+            }
 
-          dialog.close();
+            dialog.close();
 
-          showSuccessToast(
-            pausing ? "Đã tạm dừng mã giảm giá." : "Đã bật lại mã giảm giá.",
-          );
+            showSuccessToast(
+              pausing ? "Đã tạm dừng mã giảm giá." : "Đã bật lại mã giảm giá.",
+            );
 
-          try {
-            await draw();
-          } catch (error) {
-            showError(target, error);
-          }
+            try {
+              await draw();
+            } catch (error) {
+              showError(target, error);
+            }
+          };
+
+          dialog.showModal();
         };
+      });
+    }
 
-        dialog.showModal();
-      };
-    });
+    await draw();
   }
-
-  await draw();
-}
-
-
 
   function dateText(date) {
-    return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+    return (
+      date.getFullYear() +
+      "-" +
+      String(date.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(date.getDate()).padStart(2, "0")
+    );
   }
   function statsBar(label, count, max) {
-    return `<div class="lm-stat-bar"><span>${esc(label)}</span><div class="lm-stat-track"><i style="width:${Math.max(0,Math.min(100,100*count/(max||1)))}%"></i></div><strong>${count}</strong></div>`;
+    return `<div class="lm-stat-bar"><span>${esc(label)}</span><div class="lm-stat-track"><i style="width:${Math.max(0, Math.min(100, (100 * count) / (max || 1)))}%"></i></div><strong>${count}</strong></div>`;
   }
   function dayChart(rows, key, formatter) {
-    const max=Math.max(1,...rows.map(row=>Number(row[key]||0)));
-    return `<div class="lm-chart">${rows.map(row=>`<div class="lm-chart-day" title="${esc(row.date||row.period_start)}: ${esc(formatter(row[key]))}"><div class="lm-chart-col"><i style="height:${Math.max(2,100*Number(row[key]||0)/max)}%"></i></div><span>${esc((row.date||row.period_start).slice(5))}</span></div>`).join('')}</div>`;
+    const max = Math.max(1, ...rows.map((row) => Number(row[key] || 0)));
+    return `<div class="lm-chart">${rows.map((row) => `<div class="lm-chart-day" title="${esc(row.date || row.period_start)}: ${esc(formatter(row[key]))}"><div class="lm-chart-col"><i style="height:${Math.max(2, (100 * Number(row[key] || 0)) / max)}%"></i></div><span>${esc((row.date || row.period_start).slice(5))}</span></div>`).join("")}</div>`;
   }
   async function renderDashboard(target, analytics) {
-    const now=new Date();
-    const today=dateText(now);
-    
-if (analytics) {
-  target.innerHTML = `
+    const now = new Date();
+    const today = dateText(now);
+
+    if (analytics) {
+      target.innerHTML = `
     <div class="management-analytics">
 
       <div class="analytics-header">
@@ -3467,22 +3647,22 @@ if (analytics) {
     </div>
   `;
 
-  const select = target.querySelector("#behavior-days");
-  const output = target.querySelector("#behavior-results");
+      const select = target.querySelector("#behavior-days");
+      const output = target.querySelector("#behavior-results");
 
-  const icons = {
-    wallet:
-      '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 10h5v4h-5Z"/>',
-    receipt:
-      '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-    bag: '<rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8"/>',
-    repeat:
-      '<path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5"/>',
-    box: '<path d="m12 3 9 5v8l-9 5-9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
-  };
+      const icons = {
+        wallet:
+          '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 10h5v4h-5Z"/>',
+        receipt:
+          '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+        bag: '<rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+        user: '<circle cx="12" cy="8" r="4"/><path d="M5 21c0-5 3-8 7-8s7 3 7 8"/>',
+        repeat:
+          '<path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14a9 9 0 0 1-15 5l-3-3M3 21v-5h5"/>',
+        box: '<path d="m12 3 9 5v8l-9 5-9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+      };
 
-  const kpi = (label, value, note, icon) => `
+      const kpi = (label, value, note, icon) => `
     <article class="analytics-kpi">
 
       <div class="analytics-kpi-label">
@@ -3500,20 +3680,22 @@ if (analytics) {
     </article>
   `;
 
-  const statusColors = {
-    pending: "#C6A258",
-    confirmed: "#A79ABF",
-    packing: "#B59A72",
-    shipping: "#7799C4",
-    delivered: "#87AC8A",
-    cancelled: "#C9877E",
-  };
+      const statusColors = {
+        pending: "#C6A258",
+        confirmed: "#A79ABF",
+        packing: "#B59A72",
+        shipping: "#7799C4",
+        delivered: "#87AC8A",
+        cancelled: "#C9877E",
+      };
 
-  function reportBar(label, value, total, color) {
-    const percent =
-      total > 0 ? Math.max(0, Math.min(100, (Number(value) / total) * 100)) : 0;
+      function reportBar(label, value, total, color) {
+        const percent =
+          total > 0
+            ? Math.max(0, Math.min(100, (Number(value) / total) * 100))
+            : 0;
 
-    return `
+        return `
       <div class="analytics-bar-row">
 
         <div class="analytics-bar-label">
@@ -3529,31 +3711,31 @@ if (analytics) {
 
       </div>
     `;
-  }
+      }
 
-  function reportChart(rows, key, formatter) {
-    const data = rows.map((row) => ({
-      date: String(row.date || row.period_start || ""),
-      value: Number(row[key] || 0),
-    }));
+      function reportChart(rows, key, formatter) {
+        const data = rows.map((row) => ({
+          date: String(row.date || row.period_start || ""),
+          value: Number(row[key] || 0),
+        }));
 
-    if (!data.length || !data.some((row) => row.value > 0)) {
-      return `
+        if (!data.length || !data.some((row) => row.value > 0)) {
+          return `
         <div class="analytics-empty-chart">
           Chưa có dữ liệu trong khoảng thời gian này.
         </div>
       `;
-    }
+        }
 
-    const max = Math.max(1, ...data.map((row) => row.value));
+        const max = Math.max(1, ...data.map((row) => row.value));
 
-    const step = Math.max(1, Math.ceil(max / 4));
+        const step = Math.max(1, Math.ceil(max / 4));
 
-    const chartMax = step * 4;
+        const chartMax = step * 4;
 
-    const labelEvery = Math.max(1, Math.ceil(data.length / 8));
+        const labelEvery = Math.max(1, Math.ceil(data.length / 8));
 
-    return `
+        return `
       <div class="analytics-chart-layout">
 
         <div class="analytics-chart-axis">
@@ -3604,75 +3786,75 @@ if (analytics) {
         </div>
       </div>
     `;
-  }
+      }
 
-  const compactMoney = (value) => {
-    const n = Number(value || 0);
+      const compactMoney = (value) => {
+        const n = Number(value || 0);
 
-    return n >= 1000000
-      ? (n / 1000000).toLocaleString("vi-VN", {
-          maximumFractionDigits: 1,
-        }) + " tr"
-      : n >= 1000
-        ? (n / 1000).toLocaleString("vi-VN", {
-            maximumFractionDigits: 1,
-          }) + " nghìn"
-        : n.toLocaleString("vi-VN");
-  };
+        return n >= 1000000
+          ? (n / 1000000).toLocaleString("vi-VN", {
+              maximumFractionDigits: 1,
+            }) + " tr"
+          : n >= 1000
+            ? (n / 1000).toLocaleString("vi-VN", {
+                maximumFractionDigits: 1,
+              }) + " nghìn"
+            : n.toLocaleString("vi-VN");
+      };
 
-  let requestVersion = 0;
+      let requestVersion = 0;
 
-  async function refresh() {
-    const version = ++requestVersion;
-    const days = Number(select.value);
+      async function refresh() {
+        const version = ++requestVersion;
+        const days = Number(select.value);
 
-    const end = dateText(new Date());
+        const end = dateText(new Date());
 
-    const current = new Date();
+        const current = new Date();
 
-    const start = dateText(
-      new Date(
-        current.getFullYear(),
-        current.getMonth(),
-        current.getDate() - days + 1,
-      ),
-    );
+        const start = dateText(
+          new Date(
+            current.getFullYear(),
+            current.getMonth(),
+            current.getDate() - days + 1,
+          ),
+        );
 
-    output.innerHTML = `
+        output.innerHTML = `
       <div class="panel analytics-loading">
         Đang tải số liệu kinh doanh...
       </div>
     `;
 
-    try {
-      const [behavior, revenue] = await Promise.all([
-        api.request(
-          "/admin/reports/purchase-behavior?" +
-            new URLSearchParams({
-              start_date: start,
-              end_date: end,
-            }),
-        ),
-        api.revenue(start, end),
-      ]);
+        try {
+          const [behavior, revenue] = await Promise.all([
+            api.request(
+              "/admin/reports/purchase-behavior?" +
+                new URLSearchParams({
+                  start_date: start,
+                  end_date: end,
+                }),
+            ),
+            api.revenue(start, end),
+          ]);
 
-      if (version !== requestVersion) return;
+          if (version !== requestVersion) return;
 
-      const totalOrders = Number(behavior.total_orders || 0);
+          const totalOrders = Number(behavior.total_orders || 0);
 
-      const orderStatuses = behavior.orders_by_status || {};
+          const orderStatuses = behavior.orders_by_status || {};
 
-      const paymentMethods = behavior.orders_by_payment_method || {};
+          const paymentMethods = behavior.orders_by_payment_method || {};
 
-      const dailyOrders = behavior.daily_orders || [];
+          const dailyOrders = behavior.daily_orders || [];
 
-      const revenueRows = revenue.items || [];
+          const revenueRows = revenue.items || [];
 
-      const topProducts = [...(behavior.top_products || [])].sort(
-        (a, b) => Number(b.units) - Number(a.units),
-      );
+          const topProducts = [...(behavior.top_products || [])].sort(
+            (a, b) => Number(b.units) - Number(a.units),
+          );
 
-      output.innerHTML = `
+          output.innerHTML = `
 
         <div class="analytics-kpis">
 
@@ -3918,31 +4100,41 @@ if (analytics) {
 
         </div>
       `;
-    } catch (error) {
-      if (version !== requestVersion) return;
+        } catch (error) {
+          if (version !== requestVersion) return;
 
-      output.innerHTML = `
+          output.innerHTML = `
         <div class="form-alert error">
           ${esc(error.message)}
         </div>
       `;
+        }
+      }
+
+      select.onchange = refresh;
+
+      await refresh();
+
+      return;
     }
-  }
 
-  select.onchange = refresh;
-
-  await refresh();
-
-  return;
-}
-
-    const first=new Date(now.getFullYear(),now.getMonth(),now.getDate()-29);
-    const [result,orderPage,products,revenue]=await Promise.all([
-      api.dashboard(),api.adminOrders(1,5),loadAllProducts(true),api.revenue(dateText(first),today)
+    const first = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() - 29,
+    );
+    const [result, orderPage, products, revenue] = await Promise.all([
+      api.dashboard(),
+      api.adminOrders(1, 5),
+      loadAllProducts(true),
+      api.revenue(dateText(first), today),
     ]);
-    const low=products.filter(p=>p.stock>0&&p.stock<=10).sort((a,b)=>a.stock-b.stock).slice(0,7);
-    const statuses=result.orders_by_status||{};
-    const max=Math.max(1,...Object.values(statuses));
+    const low = products
+      .filter((p) => p.stock > 0 && p.stock <= 10)
+      .sort((a, b) => a.stock - b.stock)
+      .slice(0, 7);
+    const statuses = result.orders_by_status || {};
+    const max = Math.max(1, ...Object.values(statuses));
     target.innerHTML = `<div class="lm-admin-head"><div><p class="mini-note">Theo dõi hoạt động kinh doanh, đơn hàng và tình hình tồn kho của cửa hàng.</p></div></div>      <div class="lm-kpis">
       <div class="lm-kpi">
         <div class="lm-kpi-label">
@@ -4033,19 +4225,18 @@ if (analytics) {
       <div class="panel"><h3>Lưu ý đối soát</h3><p class="mini-note">Dữ liệu được xác nhận theo chứng từ thanh toán; số tiền không tương đương doanh thu thuần hoặc lợi nhuận.</p>${(result.reconciliation_reasons || []).map((x) => `<p>${esc(x.reason)}: ${x.order_count} đơn</p>`).join("") || "<p>Chưa phát hiện trường hợp cần đối soát.</p>"}</div>`;
   }
 
-  
-async function renderLookup(target, kind) {
-  const title = kind === "brands" ? "thương hiệu" : "danh mục";
-  const path = "/admin/" + kind;
-  const result = await api.request(path);
-  const items = result.items || [];
+  async function renderLookup(target, kind) {
+    const title = kind === "brands" ? "thương hiệu" : "danh mục";
+    const path = "/admin/" + kind;
+    const result = await api.request(path);
+    const items = result.items || [];
 
-  const used = items.filter((x) => x.product_count > 0).length;
+    const used = items.filter((x) => x.product_count > 0).length;
 
-  let currentPage = 1;
-  const pageSize = 10;
+    let currentPage = 1;
+    const pageSize = 10;
 
-  target.innerHTML = `
+    target.innerHTML = `
     <div class="panel management-lookup-panel">
 
       <div class="management-staff-head">
@@ -4219,89 +4410,89 @@ async function renderLookup(target, kind) {
     </div>
   `;
 
-  const find = (selector) => target.querySelector(selector);
+    const find = (selector) => target.querySelector(selector);
 
-  const searchInput = find("#lookup-search");
-  const statusFilter = find("#lookup-filter");
+    const searchInput = find("#lookup-search");
+    const statusFilter = find("#lookup-filter");
 
-  function normalize(value) {
-    return String(value ?? "")
-      .toLocaleLowerCase("vi")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/đ/g, "d")
-      .trim();
-  }
+    function normalize(value) {
+      return String(value ?? "")
+        .toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
 
-  function applyFilters(resetPage = false) {
-    if (resetPage) currentPage = 1;
+    function applyFilters(resetPage = false) {
+      if (resetPage) currentPage = 1;
 
-    const keyword = normalize(searchInput.value);
-    const status = statusFilter.value;
+      const keyword = normalize(searchInput.value);
+      const status = statusFilter.value;
 
-    const matched = items.filter((item) => {
-      const searchable = normalize(item.id + " " + item.name);
+      const matched = items.filter((item) => {
+        const searchable = normalize(item.id + " " + item.name);
 
-      return (
-        searchable.includes(keyword) &&
-        (!status ||
-          (status === "used" && item.product_count > 0) ||
-          (status === "unused" && item.product_count === 0))
+        return (
+          searchable.includes(keyword) &&
+          (!status ||
+            (status === "used" && item.product_count > 0) ||
+            (status === "unused" && item.product_count === 0))
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+
+      currentPage = Math.min(currentPage, totalPages);
+
+      const start = (currentPage - 1) * pageSize;
+
+      const visible = new Set(
+        matched.slice(start, start + pageSize).map((item) => String(item.id)),
       );
-    });
 
-    const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      target.querySelectorAll("[data-lookup-row]").forEach((row) => {
+        row.hidden = !visible.has(row.dataset.lookupRow);
+      });
 
-    currentPage = Math.min(currentPage, totalPages);
+      find("#lookup-empty").hidden = matched.length !== 0;
 
-    const start = (currentPage - 1) * pageSize;
+      find("#lookup-count").textContent =
+        `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} ${title}`;
 
-    const visible = new Set(
-      matched.slice(start, start + pageSize).map((item) => String(item.id)),
-    );
+      find("#lookup-page-info").textContent =
+        `Trang ${currentPage} / ${totalPages}`;
 
-    target.querySelectorAll("[data-lookup-row]").forEach((row) => {
-      row.hidden = !visible.has(row.dataset.lookupRow);
-    });
+      find("#lookup-prev").disabled = currentPage <= 1;
+      find("#lookup-next").disabled = currentPage >= totalPages;
+    }
 
-    find("#lookup-empty").hidden = matched.length !== 0;
+    searchInput.oninput = () => applyFilters(true);
+    statusFilter.onchange = () => applyFilters(true);
 
-    find("#lookup-count").textContent =
-      `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} ${title}`;
+    find("#lookup-prev").onclick = () => {
+      currentPage--;
+      applyFilters();
+    };
 
-    find("#lookup-page-info").textContent =
-      `Trang ${currentPage} / ${totalPages}`;
+    find("#lookup-next").onclick = () => {
+      currentPage++;
+      applyFilters();
+    };
 
-    find("#lookup-prev").disabled = currentPage <= 1;
-    find("#lookup-next").disabled = currentPage >= totalPages;
-  }
-
-  searchInput.oninput = () => applyFilters(true);
-  statusFilter.onchange = () => applyFilters(true);
-
-  find("#lookup-prev").onclick = () => {
-    currentPage--;
     applyFilters();
-  };
 
-  find("#lookup-next").onclick = () => {
-    currentPage++;
-    applyFilters();
-  };
+    // Modal thêm hoặc chỉnh sửa
 
-  applyFilters();
+    function openEditor(item = null) {
+      const editing = item !== null;
 
-  // Modal thêm hoặc chỉnh sửa
+      const dialog = document.createElement("dialog");
 
-  function openEditor(item = null) {
-    const editing = item !== null;
+      dialog.className = "stock-dialog lookup-editor-dialog";
+      dialog.setAttribute("aria-labelledby", "lookup-editor-title");
 
-    const dialog = document.createElement("dialog");
-
-    dialog.className = "stock-dialog lookup-editor-dialog";
-    dialog.setAttribute("aria-labelledby", "lookup-editor-title");
-
-    dialog.innerHTML = `
+      dialog.innerHTML = `
       <div class="stock-dialog-head">
 
         <h2 id="lookup-editor-title">
@@ -4374,107 +4565,107 @@ async function renderLookup(target, kind) {
       </form>
     `;
 
-    target.appendChild(dialog);
+      target.appendChild(dialog);
 
-    const save = dialog.querySelector("#lookup-save");
-    const errorBox = dialog.querySelector("#lookup-error");
-    const closes = dialog.querySelectorAll("[data-close]");
+      const save = dialog.querySelector("#lookup-save");
+      const errorBox = dialog.querySelector("#lookup-error");
+      const closes = dialog.querySelectorAll("[data-close]");
 
-    let saving = false;
+      let saving = false;
 
-    closes.forEach((close) => {
-      close.onclick = () => dialog.close();
+      closes.forEach((close) => {
+        close.onclick = () => dialog.close();
+      });
+
+      dialog.addEventListener("close", () => dialog.remove());
+
+      dialog.addEventListener("cancel", (event) => {
+        if (saving) event.preventDefault();
+      });
+
+      dialog.querySelector("#lookup-form").onsubmit = async (event) => {
+        event.preventDefault();
+
+        if (saving) return;
+
+        const name = dialog.querySelector("#lookup-name").value.trim();
+
+        if (!name) {
+          errorBox.textContent = `Vui lòng nhập tên ${title}.`;
+          errorBox.hidden = false;
+          return;
+        }
+
+        saving = true;
+        save.disabled = true;
+        save.textContent = "Đang lưu...";
+        errorBox.hidden = true;
+
+        closes.forEach((close) => (close.disabled = true));
+
+        try {
+          await api.request(editing ? path + "/" + item.id : path, {
+            method: editing ? "PATCH" : "POST",
+            body: JSON.stringify({ name }),
+          });
+        } catch (error) {
+          errorBox.textContent = error.message;
+          errorBox.hidden = false;
+
+          saving = false;
+          save.disabled = false;
+          save.textContent = editing ? "Lưu thay đổi" : "Tạo mới";
+
+          closes.forEach((close) => (close.disabled = false));
+          return;
+        }
+
+        dialog.close();
+
+        showSuccessToast(
+          editing ? `Đã cập nhật ${title}.` : `Đã thêm ${title} thành công.`,
+        );
+
+        try {
+          await renderLookup(target, kind);
+        } catch (error) {
+          showError(target, error);
+        }
+      };
+
+      dialog.showModal();
+
+      dialog.querySelector("#lookup-name").focus();
+    }
+
+    find("#lookup-add").onclick = () => openEditor();
+
+    target.querySelectorAll("[data-lookup-edit]").forEach((button) => {
+      button.onclick = () => {
+        const item = items.find(
+          (x) => Number(x.id) === Number(button.dataset.lookupEdit),
+        );
+
+        if (item) openEditor(item);
+      };
     });
 
-    dialog.addEventListener("close", () => dialog.remove());
+    // Modal xác nhận xóa
 
-    dialog.addEventListener("cancel", (event) => {
-      if (saving) event.preventDefault();
-    });
+    target.querySelectorAll("[data-lookup-delete]").forEach((button) => {
+      button.onclick = () => {
+        const item = items.find(
+          (x) => Number(x.id) === Number(button.dataset.lookupDelete),
+        );
 
-    dialog.querySelector("#lookup-form").onsubmit = async (event) => {
-      event.preventDefault();
+        if (!item || item.product_count > 0) return;
 
-      if (saving) return;
+        const dialog = document.createElement("dialog");
 
-      const name = dialog.querySelector("#lookup-name").value.trim();
+        dialog.className = "stock-dialog customer-confirm-dialog";
+        dialog.setAttribute("aria-labelledby", "lookup-delete-title");
 
-      if (!name) {
-        errorBox.textContent = `Vui lòng nhập tên ${title}.`;
-        errorBox.hidden = false;
-        return;
-      }
-
-      saving = true;
-      save.disabled = true;
-      save.textContent = "Đang lưu...";
-      errorBox.hidden = true;
-
-      closes.forEach((close) => (close.disabled = true));
-
-      try {
-        await api.request(editing ? path + "/" + item.id : path, {
-          method: editing ? "PATCH" : "POST",
-          body: JSON.stringify({ name }),
-        });
-      } catch (error) {
-        errorBox.textContent = error.message;
-        errorBox.hidden = false;
-
-        saving = false;
-        save.disabled = false;
-        save.textContent = editing ? "Lưu thay đổi" : "Tạo mới";
-
-        closes.forEach((close) => (close.disabled = false));
-        return;
-      }
-
-      dialog.close();
-
-      showSuccessToast(
-        editing ? `Đã cập nhật ${title}.` : `Đã thêm ${title} thành công.`,
-      );
-
-      try {
-        await renderLookup(target, kind);
-      } catch (error) {
-        showError(target, error);
-      }
-    };
-
-    dialog.showModal();
-
-    dialog.querySelector("#lookup-name").focus();
-  }
-
-  find("#lookup-add").onclick = () => openEditor();
-
-  target.querySelectorAll("[data-lookup-edit]").forEach((button) => {
-    button.onclick = () => {
-      const item = items.find(
-        (x) => Number(x.id) === Number(button.dataset.lookupEdit),
-      );
-
-      if (item) openEditor(item);
-    };
-  });
-
-  // Modal xác nhận xóa
-
-  target.querySelectorAll("[data-lookup-delete]").forEach((button) => {
-    button.onclick = () => {
-      const item = items.find(
-        (x) => Number(x.id) === Number(button.dataset.lookupDelete),
-      );
-
-      if (!item || item.product_count > 0) return;
-
-      const dialog = document.createElement("dialog");
-
-      dialog.className = "stock-dialog customer-confirm-dialog";
-      dialog.setAttribute("aria-labelledby", "lookup-delete-title");
-
-      dialog.innerHTML = `
+        dialog.innerHTML = `
           <div class="stock-dialog-head">
 
             <h2 id="lookup-delete-title">Xóa ${title}</h2>
@@ -4513,108 +4704,105 @@ async function renderLookup(target, kind) {
           </div>
         `;
 
-      target.appendChild(dialog);
+        target.appendChild(dialog);
 
-      const save = dialog.querySelector("#lookup-delete-save");
-      const errorBox = dialog.querySelector("#lookup-delete-error");
-      const closes = dialog.querySelectorAll("[data-close]");
+        const save = dialog.querySelector("#lookup-delete-save");
+        const errorBox = dialog.querySelector("#lookup-delete-error");
+        const closes = dialog.querySelectorAll("[data-close]");
 
-      let saving = false;
+        let saving = false;
 
-      closes.forEach((close) => {
-        close.onclick = () => dialog.close();
-      });
+        closes.forEach((close) => {
+          close.onclick = () => dialog.close();
+        });
 
-      dialog.addEventListener("close", () => dialog.remove());
+        dialog.addEventListener("close", () => dialog.remove());
 
-      dialog.addEventListener("cancel", (event) => {
-        if (saving) event.preventDefault();
-      });
+        dialog.addEventListener("cancel", (event) => {
+          if (saving) event.preventDefault();
+        });
 
-      save.onclick = async () => {
-        if (saving) return;
+        save.onclick = async () => {
+          if (saving) return;
 
-        saving = true;
-        save.disabled = true;
-        save.textContent = "Đang xóa...";
-        errorBox.hidden = true;
+          saving = true;
+          save.disabled = true;
+          save.textContent = "Đang xóa...";
+          errorBox.hidden = true;
 
-        closes.forEach((close) => (close.disabled = true));
+          closes.forEach((close) => (close.disabled = true));
 
-        try {
-          await api.request(path + "/" + item.id, { method: "DELETE" });
-        } catch (error) {
-          errorBox.textContent = error.message;
-          errorBox.hidden = false;
+          try {
+            await api.request(path + "/" + item.id, { method: "DELETE" });
+          } catch (error) {
+            errorBox.textContent = error.message;
+            errorBox.hidden = false;
 
-          saving = false;
-          save.disabled = false;
-          save.textContent = "Xác nhận xóa";
+            saving = false;
+            save.disabled = false;
+            save.textContent = "Xác nhận xóa";
 
-          closes.forEach((close) => (close.disabled = false));
-          return;
-        }
+            closes.forEach((close) => (close.disabled = false));
+            return;
+          }
 
-        dialog.close();
+          dialog.close();
 
-        showSuccessToast(`Đã xóa ${title} thành công.`);
+          showSuccessToast(`Đã xóa ${title} thành công.`);
 
-        try {
-          await renderLookup(target, kind);
-        } catch (error) {
-          showError(target, error);
-        }
+          try {
+            await renderLookup(target, kind);
+          } catch (error) {
+            showError(target, error);
+          }
+        };
+
+        dialog.showModal();
       };
-
-      dialog.showModal();
-    };
-  });
-}
-
-
-
-  
-async function renderContacts(target, page = 1) {
-  const pageSize = 10;
-
-  const labels = {
-    new: "Chưa xử lý",
-    in_progress: "Đang xử lý",
-    closed: "Đã hoàn tất",
-  };
-
-  const loadPage = (pageNumber) =>
-    api.request(
-      "/admin/contact-messages?" +
-        new URLSearchParams({
-          page: pageNumber,
-          page_size: 20,
-        }),
-    );
-
-  const result = await loadPage(1);
-  const items = [...(result.items || [])];
-
-  let nextPage = 2;
-
-  while (items.length < result.total) {
-    const next = await loadPage(nextPage);
-
-    if (!next.items?.length) break;
-
-    items.push(...next.items);
-    nextPage++;
+    });
   }
 
-  const newCount = items.filter((item) => item.status === "new").length;
+  async function renderContacts(target, page = 1) {
+    const pageSize = 10;
 
-  const processingCount = items.filter(
-    (item) => item.status === "in_progress",
-  ).length;
+    const labels = {
+      new: "Chưa xử lý",
+      in_progress: "Đang xử lý",
+      closed: "Đã hoàn tất",
+    };
 
-  const closedCount = items.filter((item) => item.status === "closed").length;
+    const loadPage = (pageNumber) =>
+      api.request(
+        "/admin/contact-messages?" +
+          new URLSearchParams({
+            page: pageNumber,
+            page_size: 20,
+          }),
+      );
 
-  target.innerHTML = `
+    const result = await loadPage(1);
+    const items = [...(result.items || [])];
+
+    let nextPage = 2;
+
+    while (items.length < result.total) {
+      const next = await loadPage(nextPage);
+
+      if (!next.items?.length) break;
+
+      items.push(...next.items);
+      nextPage++;
+    }
+
+    const newCount = items.filter((item) => item.status === "new").length;
+
+    const processingCount = items.filter(
+      (item) => item.status === "in_progress",
+    ).length;
+
+    const closedCount = items.filter((item) => item.status === "closed").length;
+
+    target.innerHTML = `
     <div class="panel management-contacts-panel">
 
       <p class="customers-description">
@@ -4798,145 +4986,145 @@ async function renderContacts(target, page = 1) {
     </div>
   `;
 
-  const searchInput = target.querySelector("#contact-search");
-  const statusFilter = target.querySelector("#contact-filter");
+    const searchInput = target.querySelector("#contact-search");
+    const statusFilter = target.querySelector("#contact-filter");
 
-  const previous = target.querySelector("#contact-prev");
-  const next = target.querySelector("#contact-next");
+    const previous = target.querySelector("#contact-prev");
+    const next = target.querySelector("#contact-next");
 
-  let currentPage = page;
+    let currentPage = page;
 
-  searchInput.value = target.dataset.contactSearch || "";
-  statusFilter.value = target.dataset.contactFilter || "";
+    searchInput.value = target.dataset.contactSearch || "";
+    statusFilter.value = target.dataset.contactFilter || "";
 
-  function normalize(value) {
-    return String(value ?? "")
-      .toLocaleLowerCase("vi")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/đ/g, "d")
-      .trim();
-  }
+    function normalize(value) {
+      return String(value ?? "")
+        .toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
 
-  function applyFilters(resetPage = false) {
-    if (resetPage) currentPage = 1;
+    function applyFilters(resetPage = false) {
+      if (resetPage) currentPage = 1;
 
-    const keyword = normalize(searchInput.value);
-    const status = statusFilter.value;
+      const keyword = normalize(searchInput.value);
+      const status = statusFilter.value;
 
-    const matched = items.filter((item) => {
-      const searchable = normalize(
-        `${item.id} ${item.full_name}
+      const matched = items.filter((item) => {
+        const searchable = normalize(
+          `${item.id} ${item.full_name}
          ${item.email} ${item.topic} ${item.message}`,
+        );
+
+        return (
+          searchable.includes(keyword) && (!status || item.status === status)
+        );
+      });
+
+      const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+
+      currentPage = Math.min(currentPage, totalPages);
+
+      const start = (currentPage - 1) * pageSize;
+
+      const visible = new Set(
+        matched.slice(start, start + pageSize).map((item) => String(item.id)),
       );
 
-      return (
-        searchable.includes(keyword) && (!status || item.status === status)
-      );
-    });
+      target.querySelectorAll("[data-contact-id]").forEach((row) => {
+        row.hidden = !visible.has(row.dataset.contactId);
+      });
 
-    const totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      target.querySelector("#contact-empty").hidden = matched.length !== 0;
 
-    currentPage = Math.min(currentPage, totalPages);
+      target.querySelector("#contact-count").textContent =
+        `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} yêu cầu`;
 
-    const start = (currentPage - 1) * pageSize;
+      target.querySelector("#contact-page-info").textContent =
+        `Trang ${currentPage} / ${totalPages}`;
 
-    const visible = new Set(
-      matched.slice(start, start + pageSize).map((item) => String(item.id)),
-    );
+      previous.disabled = currentPage <= 1;
+      next.disabled = currentPage >= totalPages;
+    }
 
-    target.querySelectorAll("[data-contact-id]").forEach((row) => {
-      row.hidden = !visible.has(row.dataset.contactId);
-    });
-
-    target.querySelector("#contact-empty").hidden = matched.length !== 0;
-
-    target.querySelector("#contact-count").textContent =
-      `Hiển thị ${matched.length ? start + 1 : 0}–${Math.min(start + pageSize, matched.length)} / ${matched.length} yêu cầu`;
-
-    target.querySelector("#contact-page-info").textContent =
-      `Trang ${currentPage} / ${totalPages}`;
-
-    previous.disabled = currentPage <= 1;
-    next.disabled = currentPage >= totalPages;
-  }
-
-  searchInput.oninput = () => {
-    target.dataset.contactSearch = searchInput.value;
-    applyFilters(true);
-  };
-
-  statusFilter.onchange = () => {
-    target.dataset.contactFilter = statusFilter.value;
-    applyFilters(true);
-  };
-
-  previous.onclick = () => {
-    currentPage--;
-    applyFilters();
-  };
-
-  next.onclick = () => {
-    currentPage++;
-    applyFilters();
-  };
-
-  applyFilters();
-
-  // Cập nhật trạng thái
-
-  target.querySelectorAll("[data-contact-status]").forEach((select) => {
-    select.onchange = async () => {
-      const item = items.find(
-        (x) => Number(x.id) === Number(select.dataset.contactStatus),
-      );
-
-      if (!item) return;
-
-      select.disabled = true;
-
-      try {
-        await api.request("/admin/contact-messages/" + item.id, {
-          method: "PATCH",
-          body: JSON.stringify({
-            status: select.value,
-          }),
-        });
-      } catch (error) {
-        select.value = item.status;
-        select.disabled = false;
-
-        showErrorToast(error);
-        return;
-      }
-
-      showSuccessToast("Đã cập nhật trạng thái yêu cầu liên hệ.");
-
-      try {
-        await renderContacts(target, currentPage);
-      } catch (error) {
-        showError(target, error);
-      }
+    searchInput.oninput = () => {
+      target.dataset.contactSearch = searchInput.value;
+      applyFilters(true);
     };
-  });
 
-  // Modal đọc đầy đủ nội dung liên hệ
+    statusFilter.onchange = () => {
+      target.dataset.contactFilter = statusFilter.value;
+      applyFilters(true);
+    };
 
-  target.querySelectorAll("[data-contact-detail]").forEach((button) => {
-    button.onclick = () => {
-      const item = items.find(
-        (x) => Number(x.id) === Number(button.dataset.contactDetail),
-      );
+    previous.onclick = () => {
+      currentPage--;
+      applyFilters();
+    };
 
-      if (!item) return;
+    next.onclick = () => {
+      currentPage++;
+      applyFilters();
+    };
 
-      const dialog = document.createElement("dialog");
+    applyFilters();
 
-      dialog.className = "stock-dialog contact-detail-dialog";
+    // Cập nhật trạng thái
 
-      dialog.setAttribute("aria-labelledby", "contact-detail-title");
+    target.querySelectorAll("[data-contact-status]").forEach((select) => {
+      select.onchange = async () => {
+        const item = items.find(
+          (x) => Number(x.id) === Number(select.dataset.contactStatus),
+        );
 
-      dialog.innerHTML = `
+        if (!item) return;
+
+        select.disabled = true;
+
+        try {
+          await api.request("/admin/contact-messages/" + item.id, {
+            method: "PATCH",
+            body: JSON.stringify({
+              status: select.value,
+            }),
+          });
+        } catch (error) {
+          select.value = item.status;
+          select.disabled = false;
+
+          showErrorToast(error);
+          return;
+        }
+
+        showSuccessToast("Đã cập nhật trạng thái yêu cầu liên hệ.");
+
+        try {
+          await renderContacts(target, currentPage);
+        } catch (error) {
+          showError(target, error);
+        }
+      };
+    });
+
+    // Modal đọc đầy đủ nội dung liên hệ
+
+    target.querySelectorAll("[data-contact-detail]").forEach((button) => {
+      button.onclick = () => {
+        const item = items.find(
+          (x) => Number(x.id) === Number(button.dataset.contactDetail),
+        );
+
+        if (!item) return;
+
+        const dialog = document.createElement("dialog");
+
+        dialog.className = "stock-dialog contact-detail-dialog";
+
+        dialog.setAttribute("aria-labelledby", "contact-detail-title");
+
+        dialog.innerHTML = `
 
           <div class="stock-dialog-head">
 
@@ -5012,19 +5200,18 @@ async function renderContacts(target, page = 1) {
           </div>
         `;
 
-      target.appendChild(dialog);
+        target.appendChild(dialog);
 
-      dialog.querySelectorAll("[data-close]").forEach((close) => {
-        close.onclick = () => dialog.close();
-      });
+        dialog.querySelectorAll("[data-close]").forEach((close) => {
+          close.onclick = () => dialog.close();
+        });
 
-      dialog.addEventListener("close", () => dialog.remove());
+        dialog.addEventListener("close", () => dialog.remove());
 
-      dialog.showModal();
-    };
-  });
-}
-
+        dialog.showModal();
+      };
+    });
+  }
 
   window.LUMIERE_BACKEND_CONSOLE = async ({ mount, section, role }) => {
     const target = shell(mount, section, role);
@@ -5032,14 +5219,24 @@ async function renderContacts(target, page = 1) {
     try {
       if (section === "dashboard") await renderDashboard(target, false);
       else if (section === "analytics") await renderDashboard(target, true);
-      else if (section === "products" || section === "inventory") await renderProducts(target, section, role);
-      else if (section === "orders" || section === "staff-orders") await renderOrders(target, role);
+      else if (section === "products" || section === "inventory")
+        await renderProducts(target, section, role);
+      else if (section === "orders" || section === "staff-orders")
+        await renderOrders(target, role);
       else if (section === "customers") await renderCustomers(target);
-      else if (section === "staff") await renderStaff(target);
+      else if (section === "marketing" && role === "admin") {
+        target.innerHTML = "";
+
+        const loyaltyModule = await import("./loyalty-ui.js");
+
+        await loyaltyModule.campaigns(target);
+      } else if (section === "staff") await renderStaff(target);
       else if (section === "coupons") await renderCoupons(target);
-      else if (section === "categories" || section === "brands") await renderLookup(target, section);
+      else if (section === "categories" || section === "brands")
+        await renderLookup(target, section);
       else if (section === "contacts") await renderContacts(target);
-      else if (section === "staff-inventory") await renderProducts(target, "inventory", role);
+      else if (section === "staff-inventory")
+        await renderProducts(target, "inventory", role);
       else throw new Error("Trang này chưa có contract Backend.");
     } catch (error) {
       showError(target, error);

@@ -145,10 +145,19 @@ def converse(message, conversation_id, scope, tool, top_k=3):
         # Explicit policy/security/new-domain requests precede references and
         # pending category handlers. The existing tool remains policy authority.
         if classify_query(message) in {'restricted_request', 'shipping_policy', 'unverified_policy',
-                                      'customer_order_guidance', 'out_of_scope'}:
+                                      'customer_order_guidance', 'out_of_scope', 'contact_information', 'shopping_policy'}:
             response = tool(message)
             for key in ('pending_slot', 'pending_category', 'pending_clarification', 'semantic_pending', 'pending_refinement'):
                 row.pop(key, None)
+            row['history'] = [*row['history'], {'user': message, 'answer': response['answer']}][-6:]
+            return {**response, 'conversation_id': token}
+        # Resolve explicit product facts before knowledge/planner routing can
+        # discard a SKU or reinterpret a named price query as a general question.
+        from .product_dialogue import catalog_information_reply
+        response = catalog_information_reply(message, top_k)
+        if response is not None:
+            if response.get('products'):
+                row['last_result'] = response
             row['history'] = [*row['history'], {'user': message, 'answer': response['answer']}][-6:]
             return {**response, 'conversation_id': token}
         if os.getenv('LUMIERE_HYBRID_NLU_ENABLED','false').lower()=='true':

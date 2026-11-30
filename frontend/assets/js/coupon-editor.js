@@ -7,6 +7,7 @@ export function openCouponEditor({api,coupon=null,onSaved}){
   const field=(name,label,type='text',extra='')=>`<label class="pe-field">${label}<input name="${name}" type="${type}" value="${esc(row[name]??'')}" ${extra}></label>`;
   dialog.innerHTML = `<form class="pe-form"><header class="pe-header"><div><span class="pe-eyebrow">LUMIÈRE · ƯU ĐÃI</span><h2 id="coupon-editor-title">${coupon ? "Chỉnh sửa mã giảm giá" : "Tạo mã giảm giá"}</h2><p>Thiết lập chương trình ưu đãi dành cho khách hàng.</p></div><button class="pe-close" type="button" aria-label="Đóng">×</button></header>
     <div class="pe-body pe-coupon-body"><div class="pe-grid">
+      <label class="pe-field">Hạng khách hàng<select name="target_tier"><option value="all">Tất cả</option><option value="member">MEMBER</option><option value="vip">VIP</option><option value="pro">PRO</option></select></label>
       ${field("code", "Mã giảm giá", "text", 'required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}"')}
       <label class="pe-field">Loại giảm<select name="discount_type"><option value="percent">Phần trăm (%)</option><option value="fixed">Số tiền (VNĐ)</option></select></label>
       ${field("discount_value", "Giá trị giảm", "number", 'required min="0.01" step="0.01"')}${field("min_order_vnd", "Đơn hàng tối thiểu (VNĐ)", "number", 'required min="0" step="0.01"')}
@@ -20,6 +21,7 @@ export function openCouponEditor({api,coupon=null,onSaved}){
   document.body.append(dialog);const form=dialog.querySelector('form'),submit=form.querySelector('[type="submit"]'),error=dialog.querySelector('#coupon-editor-error');
   let busy=false;
   form.elements.discount_type.value=row.discount_type;
+  form.elements.target_tier.value=row.target_tier||"all";
   const syncType=()=>{const percent=form.elements.discount_type.value==='percent';form.elements.max_discount_vnd.disabled=!percent;form.elements.discount_value.max=percent?'100':''};
   syncType();form.elements.discount_type.onchange=syncType;
   for(const button of dialog.querySelectorAll('.pe-close,#coupon-editor-cancel'))button.onclick=()=>{if(!busy)dialog.close()};
@@ -30,7 +32,7 @@ export function openCouponEditor({api,coupon=null,onSaved}){
     if(new Date(value('starts_at'))>=new Date(value('ends_at'))){error.hidden=false;error.textContent='Thời điểm kết thúc phải sau thời điểm bắt đầu.';return}
     busy=true;submit.disabled=true;
     try{
-      const data={code:value('code').toUpperCase(),discount_type:value('discount_type'),discount_value:value('discount_value'),min_order_vnd:value('min_order_vnd'),max_discount_vnd:value('discount_type')==='percent'&&value('max_discount_vnd')?value('max_discount_vnd'):null,usage_limit:value('usage_limit')?Number(value('usage_limit')):null,starts_at:new Date(value('starts_at')).toISOString(),ends_at:new Date(value('ends_at')).toISOString(),description:value('description')||null,is_active:form.elements.is_active.checked};
+      const data={target_tier:value("target_tier"),code:value('code').toUpperCase(),discount_type:value('discount_type'),discount_value:value('discount_value'),min_order_vnd:value('min_order_vnd'),max_discount_vnd:value('discount_type')==='percent'&&value('max_discount_vnd')?value('max_discount_vnd'):null,usage_limit:value('usage_limit')?Number(value('usage_limit')):null,starts_at:new Date(value('starts_at')).toISOString(),ends_at:new Date(value('ends_at')).toISOString(),description:value('description')||null,is_active:form.elements.is_active.checked};
       if(coupon)await api.updateCoupon(coupon.id,data);else await api.createCoupon(data);
       dialog.close();await onSaved();
     }catch(problem){error.hidden=false;error.textContent=problem.message}

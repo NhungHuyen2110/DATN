@@ -946,16 +946,16 @@ def extract_price_filter(query):
     # -----------------------------------------
 
     match = re.search(
-        r"từ\s*(\d+(?:[.,]\d+)?)\s*(triệu|trăm|nghìn)?\s*đến\s*(\d+(?:[.,]\d+)?)\s*(triệu|trăm|nghìn)?",
+        r"(?:từ\s*)?(\d+(?:[.,]\d+)?)\s*(triệu|trăm|nghìn)?\s*đến\s*(\d+(?:[.,]\d+)?)\s*(triệu|trăm|nghìn)?",
         query_lower
     )
 
     if match:
         value1 = match.group(1).replace(",", ".")
-        unit1 = match.group(2)
+        unit1 = match.group(2) or match.group(4)
 
         value2 = match.group(3).replace(",", ".")
-        unit2 = match.group(4)
+        unit2 = match.group(4) or match.group(2)
 
         min_price = parse_money(
             value1,

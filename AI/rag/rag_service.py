@@ -78,6 +78,8 @@ def answer_jewelry_question(query: str, top_k: int = 3, semantic_plan=None):
                 pass
         record_intent(intent)
         messages = {
+            'contact_information': 'Bạn xem thông tin liên hệ hiện hành tại trang Liên hệ: /pages/contact.html.',
+            'shopping_policy': 'Bạn xem hướng dẫn mua hàng tại /pages/policies.html#shopping và hướng dẫn thanh toán tại /pages/policies.html#payment.',
             'greeting': 'Chào bạn! Bạn muốn tìm loại trang sức, chất liệu, loại đá hoặc khoảng giá nào?',
             'restricted_request': 'Kênh tư vấn sản phẩm không cung cấp dữ liệu quản trị, giá vốn hoặc thông tin riêng tư. '
                                   'Các chức năng nghiệp vụ yêu cầu đăng nhập và phân quyền trên trang tương ứng.',

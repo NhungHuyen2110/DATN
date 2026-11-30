@@ -11,6 +11,7 @@ class SMTPResetSecurityTests(unittest.TestCase):
 
     def test_smtp_verifies_certificate_and_hostname_before_login(self):
         client = MagicMock()
+        client.send_message.return_value = {}
         with patch.dict('os.environ', self.settings), patch('smtplib.SMTP') as smtp:
             smtp.return_value.__enter__.return_value = client
             self.assertTrue(_send_email('recipient@example.com', 'https://example.com/reset-password?token=test-only'))
