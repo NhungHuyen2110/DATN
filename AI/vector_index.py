@@ -25,6 +25,12 @@ def product_payload(row, fingerprint, model_name, model_revision, source_sha256)
     if 'verified_attributes' in row:
         payload['verified_attributes'] = normalize_projected_attributes(row['verified_attributes'])
         payload['embedding_document_version'] = 2
+    if 'IsVisible' in row:
+        if type(row['IsVisible']) is not bool:
+            raise ValueError('Visibility must be a boolean')
+        # Snapshot metadata only; it must not change the embedding document.
+        payload['index_state'] = {'is_visible': row['IsVisible'], 'stock': row['Stock'],
+                                  'sale_price': str(row['SalePrice'])}
     payload['embedding_document_sha256'] = document_sha256(row, payload)
     return payload
 

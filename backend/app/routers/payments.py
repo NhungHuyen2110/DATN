@@ -4,11 +4,11 @@ from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.private_routes import PrivateRoute
 from app.models import User
 from app.routers.orders import OrderID, admin, customer, staff_or_admin
 from app.schemas.payment import CODConfirmation, PaymentResponse, PaymentURLResponse
 from app.services import payments as service
-from app.services.payment_providers import VNPaySandbox
 from app.services.shipping import public_shipping_policy
 from app.services import sepay
 from app.schemas.payment import SepayWebhookRequest
@@ -17,7 +17,7 @@ from fastapi.responses import HTMLResponse
 from html import escape
 
 
-router = APIRouter(tags=["Payments"])
+router = APIRouter(tags=["Payments"],route_class=PrivateRoute)
 Database = Annotated[Session, Depends(get_db)]
 
 
@@ -49,11 +49,6 @@ def sepay_webhook(payload: SepayWebhookRequest, db: Database,
 def payment_methods():
     """Public capabilities only; never expose merchant credentials."""
     try:
-        VNPaySandbox.from_environment()
-        enabled = True
-    except HTTPException:
-        enabled = False
-    try:
         sepay.configuration()
         sepay_enabled = True
     except HTTPException:
@@ -62,10 +57,7 @@ def payment_methods():
             "sepay": {"enabled": sepay_enabled, "label": "Chuyển khoản ngân hàng – VietQR",
                       "message": "Thanh toán bằng mã QR qua ứng dụng ngân hàng. Hệ thống tự động xác nhận sau khi nhận được tiền."
                       if sepay_enabled else "VietQR chưa được cấu hình. Vui lòng chọn COD."},
-            "cod": {"enabled": True, "label": "Thanh toán khi nhận hàng"},
-            "vnpay": {"enabled": enabled, "label": "VNPay Sandbox",
-                      "message": "Thanh toán VNPay Sandbox đã cấu hình" if enabled
-                                 else "VNPay Sandbox chưa cấu hình merchant và URL HTTPS."}}
+            "cod": {"enabled": True, "label": "Thanh toán khi nhận hàng"}}
 
 
 

@@ -3,8 +3,7 @@ import re
 import unicodedata
 import math
 import time
-from shared.observability import measure
-from shared.retrieval_limits import SourceUnavailable
+from shared.observability import measure, log_source_failure
 
 from .entity_linking import link_query, normalize
 from .ranking import reciprocal_rank_fusion, finalize_topk, price_and_stock_valid, approved_facts, reviewed_constraints_valid
@@ -278,12 +277,7 @@ def search(query, top_k, dense, catalog, parse_price, graph=None, *, sources=Non
     semantic_scores={}
     def source_failure(name, error):
         # Internal diagnostics expose controlled codes, never raw exception text/URLs/queries.
-        source_errors[name] = {'error_type': type(error).__name__}
-        if isinstance(error, SourceUnavailable):
-            reasons = {'Source is cooling down': 'cooldown',
-                       'Source already has a retrieval in flight': 'in_flight',
-                       'Retrieval exceeded its source time budget': 'timeout'}
-            source_errors[name]['reason'] = reasons.get(str(error), 'unavailable')
+        source_errors[name] = log_source_failure(name, error, timings.get(name, 0.))
     if 'dense' in selected:
         try:
             dense_products=call('dense',dense,retrieval_query,top_k=pool_size,eligible_ids=list(eligible))

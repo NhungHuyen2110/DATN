@@ -2,6 +2,36 @@
 (function () {
   const id = new URLSearchParams(location.search).get("id");
   const get = (name) => document.getElementById("payment-" + name);
+  // An explicit local preview never reads an order, generates a bank QR, or
+  // calls a payment endpoint. Normal payment URLs retain the verified handler.
+  if (new URLSearchParams(location.search).get("preview") === "local") {
+    const panel = get("panel");
+    if (!["127.0.0.1", "localhost"].includes(location.hostname)) {
+      panel.textContent = "Bản xem trước chỉ dùng trên website local.";
+      panel.setAttribute("aria-busy", "false");
+      return;
+    }
+    panel.replaceChildren();panel.dataset.state = "local-preview";panel.setAttribute("aria-busy", "false");
+    const heading = document.createElement("h2");heading.textContent = "Trải nghiệm VietQR/SePay — mô phỏng";
+    const notice = document.createElement("p");notice.textContent = "Không chuyển tiền ở màn hình này. Bản xem trước không tạo đơn, không có mã QR nhận tiền và không ghi nhận thanh toán cho bất kỳ đơn hàng nào.";
+    const status = document.createElement("p");status.id = "local-payment-preview-status";status.setAttribute("role", "status");
+    const description = document.createElement("p");
+    const states = [
+      ["Chờ thanh toán", "Một phiên thật hiển thị số tiền và nội dung được tính từ đơn hàng. Chỉ chuyển tiền khi đã xác nhận đúng đơn và người nhận."],
+      ["Đã nhận tiền — mô phỏng", "Với giao dịch thật, chỉ webhook ngân hàng đã xác thực và đối soát khớp mới ghi nhận đã thanh toán. Màn hình này không thực hiện việc đó."],
+      ["Hết hạn — mô phỏng", "Không chuyển tiền theo phiên đã hết hạn. Nếu đã chuyển, liên hệ cửa hàng để đối soát; không chuyển thêm."],
+      ["Cần đối soát — mô phỏng", "Sai số tiền hoặc nội dung cần nhân viên kiểm tra. Không tự đánh dấu đã thanh toán và không tự thử chuyển tiền lại."],
+    ];
+    const actions = document.createElement("div");actions.className = "payment-actions";
+    states.forEach(([label, message], index) => {
+      const button = document.createElement("button");button.type = "button";button.className = "button button-outline";button.textContent = label;
+      button.onclick = () => {status.textContent = label;description.textContent = message;};
+      actions.append(button);if (!index)button.onclick();
+    });
+    const back = document.createElement("a");back.href = "cart.html";back.className = "button button-dark";back.textContent = "Về giỏ hàng";
+    panel.append(heading,notice,status,description,actions,back);
+    return;
+  }
   const path = `/orders/${encodeURIComponent(id)}/payments/sepay`;
   const messages = {
     pending: "Đang chờ thanh toán",

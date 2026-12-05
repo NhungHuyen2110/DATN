@@ -1,0 +1,267 @@
+{
+  "binary_relevance_threshold": 2,
+  "fault_matrix": [
+    "none",
+    "semantic_timeout",
+    "kg_timeout",
+    "both_unavailable",
+    "kg_stale",
+    "partial_semantic_coverage"
+  ],
+  "k": [
+    1,
+    3,
+    5
+  ],
+  "latency": {
+    "cold_model_report_separately": true,
+    "order_seed": 3201,
+    "quantile": "nearest rank",
+    "repeats": 5,
+    "warmups_per_variant": 2
+  },
+  "primary_metric": "macro NDCG@5 on human-answerable scenarios",
+  "quality_gate": "exhaustive human-approved judgments only",
+  "ranking_threshold": "grade >= 2; graded gain 2**grade-1 for NDCG",
+  "real_source_execution": "not implemented in this phase; offline evidence-bound signals only",
+  "seed": 3201,
+  "split_counts": {
+    "calibration": 40,
+    "final": 60
+  },
+  "variants": [
+    {
+      "ablation_of_full": false,
+      "components": [
+        "content"
+      ],
+      "variant_id": "content",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "semantic"
+      ],
+      "variant_id": "semantic",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "kg"
+      ],
+      "variant_id": "kg",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "behavior"
+      ],
+      "variant_id": "behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "content",
+        "semantic"
+      ],
+      "variant_id": "content+semantic",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "content",
+        "kg"
+      ],
+      "variant_id": "content+kg",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "content",
+        "behavior"
+      ],
+      "variant_id": "content+behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "semantic",
+        "kg"
+      ],
+      "variant_id": "semantic+kg",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "semantic",
+        "behavior"
+      ],
+      "variant_id": "semantic+behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "kg",
+        "behavior"
+      ],
+      "variant_id": "kg+behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": true,
+      "components": [
+        "content",
+        "semantic",
+        "kg"
+      ],
+      "variant_id": "content+semantic+kg",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": true,
+      "components": [
+        "content",
+        "semantic",
+        "behavior"
+      ],
+      "variant_id": "content+semantic+behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": true,
+      "components": [
+        "content",
+        "kg",
+        "behavior"
+      ],
+      "variant_id": "content+kg+behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": true,
+      "components": [
+        "semantic",
+        "kg",
+        "behavior"
+      ],
+      "variant_id": "semantic+kg+behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    },
+    {
+      "ablation_of_full": false,
+      "components": [
+        "content",
+        "semantic",
+        "kg",
+        "behavior"
+      ],
+      "variant_id": "content+semantic+kg+behavior",
+      "weights": {
+        "behavior": 0.15,
+        "content": 0.4,
+        "kg": 0.2,
+        "semantic": 0.25
+      }
+    }
+  ],
+  "version": "atelier32c1-v1",
+  "weight_grid_calibration_only": [
+    {
+      "behavior": 0.15,
+      "content": 0.4,
+      "kg": 0.2,
+      "semantic": 0.25
+    },
+    {
+      "behavior": 0.1,
+      "content": 0.55,
+      "kg": 0.15,
+      "semantic": 0.2
+    },
+    {
+      "behavior": 0.25,
+      "content": 0.25,
+      "kg": 0.25,
+      "semantic": 0.25
+    }
+  ]
+}

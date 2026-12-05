@@ -1,0 +1,10 @@
+{
+  "origin": "EXAMPLE_ONLY_REPLACE_AFTER_ACTUAL_HUMAN_REVIEW",
+  "dataset_id": "COPY_FROM_FROZEN_MANIFEST",
+  "split": "calibration",
+  "reviewers": [],
+  "approved_by": null,
+  "approved_at_utc": null,
+  "query_review_sha256": null,
+  "relevance_sha256": null
+}

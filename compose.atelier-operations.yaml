@@ -1,0 +1,12 @@
+# Add to the EXISTING deployment/project/env/overrides; never start a new stack.
+# Configure the private policy file and provider credentials before hosting.
+services:
+  business-api:
+    environment:
+      LUMIERE_ATELIER_PERSISTENCE_ENABLED: 'true'
+      LUMIERE_ATELIER_RECOVERY_ENABLED: 'true'
+    volumes:
+      - ${ATELIER_OPERATIONS_POLICY_FILE:?Set private approved policy file}:/srv/shared/.atelier-operations.json:ro
+  ai-api:
+    volumes:
+      - ${ATELIER_OPERATIONS_POLICY_FILE:?Set private approved policy file}:/srv/shared/.atelier-operations.json:ro

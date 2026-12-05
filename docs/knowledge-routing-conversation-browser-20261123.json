@@ -1,8 +1,0 @@
-{
-  "successful": false,
-  "phase": "model_readiness",
-  "error_type": "AssertionError",
-  "private_failure_log_retained": true,
-  "credentials_published": false,
-  "acceptance_not_claimed": true
-}

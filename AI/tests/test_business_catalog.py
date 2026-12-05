@@ -4,12 +4,87 @@ import unittest
 from unittest.mock import MagicMock, patch
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
+from shared.retrieval_limits import SharedReadGate
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from jewelry_agents.business_catalog import fetch_catalog, CatalogUnavailable
 
 
 class BusinessCatalogTests(unittest.TestCase):
+    def test_concurrent_recommendation_requests_share_catalog_without_503(self):
+        import api
+        from fastapi.testclient import TestClient
+        from jewelry_agents import business_catalog, public_recommendation
+        entered, release, joined = threading.Event(), threading.Event(), threading.Event()
+        gate = SharedReadGate('api-catalog-test', timeout=2)
+        catalog = {pid: {'ProductID': pid, 'ProductName': 'Fixture', 'Price': '100', 'Stock': 1,
+                        'CategoryID': 1, 'MaterialID': 1, 'GemstoneID': 1,
+                        'Category': 'Ring', 'Material': 'Silver', 'Gemstone': 'CZ'} for pid in (1, 2, 3)}
+        calls = []
+        def read():
+            calls.append(1)
+            if len(calls) == 1:
+                entered.set()
+                release.wait(2)
+            return catalog
+        def request():
+            return TestClient(api.app).get('/recommendations/v2', params={
+                'customer_id': 'READ_ONLY_FIXTURE', 'product_id': 1, 'number': 2})
+        try:
+            with patch.dict('os.environ', {'LUMIERE_RETRIEVAL_LIMITS_ENABLED': 'true',
+                                          'LUMIERE_PUBLIC_RECOMMENDATIONS_V2_ENABLED': 'true'}), \
+                 patch.object(business_catalog, '_catalog_gate', gate), \
+                 patch.object(business_catalog, '_fetch_catalog', side_effect=read), \
+                 patch.object(public_recommendation.retrieval, 'search_qdrant', return_value=[]), \
+                 patch.object(public_recommendation.retrieval, 'graph_search_candidates', return_value=[]), \
+                 ThreadPoolExecutor(max_workers=2) as pool:
+                leader = pool.submit(request)
+                self.assertTrue(entered.wait(1))
+                with gate._lock: future = gate._future
+                original_result = future.result
+                def wait(**kwargs):
+                    joined.set()
+                    return original_result(**kwargs)
+                with patch.object(future, 'result', side_effect=wait):
+                    follower = pool.submit(request)
+                    self.assertTrue(joined.wait(1))
+                    release.set()
+                    responses = [leader.result(2), follower.result(2)]
+            for response in responses:
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()['status'], 'ok')
+                self.assertEqual([p['ProductID'] for p in response.json()['data']], [2, 3])
+                self.assertEqual(set(response.json()), {'success', 'customer_id', 'product_id',
+                                                        'number', 'data', 'personalized', 'status'})
+            self.assertGreaterEqual(len(calls), 2)  # Final live verification still reads again.
+        finally:
+            release.set()
+            gate.close()
+
+    def test_shared_catalog_timeout_fails_closed_then_reads_current_catalog(self):
+        from jewelry_agents import business_catalog
+        now = [100.]
+        release = threading.Event()
+        gate = SharedReadGate('catalog-timeout', timeout=.02, cooldown=1, clock=lambda: now[0])
+        try:
+            with patch.dict('os.environ', {'LUMIERE_RETRIEVAL_LIMITS_ENABLED': 'true'}), \
+                 patch.object(business_catalog, '_catalog_gate', gate), \
+                 patch.object(business_catalog, '_fetch_catalog', side_effect=lambda: release.wait(1) or {}):
+                with self.assertRaises(CatalogUnavailable): fetch_catalog()
+                self.assertEqual(business_catalog.catalog_source_status()['last_failure']['reason'], 'timeout')
+                with self.assertRaises(CatalogUnavailable): fetch_catalog()
+                self.assertEqual(business_catalog.catalog_source_status()['last_failure']['reason'], 'cooldown')
+                release.set()
+                gate._future.result(1)
+                now[0] = 102.
+                with patch.object(business_catalog, '_fetch_catalog', return_value={2: {'Stock': 0}}):
+                    self.assertEqual(fetch_catalog(), {2: {'Stock': 0}})
+                    self.assertIsNone(business_catalog.catalog_source_status()['last_failure'])
+        finally:
+            release.set()
+            gate.close()
+
     def test_pages_overlap_with_two_reader_limit_and_no_partial_catalog(self):
         from jewelry_agents.business_catalog import _fetch_catalog
         active=peak=0

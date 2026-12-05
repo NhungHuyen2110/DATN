@@ -52,6 +52,9 @@ def payment_for(db, order):
 
 
 def create_session(db, order, payment=None):
+    if order.source == 'custom':
+        from app.services.atelier_orders import active_order_policy
+        active_order_policy(order)
     config = configuration()
     amount = order.total_vnd
     if not amount.is_finite() or amount <= 0 or amount != amount.to_integral_value() or amount >= 10**13:
@@ -73,18 +76,27 @@ def create_session(db, order, payment=None):
 def serialize(order, payment):
     details = payment.sepay_details
     content = details["prefix"] + " " + payment.reference
+    policy_active = True
+    if order.source == 'custom':
+        from app.services.atelier_orders import active_order_policy
+        try:
+            active_order_policy(order)
+        except HTTPException:
+            policy_active = False
     state = ("succeeded" if order.payment_status == "paid" else
              "review" if payment.review_required else
              "cancelled" if order.status == "cancelled" or payment.status == "failed" else
              "expired" if aware(payment.expires_at) <= datetime.now(timezone.utc) else "pending")
+    if state == 'pending' and not policy_active:
+        state = 'review'  # Existing presentation hides transfer instructions; no payment state mutation.
     return {"order_id": order.id, "order_code": order.code, "payment_status": order.payment_status,
-            "can_retry": order.status == "pending" and order.payment_status == "unpaid" and not payment.review_required,
+            "can_retry": policy_active and order.status == "pending" and order.payment_status == "unpaid" and not payment.review_required,
             "state": state, "transaction": PaymentResponse.model_validate(payment).model_dump(),
             "bank": details["bank"], "account_number": details["account"], "account_name": details["name"],
             "transfer_content": content, "server_time": datetime.now(timezone.utc),
             "qr_url": "https://vietqr.app/img?" + urlencode({"acc": details["account"],
                 "bank": details["bank"], "amount": int(payment.amount_vnd), "des": content,
-                "template": "compact", "holder": details["name"]}) if state == "pending" else None}
+                "template": "compact", "holder": details["name"]}) if state == "pending" and policy_active else None}
 
 
 def session(db, user_id, order_id, action=None):

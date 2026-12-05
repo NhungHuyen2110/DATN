@@ -11,10 +11,12 @@
   });
 
   // Chỉ khởi tạo chatbot khi đã đăng nhập tài khoản khách hàng.
+  let widgetOwnerId = null;
   try {
     const currentUser = await window.LUMIERE_API.me();
 
     if (!currentUser || currentUser.role !== "customer") return;
+    widgetOwnerId = currentUser.id;
   } catch {
     return;
   }
@@ -50,6 +52,12 @@ Bạn đang tìm một món trang sức cho bản thân hay một món quà dàn
   const submit = form.querySelector("button[type=submit]");
   let pending = false;
   let conversationId = null;
+  let atelierConversationId = null;
+  window.addEventListener('storage',event=>{
+    if(event.key==='lumiere_checkout_epoch'){
+      conversationId=null;atelierConversationId=null;messages.replaceChildren();
+    }
+  });
   function toggle(open) {
     dialog.hidden = !open;
     launch.setAttribute("aria-expanded", String(open));
@@ -143,6 +151,19 @@ Bạn đang tìm một món trang sức cho bản thân hay một món quà dàn
       "lai-bot lai-loading",
     );
     try {
+      let current;
+      try{current=await window.LUMIERE_API.me();}
+      catch(error){conversationId=null;atelierConversationId=null;messages.replaceChildren();throw error;}
+      if(current?.role!=='customer'||current.id!==widgetOwnerId){
+        conversationId=null;atelierConversationId=null;
+        messages.replaceChildren();widgetOwnerId=current?.id;
+        throw Error('Phiên tài khoản đã thay đổi. Vui lòng mở lại cuộc trò chuyện.');
+      }
+      const personal = await window.LUMIERE_API.request('/customer/ai/atelier/query', {
+        method:'POST',body:JSON.stringify({query,conversation_id:atelierConversationId}),
+      });
+      atelierConversationId = personal.conversation_id || null;
+      if(personal.handled){loading.remove();message(personal.answer,'lai-bot');return;}
       if (!API)
         throw new Error("AI Service chưa được cấu hình trên môi trường này.");
       const controller = new AbortController();

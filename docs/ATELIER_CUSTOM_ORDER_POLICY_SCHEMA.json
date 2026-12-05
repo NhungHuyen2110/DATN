@@ -1,0 +1,80 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "approved": {
+      "const": true,
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "approved_by": {
+      "maxLength": 150,
+      "minLength": 1,
+      "title": "Approved By",
+      "type": "string"
+    },
+    "evidence": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Evidence",
+      "type": "string"
+    },
+    "valid_until": {
+      "format": "date-time",
+      "title": "Valid Until",
+      "type": "string"
+    },
+    "payment_methods": {
+      "items": {
+        "enum": [
+          "cod",
+          "sepay"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Payment Methods",
+      "type": "array"
+    },
+    "shipping_vnd": {
+      "pattern": "^(0|[1-9][0-9]{0,12})$",
+      "title": "Shipping Vnd",
+      "type": "string"
+    },
+    "tax_mode": {
+      "const": "no_additional_tax_verified",
+      "title": "Tax Mode",
+      "type": "string"
+    },
+    "fulfillment_enabled": {
+      "title": "Fulfillment Enabled",
+      "type": "boolean"
+    },
+    "fulfillment_evidence": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Fulfillment Evidence",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "approved",
+    "approved_by",
+    "evidence",
+    "valid_until",
+    "payment_methods",
+    "shipping_vnd",
+    "tax_mode",
+    "fulfillment_enabled",
+    "fulfillment_evidence"
+  ],
+  "title": "Policy",
+  "type": "object"
+}

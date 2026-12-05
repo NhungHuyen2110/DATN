@@ -27,8 +27,8 @@ def document_sha256(row, payload):
 def compare_indexes(products, graph_nodes, graph_edges, vector_points, fingerprint):
     """Compare a captured read-only snapshot. Tombstones are not active products.
 
-    A SQL product is index eligible even at stock zero. The current schema has
-    no active/hidden/description fields; missing SQL products are tombstones.
+    A SQL product is index eligible even at stock zero or when hidden. Visibility
+    is snapshot metadata; the Business API still authorizes public results.
     Unknown ownership/schema is a blocker, never an automatic deletion plan.
     """
     source = {p['ProductID']: p for p in products}
@@ -66,6 +66,8 @@ def compare_indexes(products, graph_nodes, graph_edges, vector_points, fingerpri
             expected = {'name': row['ProductName'], 'sku': row['SKU'], 'barcode': row['Barcode'],
                         'stock': row['Stock'], 'is_deleted': False, 'projection_owner': CATALOG_OWNER,
                         'sale_price_minor': int(Decimal(str(row['SalePrice'])) * 100)}
+            if 'IsVisible' in row:
+                expected['is_visible'] = row['IsVisible']
             for field, value in expected.items():
                 if node.get(field) != value:
                     issue('graph', pid, field, node.get(field), value)
@@ -92,6 +94,13 @@ def compare_indexes(products, graph_nodes, graph_edges, vector_points, fingerpri
                     issue('vector', pid, field, payload.get(field), row[source_field])
             if payload.get('embedding_fingerprint') != fingerprint:
                 issue('vector', pid, 'embedding_fingerprint', payload.get('embedding_fingerprint'), fingerprint)
+            if 'IsVisible' in row:
+                expected_state = {'is_visible': row['IsVisible'], 'stock': row['Stock'],
+                                  'sale_price': str(row['SalePrice'])}
+                if payload.get('index_state') != expected_state:
+                    issue('vector', pid, 'index_state', payload.get('index_state'), expected_state)
+                if payload.get('embedding_document_sha256') != document_sha256(row, payload):
+                    issue('vector', pid, 'embedding_document_sha256')
             identity = hashlib.sha256(f"{payload.get('embedding_model')}:{payload.get('embedding_revision')}:384:cosine".encode()).hexdigest()
             if identity != fingerprint:
                 issue('vector', pid, 'embedding_identity', identity, fingerprint)

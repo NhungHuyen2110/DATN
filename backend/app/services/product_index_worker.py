@@ -55,7 +55,7 @@ def current_product(session, product_id):
     snapshot = {
         'ProductID': product.id, 'SKU': product.sku, 'Barcode': product.barcode,
         'ProductName': product.name, 'Weight': str(product.weight), 'SalePrice': str(product.sale_price),
-        'Stock': product.stock, 'source_row': product.id,
+        'Stock': product.stock, 'IsVisible': product.is_visible, 'source_row': product.id,
         **{prefix + 'ID': getattr(product, prefix.lower() + '_id')
            for prefix in ('Category', 'Brand', 'Material', 'Gemstone', 'Collection')},
         **{prefix + 'Name': getattr(product, prefix.lower()).name

@@ -38,6 +38,15 @@ class IndexConsistencyTests(unittest.TestCase):
         self.assertEqual(result['affected_product_ids'], [501])
         self.assertEqual({i['store'] for i in result['issues']}, {'graph', 'vector'})
 
+    def test_visibility_is_metadata_and_drift_is_detected_without_excluding_hidden_ids(self):
+        self.rows[0]['IsVisible'] = False
+        self.graph[0]['properties']['is_visible'] = False
+        self.vector[0]['payload'] = product_payload(self.rows[0], self.fingerprint, 'fixture', 'revision', 'sha')
+        self.assertTrue(self.compare()['pass'])
+        self.graph[0]['properties']['is_visible'] = True
+        self.vector[0]['payload']['index_state']['is_visible'] = True
+        self.assertEqual({i['field'] for i in self.compare()['issues']}, {'is_visible', 'index_state'})
+
     def test_attribute_drift_and_duplicate_taxonomy_edges_are_detected(self):
         self.graph[0]['properties']['stock'] += 1
         self.edges.append(deepcopy(self.edges[0]))

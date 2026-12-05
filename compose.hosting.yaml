@@ -24,6 +24,8 @@ services:
     mem_limit: 128m
   business-api:
     environment:
+      LUMIERE_ATELIER_IMAGE_STORAGE_ROOT: /atelier-images
+      LUMIERE_ATELIER_IMAGE_STORAGE_PERSISTENT: 'true'
       PRODUCT_INDEX_SYNC_ENABLED: 'true'
       COOKIE_SECURE: 'true'
       CORS_ORIGINS: https://${DEMO_DOMAIN}
@@ -38,6 +40,10 @@ services:
       VNPAY_TMN_CODE: ${VNPAY_TMN_CODE:-}
       VNPAY_HASH_SECRET: ${VNPAY_HASH_SECRET:-}
       VNPAY_RETURN_URL: ${VNPAY_RETURN_URL:-}
+    # Pre-provision external volume with UID/GID 10001:10001 and mode 0700.
+    # This mount belongs only to Business; generation/dispatch stay disabled.
+    volumes:
+      - atelier_private_images:/atelier-images
   index-worker:
     volumes:
       - ./private/recovery:/recovery:ro
@@ -50,5 +56,8 @@ services:
       GF_SERVER_ROOT_URL: https://${DEMO_DOMAIN}/grafana/
       GF_SECURITY_COOKIE_SECURE: 'true'
 volumes:
+  atelier_private_images:
+    external: true
+    name: lumiere_atelier_private_images
   demo_tls_data: {}
   demo_tls_config: {}

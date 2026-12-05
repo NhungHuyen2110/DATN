@@ -4,6 +4,12 @@
   if (document.body.dataset.page !== 'account') return;
   const mount = document.querySelector('#page-content');
   if (!mount) return;
+  const header = document.querySelector('#site-header');
+  function stickyTop() {
+    document.querySelector('#page-root')?.style.setProperty('--account-sticky-top', `${Math.ceil(header?.getBoundingClientRect().height || 90) + 20}px`);
+  }
+  if (header) new ResizeObserver(stickyTop).observe(header);
+  stickyTop();
   function arrange() {
     const section = mount.querySelector('.account-membership .customer-loyalty');
     if (!section || section.dataset.membershipLayout) return;

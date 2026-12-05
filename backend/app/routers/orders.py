@@ -1,10 +1,11 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.private_routes import PrivateRoute
 from app.models import Order, User
 from app.routers.auth import get_current_user
 from app.schemas.order import (
@@ -14,7 +15,12 @@ from app.schemas.order import (
 from app.services import orders as service
 
 
-router = APIRouter(tags=["Orders"])
+def private_orders(response: Response):
+    response.headers['Cache-Control'] = 'no-store, private'
+    response.headers['Vary'] = 'Cookie'
+
+
+router = APIRouter(tags=["Orders"],dependencies=[Depends(private_orders)],route_class=PrivateRoute)
 Database = Annotated[Session, Depends(get_db)]
 CurrentUser = Annotated[User, Depends(get_current_user)]
 OrderID = Annotated[int, Path(ge=1, le=2147483647)]
@@ -74,6 +80,30 @@ def get_order(id: OrderID, user: CurrentUser, db: Database):
     if order is None:
         raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng")
     return order
+
+
+@router.get('/orders/{id}/custom-image')
+def custom_image(id: OrderID, user: CurrentUser, db: Database):
+    from uuid import UUID
+    from app.models import AtelierGenerationRun
+    from app.services.atelier_images import read_asset
+    query = select(Order).where(Order.id == id, Order.source == 'custom')
+    if user.role.name not in {'admin', 'staff'}:
+        query = query.where(Order.user_id == user.id)
+    order = db.scalar(query)
+    if order is None:
+        raise HTTPException(404, 'Không tìm thấy ảnh thiết kế.')
+    submission = (order.custom_snapshot or {}).get('submission', {})
+    run = db.scalar(select(AtelierGenerationRun).where(
+        AtelierGenerationRun.id == UUID(submission['selected_generation_id']),
+        AtelierGenerationRun.design_id == order.custom_design_id,
+        AtelierGenerationRun.user_id == order.user_id,
+        AtelierGenerationRun.image_sha256 == submission['selected_image_sha256'],
+        AtelierGenerationRun.status == 'succeeded'))
+    if run is None:
+        raise HTTPException(404, 'Không tìm thấy ảnh thiết kế.')
+    raw, mime = read_asset(run)
+    return Response(content=raw, media_type=mime, headers={'Cache-Control':'no-store, private', 'Vary':'Cookie'})
 
 
 @router.get("/admin/orders", response_model=OrderPage)

@@ -79,6 +79,8 @@ def get_top_selling_products(
     products = {}
 
     for item in order_items:
+        if item.product_id is None:
+            continue  # Custom revenue is included in financial reports, never catalog rankings.
         product = products.setdefault(
             item.product_id,
             {

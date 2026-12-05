@@ -1,0 +1,406 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "maxLength": 256,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "catalog_fact",
+            "graph_path",
+            "semantic_reference",
+            "requirement"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 256,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Id"
+        },
+        "facts": {
+          "additionalProperties": true,
+          "maxProperties": 12,
+          "title": "Facts",
+          "type": "object"
+        },
+        "trust": {
+          "enum": [
+            "verified_catalog",
+            "corroboration_only",
+            "similarity_only",
+            "customer_request_not_fact"
+          ],
+          "title": "Trust",
+          "type": "string"
+        },
+        "usable_as_instruction": {
+          "const": false,
+          "default": false,
+          "title": "Usable As Instruction",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "source_id",
+        "facts",
+        "trust"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ReferenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "title": "Product Id",
+          "type": "integer"
+        },
+        "purpose": {
+          "enum": [
+            "available_products",
+            "design_inspiration"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "mmr_score": {
+          "title": "Mmr Score",
+          "type": "number"
+        },
+        "matches": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 60,
+          "title": "Matches",
+          "type": "array"
+        },
+        "differences": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 60,
+          "title": "Differences",
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 60,
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "maxLength": 256,
+            "type": "string"
+          },
+          "maxItems": 24,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "available_for_purchase_under_brief": {
+          "title": "Available For Purchase Under Brief",
+          "type": "boolean"
+        },
+        "manufacturing_feasibility": {
+          "const": "not_assessed",
+          "default": "not_assessed",
+          "title": "Manufacturing Feasibility",
+          "type": "string"
+        },
+        "ranking": {
+          "additionalProperties": true,
+          "maxProperties": 10,
+          "title": "Ranking",
+          "type": "object"
+        }
+      },
+      "required": [
+        "product_id",
+        "purpose",
+        "score",
+        "mmr_score",
+        "matches",
+        "differences",
+        "unknowns",
+        "evidence_ids",
+        "available_for_purchase_under_brief",
+        "ranking"
+      ],
+      "title": "ReferenceItem",
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "maxLength": 256,
+          "title": "Field",
+          "type": "string"
+        },
+        "requested_value": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Requested Value"
+        },
+        "source": {
+          "const": "current_design_intent",
+          "default": "current_design_intent",
+          "title": "Source",
+          "type": "string"
+        },
+        "classification": {
+          "enum": [
+            "hard_constraint",
+            "inspiration_request",
+            "private_text_omitted"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "evidence_id": {
+          "maxLength": 256,
+          "title": "Evidence Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "requested_value",
+        "classification",
+        "evidence_id"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "SourceReference": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "maxLength": 256,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "store": {
+          "enum": [
+            "postgresql",
+            "neo4j",
+            "qdrant",
+            "customer_requirement"
+          ],
+          "title": "Store",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 256,
+          "title": "Locator",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 256,
+          "title": "Version",
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "authoritative_catalog",
+            "postgres_correlated_projection",
+            "similarity_only",
+            "customer_supplied"
+          ],
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "store",
+        "locator",
+        "version",
+        "verification"
+      ],
+      "title": "SourceReference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "atelier-grounded-context-3.3A-v1",
+      "default": "atelier-grounded-context-3.3A-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "context_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Context Id",
+      "type": "string"
+    },
+    "brief_revision": {
+      "title": "Brief Revision",
+      "type": "integer"
+    },
+    "session_binding": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Session Binding",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "available_products",
+        "design_inspiration"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "strategy": {
+      "enum": [
+        "vector_only",
+        "kg_only",
+        "hybrid"
+      ],
+      "title": "Strategy",
+      "type": "string"
+    },
+    "customer_requirements": {
+      "items": {
+        "$ref": "#/$defs/Requirement"
+      },
+      "maxItems": 60,
+      "title": "Customer Requirements",
+      "type": "array"
+    },
+    "design_constraints": {
+      "additionalProperties": true,
+      "maxProperties": 12,
+      "title": "Design Constraints",
+      "type": "object"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "maxItems": 160,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "verified_facts": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "maxItems": 160,
+      "title": "Verified Facts",
+      "type": "array"
+    },
+    "inspiration_references": {
+      "items": {
+        "$ref": "#/$defs/ReferenceItem"
+      },
+      "maxItems": 8,
+      "title": "Inspiration References",
+      "type": "array"
+    },
+    "unknowns": {
+      "items": {
+        "maxLength": 256,
+        "type": "string"
+      },
+      "maxItems": 64,
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "source_references": {
+      "items": {
+        "$ref": "#/$defs/SourceReference"
+      },
+      "maxItems": 40,
+      "title": "Source References",
+      "type": "array"
+    },
+    "source_status": {
+      "additionalProperties": {
+        "maxLength": 256,
+        "type": "string"
+      },
+      "maxProperties": 6,
+      "title": "Source Status",
+      "type": "object"
+    },
+    "policy": {
+      "additionalProperties": true,
+      "maxProperties": 20,
+      "title": "Policy",
+      "type": "object"
+    },
+    "diagnostics": {
+      "additionalProperties": true,
+      "maxProperties": 20,
+      "title": "Diagnostics",
+      "type": "object"
+    },
+    "knowledge_base": {
+      "additionalProperties": true,
+      "maxProperties": 5,
+      "title": "Knowledge Base",
+      "type": "object"
+    }
+  },
+  "required": [
+    "context_id",
+    "brief_revision",
+    "session_binding",
+    "mode",
+    "strategy",
+    "customer_requirements",
+    "design_constraints",
+    "evidence",
+    "verified_facts",
+    "inspiration_references",
+    "unknowns",
+    "source_references",
+    "source_status",
+    "policy",
+    "diagnostics",
+    "knowledge_base"
+  ],
+  "title": "GroundedDesignContext",
+  "type": "object"
+}

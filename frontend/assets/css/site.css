@@ -916,14 +916,14 @@ body[data-page="checkout"] #checkout-total{color:var(--gold);font-size:20px;}
 }
 /* CUSTOMER - MY ACCOUNT */
 .my-account-layout{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;align-items:start;max-width:1060px;margin:0 auto 50px;}
-.my-account-sidebar{padding:26px 20px;border-radius:12px;min-width:0;}
-.my-account-user{text-align:center;padding-bottom:24px;border-bottom:1px solid var(--line);}
-.my-account-avatar{width:76px;height:76px;display:grid;place-items:center;margin:0 auto 16px;border-radius:50%;background:#f0e6d8;color:var(--gold);font-size:30px;font-weight:500;}
+body[data-area="shop"][data-page="account"] .my-account-sidebar{padding:16px 20px;border-radius:12px;min-width:0;}
+body[data-area="shop"][data-page="account"] .my-account-user{text-align:center;padding-bottom:12px;border-bottom:1px solid var(--line);}
+body[data-area="shop"][data-page="account"] .my-account-avatar{width:60px;height:60px;display:grid;place-items:center;margin:0 auto 10px;border-radius:50%;background:#f0e6d8;color:var(--gold);font-size:30px;font-weight:500;}
 .my-account-user h3{font-size:18px;margin:0 0 8px;font-weight:600;overflow-wrap:anywhere;}
 .my-account-user p{font-size:13px;color:var(--muted);margin:0 0 14px;overflow-wrap:anywhere;}
 .my-account-member{display:inline-block;background:#f6f0e7;color:#927244;border-radius:6px;padding:6px 12px;font-size:12px;}
-.my-account-nav{display:grid;gap:5px;margin:20px 0;}
-.my-account-nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 12px;border-radius:8px;font-size:14px;transition:background .2s,color .2s;}
+body[data-area="shop"][data-page="account"] .my-account-nav{display:grid;gap:4px;margin:12px 0;}
+body[data-area="shop"][data-page="account"] .my-account-nav a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:8px;font-size:14px;transition:background .2s,color .2s;}
 .my-account-nav a:hover,.my-account-nav a.is-active{background:#f4ede3;color:#987744;}
 .my-account-nav a.is-active{font-weight:600;}
 .my-account-nav a span:last-child{font-size:19px;}
@@ -1882,6 +1882,10 @@ body:is([data-area="admin"],[data-area="staff"]) .management-toast-copy strong{f
 body:is([data-area="admin"],[data-area="staff"]) .management-toast-copy p{font-size:14px;line-height:1.65;}
 /* Chống tràn bảng khi tăng font */
 body:is([data-area="admin"],[data-area="staff"]) #page-root :is( .management-orders-table, .management-customers-table, .management-coupons-table ){min-width:1000px;}
+/* Keep order actions reachable while the remaining columns scroll. */
+body[data-area] .management-orders-panel .management-orders-table :is(th,td):last-child{position:sticky;right:0;z-index:1;background:#fff;box-shadow:-5px 0 8px -7px #655540;}
+body[data-area] .management-orders-panel .management-orders-table th:last-child{background:#f1eae0;}
+body[data-area] .management-orders-panel .order-status-select:disabled{cursor:default;opacity:1;}
 body[data-area="admin"] #page-root .management-contacts-table{min-width:950px;}
 body[data-area="admin"] #page-root .management-staff-table{min-width:850px;}
 body[data-area="admin"] #page-root .management-lookup-table{min-width:800px;}
@@ -3012,6 +3016,36 @@ body[data-area="shop"]
     body[data-area="shop"] #page-root .catalog-breadcrumb {
         font-size: 11px;
         gap: 8px;
+    }
+}
+
+/* Demo 03A: vertical spacing only for the six Customer heading surfaces. */
+body[data-area="shop"]:is([data-page="products"], [data-page="design-atelier"], [data-page="cart"], [data-page="account"], [data-page="orders"], [data-page="order-detail"]) #page-root.page-main {
+    padding-top: 12px;
+}
+
+body[data-area="shop"]:is([data-page="products"], [data-page="design-atelier"], [data-page="cart"], [data-page="account"], [data-page="orders"], [data-page="order-detail"]) #page-root > .page-heading {
+    padding-top: 0;
+    padding-bottom: 12px;
+}
+
+body[data-area="shop"]:is([data-page="products"], [data-page="design-atelier"], [data-page="cart"], [data-page="account"], [data-page="orders"], [data-page="order-detail"]) #page-root > .catalog-breadcrumb + .page-heading {
+    padding-top: 8px;
+}
+
+body[data-area="shop"]:is([data-page="products"], [data-page="design-atelier"], [data-page="cart"], [data-page="account"], [data-page="orders"], [data-page="order-detail"]) #page-root > .page-heading > h1 {
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+body[data-area="shop"]:is([data-page="products"], [data-page="design-atelier"], [data-page="cart"], [data-page="account"], [data-page="orders"], [data-page="order-detail"]) #page-root > .page-heading > .page-subtitle {
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+    body[data-area="shop"]:is([data-page="products"], [data-page="design-atelier"], [data-page="cart"], [data-page="account"], [data-page="orders"], [data-page="order-detail"]) #page-root.page-main {
+        padding-top: 12px;
     }
 }
 

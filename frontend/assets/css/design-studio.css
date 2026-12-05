@@ -1,0 +1,99 @@
+/* Phase 2.5/2.6 demo surfaces; shared shell and existing form are unchanged. */
+.atelier-exclusive { padding: 0; text-align: left; border: 0; background: transparent; }
+.design-demo-notice { padding: 16px 20px; margin: 0 0 26px; border: 1px solid var(--line); border-left: 3px solid var(--gold); background: var(--cream); color: var(--muted); font: 400 14px/1.8 var(--sans); }
+.atelier-exclusive .design-demo-notice { font-size: 14px; }
+.design-concept { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 36px; }
+.design-visual, .design-information { min-width: 0; }
+.design-photo { position: relative; margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.design-photo img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: contain; }
+.design-photo figcaption { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font: 400 12px/1.8 var(--sans); letter-spacing: .05em; }
+.design-information h3 { font: 500 32px/1.35 var(--serif, "Cormorant Garamond", Georgia, serif); margin: 14px 0 18px; overflow-wrap: anywhere; }
+.design-information .design-description { font-size: 15px; line-height: 1.9; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.design-price { padding: 22px 0; margin: 22px 0; border-block: 1px solid var(--line); display: grid; gap: 10px; }
+.design-price > span { font-size: 14px; color: var(--muted); }
+.design-price strong { font-size: 22px; font-weight: 500; line-height: 1.6; }
+.design-price small { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.design-information h4 { font-size: 16px; font-weight: 500; margin: 22px 0 14px; }
+.design-specs { margin: 0; }
+.design-specs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.8; }
+.design-specs dt { color: var(--muted); }
+.design-specs dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.design-lettering { margin-top: 20px; }
+.design-caption { font-size: 12px; line-height: 1.8; letter-spacing: .03em; color: var(--muted); }
+.design-lettering svg { display: block; width: 100%; max-height: 130px; }
+.design-lettering text { fill: var(--ink); font-family: var(--sans); }
+.design-lettering[data-font="classic"] text { font-family: "Cormorant Garamond", Georgia, serif; }
+.design-lettering[data-font="handwritten"] text { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; }
+.design-lettering p { font-size: 13px; margin: 0; }
+.design-reference { display: flex; align-items: center; gap: 16px; margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-input); background: var(--paper); }
+.design-reference img { flex: 0 0 72px; width: 72px; height: 72px; object-fit: contain; }
+.design-reference p { margin: 4px 0; font-size: 14px; overflow-wrap: anywhere; }
+.design-reference small { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.design-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.design-actions .button, .account-designs .button { font-size: 14px; letter-spacing: 0; text-transform: none; min-height: 44px; }
+.design-actions .button:disabled { opacity: .5; cursor: not-allowed; }
+.design-actions a { font-size: 14px; }
+.design-feedback { font-size: 14px; line-height: 1.9; color: var(--muted); margin: 22px 0; overflow-wrap: anywhere; }
+.design-feedback:empty { margin: 0; }
+.design-library-link { display: inline-block; margin-top: 20px; font-size: 14px; }
+.design-empty { padding: 60px 28px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.design-empty h3 { font-size: 27px; font-weight: 500; line-height: 1.5; }
+.design-empty p { max-width: 520px; margin: 16px auto; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.design-loading { position: relative; overflow: hidden; }
+.design-loading::before { content: ""; display: block; height: 2px; width: 40%; background: var(--gold); position: absolute; top: 0; left: 0; animation: design-progress 1.4s ease-in-out infinite alternate; }
+@keyframes design-progress { to { transform: translateX(150%); } }
+.account-designs .my-account-heading { margin-bottom: 24px; }
+.design-list-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 22px 0; }
+.design-list-toolbar p { font-size: 14px; margin: 0; }
+.design-list-toolbar span { color: var(--muted); }
+.design-filter { max-width: 280px; margin-bottom: 24px; }
+.design-filter label { font-size: 14px; }
+.design-filter select { min-height: 44px; font-size: 14px; width: 100%; }
+.my-design-grid { display: flex; flex-direction: column; gap: 16px; }
+.my-design-card { min-width: 0; display: flex; flex-direction: row; align-items: center; gap: 22px; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.my-design-image { display: block; position: relative; flex: 0 0 120px; width: 120px; align-self: start; }
+.my-design-image img { width: 100%; aspect-ratio: 1; height: auto; object-fit: contain; display: block; }
+.design-image-tag { display: block; text-align: center; padding: 4px 0; font-size: 10px; letter-spacing: .03em; color: var(--muted); }
+.my-design-card-body { min-width: 0; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 22px; align-items: center; padding: 0; border: 0; }
+.my-design-card-body h3, .my-design-card-body .design-code, .my-design-card-body small { grid-column: 1; margin: 0; }
+.my-design-card-body .design-state { grid-column: 2; grid-row: 1; justify-self: end; }
+.my-design-card-body .design-card-price { grid-column: 1; margin: 0; }
+.my-design-card-body .inline-link { grid-column: 2; grid-row: 2 / span 3; justify-self: end; align-self: center; }
+.my-design-card-body h3 { font-size: 21px; font-weight: 500; margin: 12px 0 6px; line-height: 1.5; overflow-wrap: anywhere; max-width: 100%; }
+.my-design-card-body .inline-link { display: flex; align-items: center; margin: 0; padding: 8px 0; font-size: 14px; min-height: 44px; }
+.my-design-card-body :is(p,small,.design-state) { max-width: 100%; overflow-wrap: anywhere; }
+.my-design-card-body .design-card-price { font-size: 14px; }
+.design-code { font: 400 12px/1.8 var(--sans); letter-spacing: .06em; color: var(--muted); overflow-wrap: anywhere; }
+.design-card-price { font-size: 16px; line-height: 1.8; margin: 14px 0 4px; }
+.my-design-card-body small { font-size: 12px; color: var(--muted); }
+.design-state { display: inline-flex; align-items: center; min-height: 30px; padding: 4px 12px; border: 1px solid var(--line); background: var(--cream); border-radius: 20px; font: 500 13px/1.6 var(--sans); }
+.design-state[data-status="approved"] { background: #eef2ec; color: #40513c; border-color: #cdd8c8; }
+.design-state[data-status="revision"], .design-state[data-status="pending"] { color: #73582c; background: #f5efe3; border-color: #dfd0b4; }
+.design-state[data-status="rejected"] { color: #7c4944; background: #f6eeec; border-color: #dfccc8; }
+.design-detail-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 20px 0; }
+.design-review-note { font-size: 14px; line-height: 1.9; padding: 16px; border: 1px solid var(--line); margin: 0 0 26px; color: var(--muted); }
+.design-back { display: inline-block; font-size: 14px; margin-bottom: 4px; }
+.design-edit-form, .design-confirm { margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--paper); }
+.design-edit-form h4, .design-confirm h4 { font-size: 19px; font-weight: 500; margin: 0 0 20px; }
+.design-edit-form label, .design-edit-form input, .design-edit-form textarea { font-size: 14px; }
+.design-edit-form :is(input,textarea) { width: 100%; min-height: 44px; }
+.design-confirm p { font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  .account-designs .design-concept { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 700px) {
+  .design-concept { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .design-information h3 { font-size: 28px; }
+  .design-price strong { font-size: 20px; }
+  .design-demo-notice { padding: 16px; }
+  .my-design-card { padding: 16px; gap: 16px; align-items: start; }
+  .my-design-image { flex-basis: 100px; width: 100px; }
+  .my-design-card-body { display: flex; flex-direction: column; align-items: start; gap: 6px; }
+  .my-design-card-body h3 { margin: 0; font-size: 19px; }
+  .my-design-card-body .design-state { align-self: start; }
+  .my-design-card-body .inline-link { align-self: start; padding: 6px 0; }
+  .design-empty { padding: 40px 20px; }
+  .design-actions > .button { flex: 1 1 140px; }
+  .design-edit-form, .design-confirm { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .design-loading::before { animation: none; } }

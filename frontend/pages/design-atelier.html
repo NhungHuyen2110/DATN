@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="AI Design Atelier — Không gian thiết kế trang sức riêng của LUMIÈRE.">
+  <title>Thiết kế riêng | LUMIÈRE</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/design-atelier.css?v=20261201customer2">
+  <link rel="stylesheet" href="../assets/css/design-studio.css?v=20261201p26">
+  <script defer src="../assets/js/product-image-map.js"></script>
+  <script defer src="../assets/js/api.js?v=20261203payments1"></script>
+  <script defer src="../assets/js/site.js?v=20261205p27autoflow"></script>
+</head>
+<body data-page="design-atelier" data-area="shop" data-root="../">
+  <div id="site-shell"></div>
+  <main id="page-root" class="container page-main atelier-page" tabindex="-1" hidden>
+    <div class="page-heading">
+      <div class="eyebrow">LUMIÈRE · THIẾT KẾ RIÊNG</div>
+      <h1>AI Design Atelier</h1>
+      <p class="page-subtitle">Từ cảm hứng của bạn, đến một dấu ấn riêng.</p>
+    </div>
+    <div id="page-content"></div>
+  </main>
+  <noscript><div class="container empty-panel">Vui lòng bật JavaScript và đăng nhập bằng tài khoản khách hàng để tiếp tục.</div></noscript>
+  <template id="atelier-layout">
+    <div class="atelier-grid">
+      <aside class="atelier-sidebar">
+      <figure class="atelier-inspiration">
+        <div class="atelier-image-frame">
+          <img src="../assets/images/atelier-inspiration.jpg" width="1200" height="800"
+            alt="Chiếc nhẫn đính đá tinh xảo trên nền lụa đen, gợi cảm hứng cho thiết kế trang sức riêng.">
+        </div>
+        <figcaption>
+          <span class="eyebrow">CẢM HỨNG KHỞI ĐẦU</span>
+          <h2>Mỗi thiết kế,<br>một câu chuyện riêng.</h2>
+          <p>Một kỷ niệm, một nét tính cách hay một điều bạn muốn lưu giữ.</p>
+        </figcaption>
+      </figure>
+          <section class="atelier-summary" aria-labelledby="atelier-summary-title">
+            <h3 id="atelier-summary-title">Tóm tắt thiết kế</h3>
+            <p class="atelier-field-note">Bản brief tham khảo, cập nhật theo lựa chọn của bạn.</p>
+            <dl id="atelier-summary-values"></dl>
+            <p id="atelier-summary-status" class="atelier-field-note" role="status"></p>
+          </section>
+      </aside>
+      <section class="atelier-brief" aria-labelledby="atelier-brief-title">
+        <div class="atelier-brief-heading">
+          <span class="eyebrow">KHÔNG GIAN SÁNG TẠO CỦA BẠN</span>
+          <h2 id="atelier-brief-title">Phác họa ý tưởng riêng</h2>
+          <p>Bắt đầu từ những điều làm nên bạn.<br>Cùng LUMIÈRE định hình một món trang sức mang dấu ấn cá nhân.</p>
+        </div>
+        <form id="atelier-form" aria-label="Thông tin chung cho thiết kế riêng" aria-describedby="atelier-form-note">
+          <fieldset class="atelier-types">
+            <legend>Loại trang sức</legend>
+            <div class="atelier-type-options">
+              <label><input type="radio" name="category" value="1" required><span>Nhẫn</span></label>
+              <label><input type="radio" name="category" value="2"><span>Dây chuyền</span></label>
+              <label><input type="radio" name="category" value="4"><span>Lắc tay</span></label>
+              <label><input type="radio" name="category" value="3"><span>Bông tai</span></label>
+            </div>
+          </fieldset>
+          <p class="atelier-optional-note">Các thông tin bên dưới không bắt buộc.</p>
+          <fieldset class="atelier-inspiration-fields"><legend>Thông tin cảm hứng</legend>
+          <div class="atelier-fields">
+            <div class="field"><label for="atelier-occasion">Dịp sử dụng</label><select id="atelier-occasion" name="occasion"><option value="">Chọn tùy ý</option></select></div>
+            <div class="field"><label for="atelier-audience">Đối tượng</label><select id="atelier-audience" name="audience"><option value="">Chọn tùy ý</option></select></div>
+            <div class="field"><label for="atelier-theme">Chủ đề</label><select id="atelier-theme" name="theme"><option value="">Chọn tùy ý</option></select></div>
+            <div class="field"><label for="atelier-season">Mùa</label><select id="atelier-season" name="season"><option value="">Chọn tùy ý</option></select></div>
+            <div class="field"><label for="atelier-style">Phong cách</label><select id="atelier-style" name="style"><option value="">Chọn tùy ý</option></select></div>
+            <div class="field"><label for="atelier-material">Chất liệu</label><select id="atelier-material" name="material"><option value="">Chọn tùy ý</option></select></div>
+            <div class="field"><label for="atelier-gemstone">Đá quý</label><select id="atelier-gemstone" name="gemstone"><option value="">Chọn tùy ý</option></select></div>
+            <div class="field"><label for="atelier-color">Màu sắc</label><select id="atelier-color" name="color"><option value="">Chọn tùy ý</option></select></div>
+          </div>
+          </fieldset>
+          <fieldset class="atelier-customization" id="atelier-customization" aria-describedby="atelier-custom-note">
+            <legend>Tùy chỉnh thiết kế</legend>
+            <p class="atelier-field-note" id="atelier-custom-note">Các lựa chọn thể hiện mong muốn thiết kế; khả năng chế tác và kích thước sẽ cần được tư vấn xác nhận.</p>
+            <div id="atelier-custom-fields" class="atelier-fields"></div>
+          </fieldset>
+          <div class="atelier-form-extras">
+          <div class="field atelier-budget">
+            <label for="atelier-budget">Ngân sách mong muốn <span>(không bắt buộc)</span></label>
+            <div class="atelier-money-input"><input id="atelier-budget" name="budget" type="text" inputmode="numeric" maxlength="27" placeholder="Chọn tùy ý" aria-describedby="atelier-budget-hint atelier-budget-error"><span aria-hidden="true">VNĐ</span></div>
+            <small id="atelier-budget-hint">Đơn vị VNĐ. Ví dụ: 5.000.000</small>
+            <small id="atelier-budget-error" role="status" hidden></small>
+          </div>
+          <div class="field atelier-notes">
+            <label for="atelier-notes">Yêu cầu bổ sung <span>(không bắt buộc)</span></label>
+            <textarea id="atelier-notes" name="notes" rows="4" maxlength="2000" placeholder="Chọn tùy ý — chia sẻ cảm hứng, dịp sử dụng hoặc điều bạn muốn lưu giữ…" aria-describedby="atelier-notes-count"></textarea>
+            <small id="atelier-notes-count" class="atelier-notes-count">0 / 2.000 ký tự</small>
+          </div>
+          </div>
+          <div id="atelier-reference" class="field" hidden>
+            <label for="atelier-reference-product">Mẫu tham khảo</label>
+            <input id="atelier-reference-product" name="reference-product" type="text" readonly>
+            <button class="button button-outline" id="atelier-clear-reference" type="button">Bỏ chọn mẫu tham khảo</button>
+          </div>
+          <div class="atelier-form-actions">
+            <button class="button button-dark" id="atelier-explore" type="submit">Khám phá thiết kế của bạn</button>
+            <button class="button button-outline" type="button" data-atelier-new>Tạo thiết kế mới</button>
+            <button class="button button-outline" type="button" data-atelier-resume hidden>Tiếp tục bản nháp</button>
+          </div>
+          <p class="atelier-field-note" id="atelier-form-note" role="status" aria-live="polite">Brief được lưu riêng cho tài khoản của bạn.</p>
+        </form>
+        <div class="atelier-brief-footer">
+          <p>Cảm hứng hôm nay. Dấu ấn của riêng bạn.</p>
+          <a class="inline-link" href="products.html">Khám phá trang sức LUMIÈRE <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+    <section id="atelier-results" class="atelier-results" aria-labelledby="atelier-results-title" tabindex="-1" hidden>
+      <div class="atelier-results-header">
+        <div><div class="eyebrow">CẢM HỨNG TỪ LUMIÈRE</div><h2 id="atelier-results-title">Thiết kế của bạn</h2></div>
+        <button id="atelier-edit" class="button button-outline" type="button">Quay lại chỉnh sửa</button>
+        <button class="button button-outline" type="button" data-atelier-new>Tạo thiết kế mới</button>
+      </div>
+      <section class="atelier-results-brief" aria-label="Tóm tắt brief">
+        <details><summary><span id="atelier-brief-overview"></span><span>Xem toàn bộ brief thiết kế</span></summary><dl id="atelier-results-summary"></dl></details>
+      </section>
+      <div class="atelier-result-tabs" role="tablist" aria-label="Hướng thiết kế">
+        <button id="atelier-tab-catalog" role="tab" aria-selected="false" aria-controls="atelier-panel-catalog" tabindex="-1" type="button" hidden disabled>Mẫu có sẵn</button>
+        <button id="atelier-tab-exclusive" role="tab" aria-selected="true" aria-controls="atelier-panel-exclusive" type="button">Thiết kế độc quyền</button>
+      </div>
+      <p id="atelier-results-status" role="status" aria-live="polite"></p>
+      <button id="atelier-results-retry" class="button button-outline" type="button" hidden>Thử lại</button>
+      <section id="atelier-panel-catalog" role="tabpanel" aria-labelledby="atelier-tab-catalog" tabindex="0" hidden>
+        <p class="atelier-demo-note">Gợi ý từ catalog theo brief hiện tại và bằng chứng sở thích. Chỉ trả sản phẩm đáp ứng ràng buộc đã xác thực; các mong muốn chưa có dữ liệu sẽ được thông báo rõ và cần tư vấn thêm.</p>
+        <p id="atelier-reference-status" role="status" aria-live="polite"></p>
+        <div id="atelier-product-grid" class="catalog-grid"></div>
+      </section>
+      <section id="atelier-panel-exclusive" class="atelier-exclusive" role="tabpanel" aria-labelledby="atelier-tab-exclusive" tabindex="0">
+        <p class="design-demo-notice">ĐỀ XUẤT AI · Chưa có ảnh AI cho brief này. Khi tạo phương án thành công, hệ thống tự sinh ảnh nếu còn lượt. Giá chế tác chưa xác định; chưa xác nhận sản xuất.</p>
+        <p class="design-feedback" data-exclusive-status role="status" aria-live="polite"></p>
+        <div data-exclusive-body></div>
+        <div class="atelier-workflow-actions">
+        <section class="atelier-action-row"><h4>Quản lý thiết kế</h4><div data-atelier-management-actions></div></section>
+        <section class="atelier-action-row"><h4>Sáng tạo AI</h4><div class="design-actions" data-atelier-creative-actions>
+          <button class="button button-dark" data-exclusive-create type="button">Tạo phương án AI</button>
+          <button class="button button-outline" data-exclusive-edit type="button">Chỉnh sửa brief</button>
+          <button class="button button-outline" data-exclusive-save type="button" disabled>Lưu thiết kế · Chưa hỗ trợ</button>
+          <a class="inline-link" data-exclusive-saved href="account.html#designs" hidden>Xem thiết kế đã lưu</a>
+        </div>
+        </section></div>
+        <a class="inline-link design-library-link" href="account.html#designs">Thiết kế của tôi</a>
+      </section>
+    </section>
+  </template>
+  <div id="site-footer"></div>
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

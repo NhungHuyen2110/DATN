@@ -37,6 +37,10 @@ def create_vnpay_url(db, user_id, order_id, client_ip):
         order = order_lock(db, order_id)
         if order.user_id != user_id:
             raise HTTPException(status_code=404, detail="Không tìm thấy đơn hàng")
+        # No URL renewal or session creation, including historical pending orders.
+        # Keep ownership checks and the reconciliation implementation intact.
+        from app.services.payment_providers import require_new_payment_method
+        require_new_payment_method("vnpay")
         if order.payment_method != "vnpay" or order.payment_status != "unpaid" or order.status != "pending":
             raise HTTPException(status_code=409, detail="Đơn hàng không thể tạo thanh toán VNPay")
         provider = get_provider()
@@ -158,6 +162,7 @@ def ipn(db, pairs):
                     date_valid = False
                 if (not date_valid or int(params["vnp_TransactionNo"]) <= 0
                         or order.status == "cancelled" or order.stock_restored
+                        or (order.source == 'custom' and order.status != 'pending')
                         or order.payment_status != "unpaid"):
                     payment.review_required = True
                 else:

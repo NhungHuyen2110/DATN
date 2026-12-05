@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "CitationAlias": {
+      "additionalProperties": false,
+      "properties": {
+        "alias": {
+          "pattern": "^E[0-9]{1,2}$",
+          "title": "Alias",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "requirement",
+            "catalog_fact",
+            "graph_path",
+            "semantic_reference"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 80,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alias",
+        "kind",
+        "summary"
+      ],
+      "title": "CitationAlias",
+      "type": "object"
+    },
+    "ReferenceStub": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "minimum": 1,
+          "title": "Product Id",
+          "type": "integer"
+        },
+        "material_id": {
+          "title": "Material Id",
+          "type": "integer"
+        },
+        "gemstone_id": {
+          "title": "Gemstone Id",
+          "type": "integer"
+        },
+        "citation": {
+          "pattern": "^E[0-9]{1,2}$",
+          "title": "Citation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "material_id",
+        "gemstone_id",
+        "citation"
+      ],
+      "title": "ReferenceStub",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "category_id": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "title": "Category Id",
+      "type": "integer"
+    },
+    "material_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Material Id"
+    },
+    "gemstone_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Gemstone Id"
+    },
+    "stone_free": {
+      "title": "Stone Free",
+      "type": "boolean"
+    },
+    "controls": {
+      "additionalProperties": {
+        "maxLength": 80,
+        "type": "string"
+      },
+      "maxProperties": 12,
+      "propertyNames": {
+        "maxLength": 40
+      },
+      "title": "Controls",
+      "type": "object"
+    },
+    "private_fields_retained_locally": {
+      "items": {
+        "maxLength": 40,
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Private Fields Retained Locally",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/ReferenceStub"
+      },
+      "maxItems": 3,
+      "title": "References",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/CitationAlias"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Citations",
+      "type": "array"
+    },
+    "allowed_material_ids": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 5,
+      "title": "Allowed Material Ids",
+      "type": "array"
+    },
+    "allowed_gemstone_ids": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 6,
+      "title": "Allowed Gemstone Ids",
+      "type": "array"
+    },
+    "variation": {
+      "maximum": 4,
+      "minimum": 0,
+      "title": "Variation",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "category_id",
+    "material_id",
+    "gemstone_id",
+    "stone_free",
+    "controls",
+    "private_fields_retained_locally",
+    "references",
+    "citations",
+    "allowed_material_ids",
+    "allowed_gemstone_ids",
+    "variation"
+  ],
+  "title": "GenerationInput",
+  "type": "object"
+}

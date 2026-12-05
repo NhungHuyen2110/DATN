@@ -1,5 +1,8 @@
 
 from .role import Role
+from .personalization import DesignBrief, PreferenceProfile
+from .design_intent import DesignIntent
+from .atelier import AtelierDesign, AtelierGenerationRun, AtelierAIUsage
 from .product_attribute_review import ProductAttributeReview
 from .user import User
 from .user_session import UserSession
@@ -23,5 +26,6 @@ from .product_index_job import ProductIndexJob
 from app.services import product_index_jobs as _product_index_jobs
 
 from .sepay_webhook import SepayWebhook
+from .atelier_quote_response import AtelierQuoteResponse
 
 from .loyalty import LoyaltyAccount, LoyaltyTransaction, LoyaltyTierMilestone, MarketingCampaign, CampaignRecipient

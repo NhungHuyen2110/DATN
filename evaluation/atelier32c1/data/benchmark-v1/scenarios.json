@@ -1,0 +1,5182 @@
+[
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "2f47a3312c3184fd6f04f5205391d788be7f93d2c35029f28ab444ca102f32fc",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_category",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_category.",
+    "scenario_id": "AT32C1-1-01",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "95c2d23f01c5396c63366920879b8b3806f4976832457a0c5067a1db773551d9",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_material",
+    "profile_id": null,
+    "query_text": "Nhẫn Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_material.",
+    "scenario_id": "AT32C1-1-02",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "c4586ddc75f92659bd3b28cbf48c163c6f48b9d0d8e6650e54df396506cb30e1",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "gemstone": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_gemstone",
+    "profile_id": null,
+    "query_text": "Nhẫn Diamond",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"gemstone\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_gemstone.",
+    "scenario_id": "AT32C1-1-03",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "89d2241aaa08d2a0a84572b3e80b53436c7ddcdadf3bb9a3adbc595a7df1de7c",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "61b36a7188660f3c21976cc43cf2330e90511bca5c9185b39b04ca57cd8eac1c",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_open",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_open",
+    "profile_id": "EP-449ed44bb086c74c",
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_open.",
+    "scenario_id": "AT32C1-1-04",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "4a34a73658eeaa7e2fac74091da3ac6895be1379a78ff5107af1f3f451a199e4",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "94d52e95aa1ba645f9bf77832cdd51f4c558fab65a99ddb180b1ea737d5508e5",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "d473d2bd96f23a6bc7ff09be5295cded67c4d0127c6cf155aa8c6ce117512cbb",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_specific",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "gemstone": "4",
+        "material": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_specific",
+    "profile_id": "EP-64a19c7321029d93",
+    "query_text": "Nhẫn Vàng 14K Emerald",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"gemstone\":\"4\",\"material\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_specific.",
+    "scenario_id": "AT32C1-1-05",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "e674b7998b446c6a71d14908da516eb79c3e7f79fca7e531b832091ad6e9101e",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "61b36a7188660f3c21976cc43cf2330e90511bca5c9185b39b04ca57cd8eac1c",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_material",
+    "profile_id": "EP-449ed44bb086c74c",
+    "query_text": "Nhẫn Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_material.",
+    "scenario_id": "AT32C1-1-06",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "b452e063d889a123c9ec2018576e63ef6b8316102cf4f4b459923190a2154a75",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_median",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "5990000",
+      "form": {
+        "budget": "5990000",
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_median",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":\"5990000\",\"form\":{\"budget\":\"5990000\",\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_median.",
+    "scenario_id": "AT32C1-1-07",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "b0822e2841bce9344fb61057470629d085124e502a47358268c8047b238879b6",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_below_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "589999",
+      "form": {
+        "budget": "589999",
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_below_min",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":\"589999\",\"form\":{\"budget\":\"589999\",\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_below_min.",
+    "scenario_id": "AT32C1-1-08",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "674b6b7aaf8470087c05c033babe250fd0bcedf968e40dba28fd84641019aeb6",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_style",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "style": "minimalist"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_style",
+    "profile_id": null,
+    "query_text": "Nhẫn minimalist",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"style\":\"minimalist\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_style.",
+    "scenario_id": "AT32C1-1-09",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "659a68f931195c5633670366aadca754864464b0eef4515ef3a144cedc4d53d9",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "subjective_nature",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "theme": "nature"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "subjective_nature",
+    "profile_id": null,
+    "query_text": "Nhẫn nature",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"theme\":\"nature\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: subjective_nature.",
+    "scenario_id": "AT32C1-1-10",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "2f650b0e194615b2d554c0d39f337fcbb70dbfe10566b5c1b17b84060ac1cfb7",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_exact",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "gemstone": "2",
+        "material": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_exact",
+    "profile_id": null,
+    "query_text": "Nhẫn Vàng 10K Ruby",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"gemstone\":\"2\",\"material\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_exact.",
+    "scenario_id": "AT32C1-1-11",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "a598687864d2bf3ffed5be5acb47857d8d58c8fdc4953d468df9da0257caed2a",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "free_choice_love",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "theme": "love"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "free_choice_love",
+    "profile_id": null,
+    "query_text": "Nhẫn love",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"theme\":\"love\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: free_choice_love.",
+    "scenario_id": "AT32C1-1-12",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "b833371064fff2d3567f384050c1964e75ed2e5b6ec7b3a70daa287e24bf6c56",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_category",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_category.",
+    "scenario_id": "AT32C1-1-13",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "84ecf9115c958b0605985890072a5d2dd10ec9640adaf410a32c3366d0976716",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "material": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_material",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Nhẫn Vàng 14K",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"material\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_material.",
+    "scenario_id": "AT32C1-1-14",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "a84480f88bf3d73acdb3e908a047351ac72d0d325e9c4e390abd5af02cbf4d9b",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "gemstone": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_gemstone",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Nhẫn Emerald",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"gemstone\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_gemstone.",
+    "scenario_id": "AT32C1-1-15",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "9b8d0c30a74e3c9dd16b338d5b828f762dbed41ee9611654ad1cc0edeea6359b",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_budget",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "8290000",
+      "form": {
+        "budget": "8290000",
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_budget",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":\"8290000\",\"form\":{\"budget\":\"8290000\",\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_budget.",
+    "scenario_id": "AT32C1-1-16",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "0136bc414c99b5dbedb098642ced24e539f465af537877558b16d60981af5500",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_category",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_category.",
+    "scenario_id": "AT32C1-1-17",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "4dc6d8e4fd0574853bb63e50d3d406e32fd87b8296527aaba222d21335ffa3bd",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "gemstone": "6"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_gemstone",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Nhẫn CZ",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"gemstone\":\"6\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_gemstone.",
+    "scenario_id": "AT32C1-1-18",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "cd95cb91ea9f19d9a649e7219ab801f246f333f69488804832ae413128004c44",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_exact_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "590000",
+      "form": {
+        "budget": "590000",
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_exact_min",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":\"590000\",\"form\":{\"budget\":\"590000\",\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_exact_min.",
+    "scenario_id": "AT32C1-1-19",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "939e28913168bde84680052a981cdc10e9b3d2347ddba9fc0984fe7421d3c886",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_zero",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "0",
+      "form": {
+        "budget": "0",
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_zero",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":\"0\",\"form\":{\"budget\":\"0\",\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_zero.",
+    "scenario_id": "AT32C1-1-20",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "3ccbf7c07be648b87d9bc23886dbd995e102df05b2080d674661791f5fce6497",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_high",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "14090000",
+      "form": {
+        "budget": "14090000",
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_high",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":\"14090000\",\"form\":{\"budget\":\"14090000\",\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_high.",
+    "scenario_id": "AT32C1-1-21",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "b356f9d8db11e4c5a0c176a57d1f15f65d93b0a8888ba6571239442e87e45a38",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_structure",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "ring-size-1": "14"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_structure",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"ring-size-1\":\"14\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_structure.",
+    "scenario_id": "AT32C1-1-22",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "1c1d7c4db8bd33f9c61f01f5f6837e63e800e14bfd19531fa2af67ba1012da1b",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "stone_free",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1"
+      },
+      "stone_policy": "without_stones"
+    },
+    "leakage_group": "stone_free",
+    "profile_id": null,
+    "query_text": "Nhẫn",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\"},\"stone_policy\":\"without_stones\"}; nhóm: stone_free.",
+    "scenario_id": "AT32C1-1-23",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "stone_free"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "b25cc6f018ec8bd5783b9dd628ea51ff2103191064bca64a3aeb97feef594a0f",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_audience",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "audience": "female",
+        "category": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_audience",
+    "profile_id": null,
+    "query_text": "Nhẫn female",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"audience\":\"female\",\"category\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_audience.",
+    "scenario_id": "AT32C1-1-24",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 1,
+    "category_name": "nhẫn",
+    "context_sha256": "ab8dc503b8a523dfc7cfc5facf0cbd7b1c925b8ea7f3cd33c28f0921d3c775cc",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "cacd53dbb96be98a5441e98a808d414f68fb5dc1bc02c5c6071200746bb0fa4c",
+        "preferences": {
+          "material": 1
+        },
+        "source": "brief"
+      }
+    ],
+    "evidence_origin": "simulated_explicit_preferences",
+    "family_id": "conflict_explicit",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "1",
+        "material": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_explicit",
+    "profile_id": null,
+    "query_text": "Nhẫn Vàng 18K",
+    "request_vi": "Tình huống mô phỏng chọn nhẫn; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"1\",\"material\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_explicit.",
+    "scenario_id": "AT32C1-1-25",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_history",
+      "conflicting_preferences",
+      "simulated_explicit_preferences",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "e936d6fef3e635de37b3622270674dda8fc7823d6587a40e0d09e2956f5e64ff",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_category",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_category.",
+    "scenario_id": "AT32C1-2-01",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "bbfd6d1ef717b7410c06533162a15f431c9e070991398d3c7efe97ac3fca5004",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_material",
+    "profile_id": null,
+    "query_text": "Dây chuyền Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_material.",
+    "scenario_id": "AT32C1-2-02",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "b7f5c2b958b93260a921ad92d467fb88155804076c2d5c60b85bb7041808e64f",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "gemstone": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_gemstone",
+    "profile_id": null,
+    "query_text": "Dây chuyền Diamond",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"gemstone\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_gemstone.",
+    "scenario_id": "AT32C1-2-03",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "ddc108cfd6a85dc2948e79456ded726dc13bfb948f2c1c708602109b706da1da",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "94d52e95aa1ba645f9bf77832cdd51f4c558fab65a99ddb180b1ea737d5508e5",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "d473d2bd96f23a6bc7ff09be5295cded67c4d0127c6cf155aa8c6ce117512cbb",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_open",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_open",
+    "profile_id": "EP-64a19c7321029d93",
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_open.",
+    "scenario_id": "AT32C1-2-04",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "d4fbd1a11fcd940b749489062aadb793258183f85dcf7e2df1ed94508a60e70e",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "61b36a7188660f3c21976cc43cf2330e90511bca5c9185b39b04ca57cd8eac1c",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_specific",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "gemstone": "2",
+        "material": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_specific",
+    "profile_id": "EP-449ed44bb086c74c",
+    "query_text": "Dây chuyền Vàng 14K Ruby",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"gemstone\":\"2\",\"material\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_specific.",
+    "scenario_id": "AT32C1-2-05",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "f7791e41cde440a94647c4a27d9baf88676e174ad66c247865eedfb94a4f6ad9",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "94d52e95aa1ba645f9bf77832cdd51f4c558fab65a99ddb180b1ea737d5508e5",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "d473d2bd96f23a6bc7ff09be5295cded67c4d0127c6cf155aa8c6ce117512cbb",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_material",
+    "profile_id": "EP-64a19c7321029d93",
+    "query_text": "Dây chuyền Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_material.",
+    "scenario_id": "AT32C1-2-06",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "a0841e2f96c0410a7ae6a93d6bff855e713c7a808b606ebe0d97c1d31e109787",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_median",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "5290000",
+      "form": {
+        "budget": "5290000",
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_median",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":\"5290000\",\"form\":{\"budget\":\"5290000\",\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_median.",
+    "scenario_id": "AT32C1-2-07",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "043021058e1bf3474c8764d2a1944503a44e887842356b00c5ba4dfadf5a3669",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_below_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "1189999",
+      "form": {
+        "budget": "1189999",
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_below_min",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":\"1189999\",\"form\":{\"budget\":\"1189999\",\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_below_min.",
+    "scenario_id": "AT32C1-2-08",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "32fb97c41f836cf018fdf9a8d7dc12e9bb027d95fe1ab955a0ce8ccbcfecfeb2",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_style",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "style": "minimalist"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_style",
+    "profile_id": null,
+    "query_text": "Dây chuyền minimalist",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"style\":\"minimalist\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_style.",
+    "scenario_id": "AT32C1-2-09",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "3aaf8e1ca7cf1bd3295a8889589d2b4c16622184afceccf74e1092b3ebd79520",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "subjective_nature",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "theme": "nature"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "subjective_nature",
+    "profile_id": null,
+    "query_text": "Dây chuyền nature",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"theme\":\"nature\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: subjective_nature.",
+    "scenario_id": "AT32C1-2-10",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "e76298aad26d03ae2f8232654b73df48fe342e60ccbb62968dd748fb65edfa83",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_exact",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "gemstone": "6",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_exact",
+    "profile_id": null,
+    "query_text": "Dây chuyền Bạc 925 CZ",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"gemstone\":\"6\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_exact.",
+    "scenario_id": "AT32C1-2-11",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "66ad0a47ca248bf5246d05bbea0a24364ecee5dba52c6409038b39b8c63f6e7b",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "free_choice_love",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "theme": "love"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "free_choice_love",
+    "profile_id": null,
+    "query_text": "Dây chuyền love",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"theme\":\"love\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: free_choice_love.",
+    "scenario_id": "AT32C1-2-12",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "c81abeb78f412a633f71d3bd8f624a5ebd952bc889a9189ad196a592813818ae",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_category",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_category.",
+    "scenario_id": "AT32C1-2-13",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "40090dc67e131563c93360e0c05dcf428137e2803e37130132e8265edcd2a36f",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "material": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_material",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Dây chuyền Vàng 10K",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"material\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_material.",
+    "scenario_id": "AT32C1-2-14",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "c2fbc86e6f1716bad21c019cde7cc0d4b56d05b1a02313a762f26bdf3396343b",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "gemstone": "5"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_gemstone",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Dây chuyền Moissanite",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"gemstone\":\"5\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_gemstone.",
+    "scenario_id": "AT32C1-2-15",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "93b1ac7fe53915ea39148b2dbff8e709bbf4a4e4c677f696f16207725308f3ab",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_budget",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "5190000",
+      "form": {
+        "budget": "5190000",
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_budget",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":\"5190000\",\"form\":{\"budget\":\"5190000\",\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_budget.",
+    "scenario_id": "AT32C1-2-16",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "c81abeb78f412a633f71d3bd8f624a5ebd952bc889a9189ad196a592813818ae",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_category",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_category.",
+    "scenario_id": "AT32C1-2-17",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "ccfd008fc0e02ddebde190a54d12fd330d66b139bbea3d50362c970fa0a87056",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "gemstone": "6"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_gemstone",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Dây chuyền CZ",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"gemstone\":\"6\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_gemstone.",
+    "scenario_id": "AT32C1-2-18",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "c8f84f07bbc59258aa2991fb91d7c4a889357a03c215ac08bd29fe3e86e6cbd7",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_exact_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "1190000",
+      "form": {
+        "budget": "1190000",
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_exact_min",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":\"1190000\",\"form\":{\"budget\":\"1190000\",\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_exact_min.",
+    "scenario_id": "AT32C1-2-19",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "2a20b4d9c392968fe486c2cc34883482c8af02213242b70c09c817ddf094fa2d",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_zero",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "0",
+      "form": {
+        "budget": "0",
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_zero",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":\"0\",\"form\":{\"budget\":\"0\",\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_zero.",
+    "scenario_id": "AT32C1-2-20",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "dcfff92868f40c98328fa376c4372ec469f82de693f81fac77a71d0854f4537c",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_high",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "16390000",
+      "form": {
+        "budget": "16390000",
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_high",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":\"16390000\",\"form\":{\"budget\":\"16390000\",\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_high.",
+    "scenario_id": "AT32C1-2-21",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "1a7ecff3287b39b92a879cf11d696a94704741e1a4285a6218288a9ad5c14958",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_structure",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "necklace-length": "45"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_structure",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"necklace-length\":\"45\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_structure.",
+    "scenario_id": "AT32C1-2-22",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "e77de7e30d42fcc8fc0bfe53ed162394280b885b3e7ca0283e1af88eb3179bed",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "stone_free",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2"
+      },
+      "stone_policy": "without_stones"
+    },
+    "leakage_group": "stone_free",
+    "profile_id": null,
+    "query_text": "Dây chuyền",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\"},\"stone_policy\":\"without_stones\"}; nhóm: stone_free.",
+    "scenario_id": "AT32C1-2-23",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "stone_free"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "a98ca647172ae538755bf53763b8a22997f2ad751c196fe11caa5d86af96df88",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_audience",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "audience": "female",
+        "category": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_audience",
+    "profile_id": null,
+    "query_text": "Dây chuyền female",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"audience\":\"female\",\"category\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_audience.",
+    "scenario_id": "AT32C1-2-24",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 2,
+    "category_name": "dây chuyền",
+    "context_sha256": "be9a286c299ac552a459ec368e4902f5b45f56c5f344200e8116a81ebf09a6b9",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "61658acbeec8f02687091cc2fde37b2b620e4197e51b9a9b324d168d34ba575f",
+        "preferences": {
+          "material": 1
+        },
+        "source": "brief"
+      }
+    ],
+    "evidence_origin": "simulated_explicit_preferences",
+    "family_id": "conflict_explicit",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "2",
+        "material": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_explicit",
+    "profile_id": null,
+    "query_text": "Dây chuyền Vàng 10K",
+    "request_vi": "Tình huống mô phỏng chọn dây chuyền; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"2\",\"material\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_explicit.",
+    "scenario_id": "AT32C1-2-25",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_history",
+      "conflicting_preferences",
+      "simulated_explicit_preferences",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "fb294d02664aecfde6484d2ddfeefebc465f7870762b896959cedcf4d2cddb67",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_category",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_category.",
+    "scenario_id": "AT32C1-4-01",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "9db06f4775c9821f32a5baa22a926965aad91e3442319f52b16f2d23a99102a3",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_material",
+    "profile_id": null,
+    "query_text": "Lắc tay Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_material.",
+    "scenario_id": "AT32C1-4-02",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "52770d1d05f08993513c0b890d6a4188d4a316dfd6e816b72250d33b6566d72b",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "gemstone": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_gemstone",
+    "profile_id": null,
+    "query_text": "Lắc tay Diamond",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"gemstone\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_gemstone.",
+    "scenario_id": "AT32C1-4-03",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "0a0298d2a38fb496c0c518a641e466f443088e52ba90c85abf551f4599fae036",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "94d52e95aa1ba645f9bf77832cdd51f4c558fab65a99ddb180b1ea737d5508e5",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "d473d2bd96f23a6bc7ff09be5295cded67c4d0127c6cf155aa8c6ce117512cbb",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_open",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_open",
+    "profile_id": "EP-64a19c7321029d93",
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_open.",
+    "scenario_id": "AT32C1-4-04",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "afbb465242fd2b9baa6ca1e4e2129a8ef22bf9eb06bc8916cc9c50819adc5f3e",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "61b36a7188660f3c21976cc43cf2330e90511bca5c9185b39b04ca57cd8eac1c",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_specific",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "gemstone": "1",
+        "material": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_specific",
+    "profile_id": "EP-449ed44bb086c74c",
+    "query_text": "Lắc tay Vàng 10K Diamond",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"gemstone\":\"1\",\"material\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_specific.",
+    "scenario_id": "AT32C1-4-05",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "048d970c7d77da631a091eca02a532bc9fa96713275b3f092b5d4425aef39310",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "94d52e95aa1ba645f9bf77832cdd51f4c558fab65a99ddb180b1ea737d5508e5",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "d473d2bd96f23a6bc7ff09be5295cded67c4d0127c6cf155aa8c6ce117512cbb",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_material",
+    "profile_id": "EP-64a19c7321029d93",
+    "query_text": "Lắc tay Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_material.",
+    "scenario_id": "AT32C1-4-06",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "7d9e84fa1044dee75e4c44ed9f233babd4575cb3f14fe1a85e561f78f1ef2802",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_median",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "4990000",
+      "form": {
+        "budget": "4990000",
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_median",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":\"4990000\",\"form\":{\"budget\":\"4990000\",\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_median.",
+    "scenario_id": "AT32C1-4-07",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "2cce4862d30f1091d61af90469a524a51070ba15a6593c74a94aa46aa0ad6487",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_below_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "689999",
+      "form": {
+        "budget": "689999",
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_below_min",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":\"689999\",\"form\":{\"budget\":\"689999\",\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_below_min.",
+    "scenario_id": "AT32C1-4-08",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "0bc2b51ce792c9f0b7508a67522cf030465bda715729c0caffe81275ae27bce2",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_style",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "style": "minimalist"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_style",
+    "profile_id": null,
+    "query_text": "Lắc tay minimalist",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"style\":\"minimalist\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_style.",
+    "scenario_id": "AT32C1-4-09",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "ece8002478845edfd5ab60fb22d67cd52cf851807701a7cb05153053dd21b4b9",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "subjective_nature",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "theme": "nature"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "subjective_nature",
+    "profile_id": null,
+    "query_text": "Lắc tay nature",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"theme\":\"nature\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: subjective_nature.",
+    "scenario_id": "AT32C1-4-10",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "8d810a571afbede696f7fd7b1283656504efc4574ae3459f8206ce8f2e948e09",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_exact",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "gemstone": "3",
+        "material": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_exact",
+    "profile_id": null,
+    "query_text": "Lắc tay Vàng 14K Sapphire",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"gemstone\":\"3\",\"material\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_exact.",
+    "scenario_id": "AT32C1-4-11",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "8e25323fbeb886aa24efed5ec4a5a124d50145a8c2e0d8cd7ef15af0ea915abc",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "free_choice_love",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "theme": "love"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "free_choice_love",
+    "profile_id": null,
+    "query_text": "Lắc tay love",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"theme\":\"love\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: free_choice_love.",
+    "scenario_id": "AT32C1-4-12",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "65abbe23bd3de6df2f8bccb8ec497d3f364ab4a794224260aa2743cb78f548c7",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_category",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_category.",
+    "scenario_id": "AT32C1-4-13",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "fab7b8714403695bf9227e3bf60ba7dd2c2766a7d3dc78ffdb7680f794108fba",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "material": "5"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_material",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Lắc tay Vàng trắng 18K",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"material\":\"5\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_material.",
+    "scenario_id": "AT32C1-4-14",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "462b5fdfdddea9b36ee212937e8f5b2790bdd44bb7c91aa0b41bf628f5a03c6a",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "gemstone": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_gemstone",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Lắc tay Ruby",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"gemstone\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_gemstone.",
+    "scenario_id": "AT32C1-4-15",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "886c454394f6654935052c74175277f2c8e879c962471e6d34a912319f4b110b",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_budget",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "15590000",
+      "form": {
+        "budget": "15590000",
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_budget",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":\"15590000\",\"form\":{\"budget\":\"15590000\",\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_budget.",
+    "scenario_id": "AT32C1-4-16",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "65abbe23bd3de6df2f8bccb8ec497d3f364ab4a794224260aa2743cb78f548c7",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_category",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_category.",
+    "scenario_id": "AT32C1-4-17",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "77fac70cc4dd19a7e40bc8a959719796e1c8ab522cff354d93e10ff5579d0fac",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "gemstone": "6"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_gemstone",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Lắc tay CZ",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"gemstone\":\"6\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_gemstone.",
+    "scenario_id": "AT32C1-4-18",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "709ae888f576558c5a7eccb7a3d4d168e624a6ef2a36536957d6773409e23997",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_exact_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "690000",
+      "form": {
+        "budget": "690000",
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_exact_min",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":\"690000\",\"form\":{\"budget\":\"690000\",\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_exact_min.",
+    "scenario_id": "AT32C1-4-19",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "e075a63d28bf4ee4d3a6ecf2d25169cfeeae06baf4740ea825504e6d6022c81d",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_zero",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "0",
+      "form": {
+        "budget": "0",
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_zero",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":\"0\",\"form\":{\"budget\":\"0\",\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_zero.",
+    "scenario_id": "AT32C1-4-20",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "d1531709b4a428bd86e52893bd3d2f8586fdacd3f66d323466b39a5ca78a36c5",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_high",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "15590000",
+      "form": {
+        "budget": "15590000",
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_high",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":\"15590000\",\"form\":{\"budget\":\"15590000\",\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_high.",
+    "scenario_id": "AT32C1-4-21",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "4e16efee22098ff4b1234a5e2197f214f9e1ac62bd674d38bc47237729871300",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_structure",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "wrist-size": "16"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_structure",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"wrist-size\":\"16\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_structure.",
+    "scenario_id": "AT32C1-4-22",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "da28e8d449414455475713c517a6f8f72696ef1ee1ccc478d0195ff2ae45e96e",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "stone_free",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4"
+      },
+      "stone_policy": "without_stones"
+    },
+    "leakage_group": "stone_free",
+    "profile_id": null,
+    "query_text": "Lắc tay",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\"},\"stone_policy\":\"without_stones\"}; nhóm: stone_free.",
+    "scenario_id": "AT32C1-4-23",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "stone_free"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "6d09ffe78954651e91ec05ddd963f2dba4d1d1263456b6f8f40dcfda5f33792a",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_audience",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "audience": "female",
+        "category": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_audience",
+    "profile_id": null,
+    "query_text": "Lắc tay female",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"audience\":\"female\",\"category\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_audience.",
+    "scenario_id": "AT32C1-4-24",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 4,
+    "category_name": "vòng tay",
+    "context_sha256": "d021675e575baf05a78a2bfd93f0bcb751cce8f23a339495233ce6fe3ca0f32d",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "1db054d9b09ace390c061c983d4705361db31a199546e277362fdf04c081ab9d",
+        "preferences": {
+          "material": 1
+        },
+        "source": "brief"
+      }
+    ],
+    "evidence_origin": "simulated_explicit_preferences",
+    "family_id": "conflict_explicit",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "4",
+        "material": "5"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_explicit",
+    "profile_id": null,
+    "query_text": "Lắc tay Vàng trắng 18K",
+    "request_vi": "Tình huống mô phỏng chọn vòng tay; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"4\",\"material\":\"5\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_explicit.",
+    "scenario_id": "AT32C1-4-25",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_history",
+      "conflicting_preferences",
+      "simulated_explicit_preferences",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "afac6a50d7882462440e5e986db3538aa0f8f28b92f3e68dc553e546f0e68cb2",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_category",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_category.",
+    "scenario_id": "AT32C1-3-01",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "d17bb0c520fb681cd20fe58e71b7f8adb49b698f43e53c2cdde39c3c47a280da",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_material",
+    "profile_id": null,
+    "query_text": "Bông tai Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_material.",
+    "scenario_id": "AT32C1-3-02",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "2da8d46b87aef4be74fd3f7a867bb4283ea8f101d7d3f2a1142591d0801d54d2",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "gemstone": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_gemstone",
+    "profile_id": null,
+    "query_text": "Bông tai Diamond",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"gemstone\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_gemstone.",
+    "scenario_id": "AT32C1-3-03",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "ada23b99266cdfaad248e73488e902258e10410b5eeb5c87f9dfff6d718b09a6",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "61b36a7188660f3c21976cc43cf2330e90511bca5c9185b39b04ca57cd8eac1c",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_open",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_open",
+    "profile_id": "EP-449ed44bb086c74c",
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_open.",
+    "scenario_id": "AT32C1-3-04",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "4926ebe496fe1daf75a62dc9d2d8d604c4c62eeecb46d720d9cccf478c9287ca",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "94d52e95aa1ba645f9bf77832cdd51f4c558fab65a99ddb180b1ea737d5508e5",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "d473d2bd96f23a6bc7ff09be5295cded67c4d0127c6cf155aa8c6ce117512cbb",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_specific",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "gemstone": "5",
+        "material": "2"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_specific",
+    "profile_id": "EP-64a19c7321029d93",
+    "query_text": "Bông tai Vàng 10K Moissanite",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"gemstone\":\"5\",\"material\":\"2\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_specific.",
+    "scenario_id": "AT32C1-3-05",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "72b65644a1d640e91edd7a3db5ad710f06e30afa550180d3cd0608b0ed434877",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "61b36a7188660f3c21976cc43cf2330e90511bca5c9185b39b04ca57cd8eac1c",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "material": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_material",
+    "profile_id": "EP-449ed44bb086c74c",
+    "query_text": "Bông tai Bạc 925",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"material\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_material.",
+    "scenario_id": "AT32C1-3-06",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "54387afb4597b5aafb2da8d7ca04fed1463b124f93a7457ac2ea66e9babbb303",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_median",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "5490000",
+      "form": {
+        "budget": "5490000",
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_median",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":\"5490000\",\"form\":{\"budget\":\"5490000\",\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_median.",
+    "scenario_id": "AT32C1-3-07",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "fd7fafb44589362c09c949c0a9a261760c762cf875d911d3b263746d64665c16",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_below_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "789999",
+      "form": {
+        "budget": "789999",
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_below_min",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":\"789999\",\"form\":{\"budget\":\"789999\",\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_below_min.",
+    "scenario_id": "AT32C1-3-08",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "9b9e8c093c5593150785306163bcc3ed1411e5ef5124857cf1851fac83cfd727",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_style",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "style": "minimalist"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_style",
+    "profile_id": null,
+    "query_text": "Bông tai minimalist",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"style\":\"minimalist\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_style.",
+    "scenario_id": "AT32C1-3-09",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "906e01ecf01fd2d94218555b36b803557be4ed27448bbcb4ac6d42063575bdef",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "subjective_nature",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "theme": "nature"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "subjective_nature",
+    "profile_id": null,
+    "query_text": "Bông tai nature",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"theme\":\"nature\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: subjective_nature.",
+    "scenario_id": "AT32C1-3-10",
+    "scenario_origin": "simulated_design_request",
+    "split": "calibration",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "11b3ff3d84d07d4febf30da39bcecc32920c88b6c68140314968d18dfcb13dfe",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "cold_exact",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "gemstone": "3",
+        "material": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "cold_exact",
+    "profile_id": null,
+    "query_text": "Bông tai Vàng 18K Sapphire",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"gemstone\":\"3\",\"material\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: cold_exact.",
+    "scenario_id": "AT32C1-3-11",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "80c1cb9ea03a69794375ccec35c6107bf70308f732b454c44c66a1a9c8e82fb6",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "free_choice_love",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "theme": "love"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "free_choice_love",
+    "profile_id": null,
+    "query_text": "Bông tai love",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"theme\":\"love\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: free_choice_love.",
+    "scenario_id": "AT32C1-3-12",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "free_choice",
+      "subjective_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "935c49fd3cf54e5d0ac728c726d3c5d4a8f5e9f94e2f3188c7846c8dd3feb4db",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_category",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_category.",
+    "scenario_id": "AT32C1-3-13",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "90955249a0e59035327515b6c820b841a6562db002bce3e5c527eb5d9741bb78",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_material",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "material": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_material",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Bông tai Vàng 18K",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"material\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_material.",
+    "scenario_id": "AT32C1-3-14",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "22f09d566c77df05a7e923e33c35cb5097bcabd3e44206bc626c90261409c255",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "0429e49689fb2c0ebc4582386e1bbe5acc2f3c4f9f589ac5fcc44bff3cdb6d1d",
+        "preferences": {
+          "category": 1,
+          "collection": 4,
+          "gemstone": 3,
+          "material": 3
+        },
+        "product_id": 95,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "26cc06c6b0354e151b4ccb4116da568158a066f002ccb8c4cbadec88a65b5288",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "48232624f27942263f2630a02c0178dbf5ab465b9c44b8364565e31ffb863e1f",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a020cfe97ebaaa7f985dad803261ff1af8180ff12672f94b83b0de4c4a27713",
+        "preferences": {
+          "category": 3,
+          "collection": 2,
+          "gemstone": 2,
+          "material": 2
+        },
+        "product_id": 7,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5fa22e6c269795eb70ad687072f4048706964ec24239c84a30a8ca30ee979749",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "6cd92db65f1119bd459ffef5e0c50c9523bb9f4c6f3557df05bcdfaf71cc2596",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "87457d7a6db81ba75900398fab315c985e016fe088f4bd6a758a865f32d74316",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ac87c38af259d8b27f7833f87dcae19bef2a7a27773ff7ab3d2de736bd775f67",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 2,
+          "material": 4
+        },
+        "product_id": 3,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "bd4c48cf748ed9d68f692734287458df2f1b938501a34c0ae4a94d90506abf0b",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "ec7e521937bba1b144ba71416210f039a75d8793ca307c760b6d4f138f7a7033",
+        "preferences": {
+          "category": 1,
+          "collection": 5,
+          "gemstone": 1,
+          "material": 1
+        },
+        "product_id": 2,
+        "quantity": 1,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "efa3a167e29c2ada2939d24ef61673d1fb5777cb0cafffcd197117578496f1d7",
+        "preferences": {
+          "category": 4,
+          "collection": 2,
+          "gemstone": 3,
+          "material": 1
+        },
+        "product_id": 6,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "fc00f605410c1f72ee2c31becb303db3d89d622b3d2b467a038459b3de65bf34",
+        "preferences": {
+          "category": 6,
+          "collection": 5,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 5,
+        "quantity": 1,
+        "source": "wishlist"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "gemstone": "1"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_gemstone",
+    "profile_id": "EP-b4bd71ad9c960f40",
+    "query_text": "Bông tai Diamond",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"gemstone\":\"1\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_gemstone.",
+    "scenario_id": "AT32C1-3-15",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "f49c975a0ea9ab5ce04c3ef9aa11ec4831caafba8a2fdd95a0e2e2aa2b032370",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "warm_budget",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "1590000",
+      "form": {
+        "budget": "1590000",
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "warm_budget",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":\"1590000\",\"form\":{\"budget\":\"1590000\",\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: warm_budget.",
+    "scenario_id": "AT32C1-3-16",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "41c1ac7f6e6511c84c73d3036557ac2e2f70b25d57d9941bb5853f9088232198",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_category",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_category",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_category.",
+    "scenario_id": "AT32C1-3-17",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "5d5263faf9e654cb9f57ece0af68b2a4e68534b5246ff66e76b205bfe1e65b45",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "5a39bedb2fa03dfee4b2ec93035dd095c334e2eec7029909f6b0836c96496fe9",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 2,
+        "source": "delivered_paid"
+      },
+      {
+        "key": "5a3aa853d206556380ae15dff349d4bd09ef155f9de6810cbc73f5fb755090b4",
+        "preferences": {
+          "category": 4,
+          "collection": 1,
+          "gemstone": 1,
+          "material": 2
+        },
+        "product_id": 4,
+        "quantity": 1,
+        "source": "wishlist"
+      },
+      {
+        "key": "ffbce669a84ec66bcc60c15bb5e28ed4a102150e175bda7c6644c320fa2f7b83",
+        "preferences": {
+          "category": 3,
+          "collection": 4,
+          "gemstone": 5,
+          "material": 5
+        },
+        "product_id": 1,
+        "quantity": 1,
+        "source": "delivered_paid"
+      }
+    ],
+    "evidence_origin": "existing_customer_evidence",
+    "family_id": "conflict_gemstone",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "gemstone": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_gemstone",
+    "profile_id": "EP-6af9fb1e3584b203",
+    "query_text": "Bông tai Emerald",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"gemstone\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_gemstone.",
+    "scenario_id": "AT32C1-3-18",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "conflicting_preferences",
+      "current_intent_precedence",
+      "specific_request",
+      "warm_start"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "37b85df048ab605ae6c2576630b328d26f0877635ec7b88e79b297e95186d5bd",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_exact_min",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "790000",
+      "form": {
+        "budget": "790000",
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_exact_min",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":\"790000\",\"form\":{\"budget\":\"790000\",\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_exact_min.",
+    "scenario_id": "AT32C1-3-19",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "339fb72becd20c4990fd3a25fe7b7f3d41d32b159e76b58da14e5b7547da1135",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_zero",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "0",
+      "form": {
+        "budget": "0",
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_zero",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":\"0\",\"form\":{\"budget\":\"0\",\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_zero.",
+    "scenario_id": "AT32C1-3-20",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "6859acc95bf5feba1507dbbbc2a6d00323d8a65a0c83e8a45497124eb1d5c551",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "budget_high",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": "15490000",
+      "form": {
+        "budget": "15490000",
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "budget_high",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":\"15490000\",\"form\":{\"budget\":\"15490000\",\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: budget_high.",
+    "scenario_id": "AT32C1-3-21",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "budget",
+      "cold_start",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "453e4fc40d51e2e84a6fbf51478883c59c51f2944a1dc0ee0eca3157bbf9fa07",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_structure",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "earring-lock": "Chốt đẩy"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_structure",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"earring-lock\":\"Chốt đẩy\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_structure.",
+    "scenario_id": "AT32C1-3-22",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "743647123d331d93f8ea24ed997204cc67aff2ee4d1869d39096608fa0bbbf2e",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "stone_free",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3"
+      },
+      "stone_policy": "without_stones"
+    },
+    "leakage_group": "stone_free",
+    "profile_id": null,
+    "query_text": "Bông tai",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\"},\"stone_policy\":\"without_stones\"}; nhóm: stone_free.",
+    "scenario_id": "AT32C1-3-23",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "stone_free"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "b4c4f4936d8a391347f52c6113ee0800ce5f5cf48b9c93017a8c0cb42410a0bb",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [],
+    "evidence_origin": "simulated_empty_profile",
+    "family_id": "missing_audience",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "audience": "female",
+        "category": "3"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "missing_audience",
+    "profile_id": null,
+    "query_text": "Bông tai female",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"audience\":\"female\",\"category\":\"3\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: missing_audience.",
+    "scenario_id": "AT32C1-3-24",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_start",
+      "insufficient_evidence",
+      "specific_request"
+    ]
+  },
+  {
+    "category_id": 3,
+    "category_name": "bông tai",
+    "context_sha256": "2f56022d5d98c61d92b7e17ad02610fce0d6b1f84c920b18612d8a616db396be",
+    "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+    "evidence": [
+      {
+        "key": "df30970ba27d4367a9d4fa6ccf3db08a532fe9f65f89276d7af9ad4c03cc7cac",
+        "preferences": {
+          "material": 1
+        },
+        "source": "brief"
+      }
+    ],
+    "evidence_origin": "simulated_explicit_preferences",
+    "family_id": "conflict_explicit",
+    "ground_truth_status": "awaiting_human_review",
+    "intent": {
+      "budget_vnd": null,
+      "form": {
+        "category": "3",
+        "material": "4"
+      },
+      "stone_policy": "unspecified_or_requested"
+    },
+    "leakage_group": "conflict_explicit",
+    "profile_id": null,
+    "query_text": "Bông tai Vàng 18K",
+    "request_vi": "Tình huống mô phỏng chọn bông tai; yêu cầu chuẩn hóa: {\"budget_vnd\":null,\"form\":{\"category\":\"3\",\"material\":\"4\"},\"stone_policy\":\"unspecified_or_requested\"}; nhóm: conflict_explicit.",
+    "scenario_id": "AT32C1-3-25",
+    "scenario_origin": "simulated_design_request",
+    "split": "final",
+    "tags": [
+      "cold_history",
+      "conflicting_preferences",
+      "simulated_explicit_preferences",
+      "specific_request"
+    ]
+  }
+]

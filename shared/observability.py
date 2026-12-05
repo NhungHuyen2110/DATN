@@ -18,6 +18,35 @@ def correlation_headers():
     return {'X-Request-ID': value} if value else {}
 
 
+def source_failure_details(error):
+    """Controlled diagnostics only: never serialize exception text or arguments."""
+    from shared.retrieval_limits import SourceUnavailable
+    details = {'error_type': type(error).__name__}
+    if isinstance(error, SourceUnavailable):
+        reasons = {'Source is cooling down': 'cooldown',
+                   'Source already has a retrieval in flight': 'in_flight',
+                   'Retrieval exceeded its source time budget': 'timeout'}
+        details['reason'] = reasons.get(str(error), 'unavailable')
+    elif isinstance(error, TimeoutError) or any(base.__name__ in {
+            'Timeout', 'ReadTimeout', 'ConnectTimeout', 'WriteTimeout', 'PoolTimeout'
+    } for base in type(error).__mro__):
+        details['reason'] = 'timeout'
+    return details
+
+
+def log_source_failure(source, error, elapsed):
+    if source not in {'dense', 'graph', 'business-catalog'}:
+        raise ValueError('Unknown retrieval source')
+    details = source_failure_details(error)
+    logging.getLogger('lumiere.retrieval').warning(json.dumps({
+        'event': 'retrieval_source_failure', 'source': source,
+        **details, 'reason': details.get('reason', 'exception'),
+        'duration_seconds': round(elapsed, 6),
+        'request_id': _request_id.get(),
+    }))
+    return details
+
+
 def record_intent(intent):
     metrics = _current_metrics.get()
     if metrics is None:
@@ -33,7 +62,8 @@ def measure(stage):
     if metrics is None:
         yield
         return
-    allowed = {'parse', 'catalog', 'lexical', 'dense', 'graph', 'fusion', 'rerank', 'verification'}
+    allowed = {'parse', 'catalog', 'lexical', 'dense', 'graph', 'fusion', 'rerank', 'verification',
+               'embedding', 'vector'}
     if stage not in allowed:
         raise ValueError('Unbounded metric stage')
     start, outcome = time.perf_counter(), 'ok'

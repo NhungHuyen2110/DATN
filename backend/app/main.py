@@ -28,6 +28,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import os
 from app.core.database import check_database, engine
 from contextlib import asynccontextmanager
+from app.services.atelier_recovery import lifespan as atelier_recovery_lifespan
 
 import logging
 
@@ -43,7 +44,8 @@ async def lifespan(app):
             with engine.connect() as connection:
                 if not inspect(connection).has_table('product_attribute_reviews'):
                     raise RuntimeError('Apply the reviewed-attribute migration before activation')
-        yield
+        async with atelier_recovery_lifespan(app):
+            yield
     finally:
         engine.dispose()
 
@@ -86,6 +88,26 @@ app.include_router(customer_content_router)
 app.include_router(ai_admin_router)
 app.include_router(ai_staff_router)
 app.include_router(product_attributes_router)
+from app.routers.personalization import router as personalization_router
+app.include_router(personalization_router)
+from app.routers.design_intent import router as design_intent_router
+app.include_router(design_intent_router)
+from app.routers.atelier_recommendation import router as atelier_recommendation_router
+app.include_router(atelier_recommendation_router)
+from app.routers.atelier_rag import router as atelier_rag_router
+app.include_router(atelier_rag_router)
+from app.routers.atelier_generation import router as atelier_generation_router
+app.include_router(atelier_generation_router)
+from app.routers.atelier_persistence import router as atelier_persistence_router
+app.include_router(atelier_persistence_router)
+from app.routers.atelier_research import router as atelier_research_router
+app.include_router(atelier_research_router)
+from app.routers.atelier_review import router as atelier_review_router
+app.include_router(atelier_review_router)
+from app.routers.atelier_orders import router as atelier_orders_router
+app.include_router(atelier_orders_router)
+from app.routers.customer_atelier_chat import router as customer_atelier_chat_router
+app.include_router(customer_atelier_chat_router)
 allowed_origins = [
     origin.strip()
     for origin in os.getenv(

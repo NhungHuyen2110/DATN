@@ -69,6 +69,8 @@ def serialize_order(db, order):
 
 
 def checkout(db, user_id, request):
+    from app.services.payment_providers import require_new_payment_method
+    require_new_payment_method(request.payment_method)
     with transaction(db):
         lock_user(db, user_id, "customer")  # Same first lock as cart mutations.
         from app.services.cart_selection import checkout_items
@@ -155,6 +157,10 @@ def change_status(db, admin_id, order_id, new_status, *, allow_staff=False):
         if new_status != order.status:
             if new_status not in TRANSITIONS[order.status]:
                 raise HTTPException(status_code=409, detail="Chuyển trạng thái đơn hàng không hợp lệ")
+            custom = order.source == 'custom'
+            if custom:
+                from app.services.atelier_orders import transition
+                transition(order,new_status)
             if (order.payment_method == "sepay" and order.payment_status != "paid"
                     and new_status in {"confirmed", "packing", "shipping", "delivered"}):
                 raise HTTPException(status_code=409, detail="Đơn VietQR chưa được xác nhận thanh toán")
@@ -163,16 +169,17 @@ def change_status(db, admin_id, order_id, new_status, *, allow_staff=False):
                     raise HTTPException(status_code=409, detail="Không thể tự động hủy hoặc hoàn kho đơn này")
                 from app.services.payments import cancellation_allowed
                 cancellation_allowed(db, order)
-                items = db.scalars(select(OrderItem).where(OrderItem.order_id == order.id).order_by(OrderItem.product_id)).all()
-                products = lock_products(db, [item.product_id for item in items])
-                for item in items:
-                    product = products[item.product_id]
-                    if product.stock + item.quantity > 2147483647:
-                        raise HTTPException(status_code=409, detail="Hoàn kho vượt giới hạn số lượng")
-                    product.stock += item.quantity
-                from app.services.coupons import return_usage
-                return_usage(db, order)
-                order.stock_restored = True
+                if not custom:
+                    items = db.scalars(select(OrderItem).where(OrderItem.order_id == order.id).order_by(OrderItem.product_id)).all()
+                    products = lock_products(db, [item.product_id for item in items])
+                    for item in items:
+                        product = products[item.product_id]
+                        if product.stock + item.quantity > 2147483647:
+                            raise HTTPException(status_code=409, detail="Hoàn kho vượt giới hạn số lượng")
+                        product.stock += item.quantity
+                    from app.services.coupons import return_usage
+                    return_usage(db, order)
+                    order.stock_restored = True
             if new_status in {"packing", "shipping", "delivered"} and order.payment_method == "vnpay" and order.payment_status != "paid":
                 raise HTTPException(status_code=409, detail="Đơn VNPay chưa được xác nhận thanh toán")
             order.status = new_status

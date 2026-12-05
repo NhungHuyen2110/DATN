@@ -17,6 +17,15 @@ from fastapi import HTTPException
 SANDBOX_URL = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html"
 VNP_TIMEZONE = timezone(timedelta(hours=7))
 
+# Initiation availability is independent of historical merchant verification.
+# VNPAY_ENABLED still controls the retained callback/reconciliation adapter.
+NEW_PAYMENT_METHODS = frozenset({"cod", "sepay"})
+
+
+def require_new_payment_method(method):
+    if method not in NEW_PAYMENT_METHODS:
+        raise HTTPException(409, "Phương thức thanh toán không còn được hỗ trợ cho giao dịch mới. Vui lòng chọn COD hoặc VietQR/SePay; đơn VNPay cũ cần liên hệ đối soát.")
+
 
 def canonical(params):
     return urlencode(sorted((key, str(value)) for key, value in params.items() if value != ""))

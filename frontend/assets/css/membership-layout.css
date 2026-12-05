@@ -1,6 +1,11 @@
-/* Only the visible Membership section expands; the sidebar retains its sizing. */
-body[data-page="account"] #page-root:has(.account-membership:not([hidden])) .my-account-layout {
-  max-width: 1240px;
+/* Shared Account frame follows the website container for every Account section. */
+body[data-page="account"] #page-root .my-account-layout { max-width: none; width: 100%; align-items: stretch; }
+body[data-page="account"] .my-account-content { min-width: 0; }
+@media (min-width: 761px) {
+  body[data-page="account"] .my-account-sidebar { position: sticky; align-self: start; height: fit-content; min-height: 0; top: var(--account-sticky-top, 110px); max-height: calc(100dvh - var(--account-sticky-top, 110px) - 20px); overflow-y: auto; overscroll-behavior: contain; }
+}
+@media (max-width: 760px) {
+  body[data-page="account"] .my-account-sidebar { position: static; max-height: none; overflow: visible; }
 }
 body[data-page="account"] #page-root .account-membership .customer-loyalty[data-membership-layout] {
   display: grid;

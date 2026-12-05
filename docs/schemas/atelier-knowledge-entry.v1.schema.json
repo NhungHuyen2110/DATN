@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "KnowledgeSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_reference": {
+          "maxLength": 256,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "source_version": {
+          "maxLength": 256,
+          "title": "Source Version",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_reference",
+        "source_version",
+        "content_sha256"
+      ],
+      "title": "KnowledgeSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Future curated KB schema only; no manufacturing knowledge is seeded.",
+  "properties": {
+    "knowledge_id": {
+      "pattern": "^AKB-[A-Za-z0-9_-]{1,64}$",
+      "title": "Knowledge Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "category_ids": {
+      "items": {
+        "enum": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Category Ids",
+      "type": "array"
+    },
+    "topic": {
+      "enum": [
+        "material",
+        "gemstone",
+        "design",
+        "care",
+        "manufacturing"
+      ],
+      "title": "Topic",
+      "type": "string"
+    },
+    "statement": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Statement",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/KnowledgeSource"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "verification_status": {
+      "enum": [
+        "draft",
+        "requires_review",
+        "verified",
+        "rejected",
+        "superseded"
+      ],
+      "title": "Verification Status",
+      "type": "string"
+    },
+    "reviewer_reference": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer Reference"
+    },
+    "reviewed_at_utc": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewed At Utc"
+    },
+    "valid_until_utc": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Valid Until Utc"
+    },
+    "manufacturing_claim": {
+      "default": false,
+      "title": "Manufacturing Claim",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "knowledge_id",
+    "version",
+    "category_ids",
+    "topic",
+    "statement",
+    "sources",
+    "verification_status"
+  ],
+  "title": "KnowledgeEntry",
+  "type": "object"
+}

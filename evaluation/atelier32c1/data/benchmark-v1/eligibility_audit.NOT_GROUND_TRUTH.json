@@ -1,0 +1,694 @@
+[
+  {
+    "counts": {
+      "eligible": 61,
+      "known_mismatch": 439
+    },
+    "scenario_id": "AT32C1-1-01"
+  },
+  {
+    "counts": {
+      "eligible": 8,
+      "known_mismatch": 492
+    },
+    "scenario_id": "AT32C1-1-02"
+  },
+  {
+    "counts": {
+      "eligible": 10,
+      "known_mismatch": 490
+    },
+    "scenario_id": "AT32C1-1-03"
+  },
+  {
+    "counts": {
+      "eligible": 61,
+      "known_mismatch": 439
+    },
+    "scenario_id": "AT32C1-1-04"
+  },
+  {
+    "counts": {
+      "eligible": 4,
+      "known_mismatch": 496
+    },
+    "scenario_id": "AT32C1-1-05"
+  },
+  {
+    "counts": {
+      "eligible": 8,
+      "known_mismatch": 492
+    },
+    "scenario_id": "AT32C1-1-06"
+  },
+  {
+    "counts": {
+      "eligible": 32,
+      "known_mismatch": 468
+    },
+    "scenario_id": "AT32C1-1-07"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-1-08"
+  },
+  {
+    "counts": {
+      "known_mismatch": 439,
+      "unverified_constraint": 61
+    },
+    "scenario_id": "AT32C1-1-09"
+  },
+  {
+    "counts": {
+      "eligible": 61,
+      "known_mismatch": 439
+    },
+    "scenario_id": "AT32C1-1-10"
+  },
+  {
+    "counts": {
+      "eligible": 4,
+      "known_mismatch": 496
+    },
+    "scenario_id": "AT32C1-1-11"
+  },
+  {
+    "counts": {
+      "eligible": 61,
+      "known_mismatch": 439
+    },
+    "scenario_id": "AT32C1-1-12"
+  },
+  {
+    "counts": {
+      "eligible": 61,
+      "known_mismatch": 439
+    },
+    "scenario_id": "AT32C1-1-13"
+  },
+  {
+    "counts": {
+      "eligible": 15,
+      "known_mismatch": 485
+    },
+    "scenario_id": "AT32C1-1-14"
+  },
+  {
+    "counts": {
+      "eligible": 13,
+      "known_mismatch": 487
+    },
+    "scenario_id": "AT32C1-1-15"
+  },
+  {
+    "counts": {
+      "eligible": 46,
+      "known_mismatch": 454
+    },
+    "scenario_id": "AT32C1-1-16"
+  },
+  {
+    "counts": {
+      "eligible": 61,
+      "known_mismatch": 439
+    },
+    "scenario_id": "AT32C1-1-17"
+  },
+  {
+    "counts": {
+      "eligible": 10,
+      "known_mismatch": 490
+    },
+    "scenario_id": "AT32C1-1-18"
+  },
+  {
+    "counts": {
+      "eligible": 1,
+      "known_mismatch": 499
+    },
+    "scenario_id": "AT32C1-1-19"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-1-20"
+  },
+  {
+    "counts": {
+      "eligible": 61,
+      "known_mismatch": 439
+    },
+    "scenario_id": "AT32C1-1-21"
+  },
+  {
+    "counts": {
+      "known_mismatch": 439,
+      "unverified_constraint": 61
+    },
+    "scenario_id": "AT32C1-1-22"
+  },
+  {
+    "counts": {
+      "known_mismatch": 439,
+      "unverified_constraint": 61
+    },
+    "scenario_id": "AT32C1-1-23"
+  },
+  {
+    "counts": {
+      "known_mismatch": 439,
+      "unverified_constraint": 61
+    },
+    "scenario_id": "AT32C1-1-24"
+  },
+  {
+    "counts": {
+      "eligible": 13,
+      "known_mismatch": 487
+    },
+    "scenario_id": "AT32C1-1-25"
+  },
+  {
+    "counts": {
+      "eligible": 72,
+      "known_mismatch": 428
+    },
+    "scenario_id": "AT32C1-2-01"
+  },
+  {
+    "counts": {
+      "eligible": 17,
+      "known_mismatch": 483
+    },
+    "scenario_id": "AT32C1-2-02"
+  },
+  {
+    "counts": {
+      "eligible": 15,
+      "known_mismatch": 485
+    },
+    "scenario_id": "AT32C1-2-03"
+  },
+  {
+    "counts": {
+      "eligible": 72,
+      "known_mismatch": 428
+    },
+    "scenario_id": "AT32C1-2-04"
+  },
+  {
+    "counts": {
+      "eligible": 3,
+      "known_mismatch": 497
+    },
+    "scenario_id": "AT32C1-2-05"
+  },
+  {
+    "counts": {
+      "eligible": 17,
+      "known_mismatch": 483
+    },
+    "scenario_id": "AT32C1-2-06"
+  },
+  {
+    "counts": {
+      "eligible": 37,
+      "known_mismatch": 463
+    },
+    "scenario_id": "AT32C1-2-07"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-2-08"
+  },
+  {
+    "counts": {
+      "known_mismatch": 428,
+      "unverified_constraint": 72
+    },
+    "scenario_id": "AT32C1-2-09"
+  },
+  {
+    "counts": {
+      "eligible": 72,
+      "known_mismatch": 428
+    },
+    "scenario_id": "AT32C1-2-10"
+  },
+  {
+    "counts": {
+      "eligible": 3,
+      "known_mismatch": 497
+    },
+    "scenario_id": "AT32C1-2-11"
+  },
+  {
+    "counts": {
+      "eligible": 72,
+      "known_mismatch": 428
+    },
+    "scenario_id": "AT32C1-2-12"
+  },
+  {
+    "counts": {
+      "eligible": 72,
+      "known_mismatch": 428
+    },
+    "scenario_id": "AT32C1-2-13"
+  },
+  {
+    "counts": {
+      "eligible": 13,
+      "known_mismatch": 487
+    },
+    "scenario_id": "AT32C1-2-14"
+  },
+  {
+    "counts": {
+      "eligible": 19,
+      "known_mismatch": 481
+    },
+    "scenario_id": "AT32C1-2-15"
+  },
+  {
+    "counts": {
+      "eligible": 36,
+      "known_mismatch": 464
+    },
+    "scenario_id": "AT32C1-2-16"
+  },
+  {
+    "counts": {
+      "eligible": 72,
+      "known_mismatch": 428
+    },
+    "scenario_id": "AT32C1-2-17"
+  },
+  {
+    "counts": {
+      "eligible": 13,
+      "known_mismatch": 487
+    },
+    "scenario_id": "AT32C1-2-18"
+  },
+  {
+    "counts": {
+      "eligible": 2,
+      "known_mismatch": 498
+    },
+    "scenario_id": "AT32C1-2-19"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-2-20"
+  },
+  {
+    "counts": {
+      "eligible": 72,
+      "known_mismatch": 428
+    },
+    "scenario_id": "AT32C1-2-21"
+  },
+  {
+    "counts": {
+      "known_mismatch": 428,
+      "unverified_constraint": 72
+    },
+    "scenario_id": "AT32C1-2-22"
+  },
+  {
+    "counts": {
+      "known_mismatch": 428,
+      "unverified_constraint": 72
+    },
+    "scenario_id": "AT32C1-2-23"
+  },
+  {
+    "counts": {
+      "known_mismatch": 428,
+      "unverified_constraint": 72
+    },
+    "scenario_id": "AT32C1-2-24"
+  },
+  {
+    "counts": {
+      "eligible": 13,
+      "known_mismatch": 487
+    },
+    "scenario_id": "AT32C1-2-25"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-01"
+  },
+  {
+    "counts": {
+      "eligible": 20,
+      "known_mismatch": 480
+    },
+    "scenario_id": "AT32C1-4-02"
+  },
+  {
+    "counts": {
+      "eligible": 13,
+      "known_mismatch": 487
+    },
+    "scenario_id": "AT32C1-4-03"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-04"
+  },
+  {
+    "counts": {
+      "eligible": 5,
+      "known_mismatch": 495
+    },
+    "scenario_id": "AT32C1-4-05"
+  },
+  {
+    "counts": {
+      "eligible": 20,
+      "known_mismatch": 480
+    },
+    "scenario_id": "AT32C1-4-06"
+  },
+  {
+    "counts": {
+      "eligible": 56,
+      "known_mismatch": 444
+    },
+    "scenario_id": "AT32C1-4-07"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-4-08"
+  },
+  {
+    "counts": {
+      "known_mismatch": 390,
+      "unverified_constraint": 110
+    },
+    "scenario_id": "AT32C1-4-09"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-10"
+  },
+  {
+    "counts": {
+      "eligible": 4,
+      "known_mismatch": 496
+    },
+    "scenario_id": "AT32C1-4-11"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-12"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-13"
+  },
+  {
+    "counts": {
+      "eligible": 23,
+      "known_mismatch": 477
+    },
+    "scenario_id": "AT32C1-4-14"
+  },
+  {
+    "counts": {
+      "eligible": 13,
+      "known_mismatch": 487
+    },
+    "scenario_id": "AT32C1-4-15"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-16"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-17"
+  },
+  {
+    "counts": {
+      "eligible": 21,
+      "known_mismatch": 479
+    },
+    "scenario_id": "AT32C1-4-18"
+  },
+  {
+    "counts": {
+      "eligible": 1,
+      "known_mismatch": 499
+    },
+    "scenario_id": "AT32C1-4-19"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-4-20"
+  },
+  {
+    "counts": {
+      "eligible": 110,
+      "known_mismatch": 390
+    },
+    "scenario_id": "AT32C1-4-21"
+  },
+  {
+    "counts": {
+      "known_mismatch": 390,
+      "unverified_constraint": 110
+    },
+    "scenario_id": "AT32C1-4-22"
+  },
+  {
+    "counts": {
+      "known_mismatch": 390,
+      "unverified_constraint": 110
+    },
+    "scenario_id": "AT32C1-4-23"
+  },
+  {
+    "counts": {
+      "known_mismatch": 390,
+      "unverified_constraint": 110
+    },
+    "scenario_id": "AT32C1-4-24"
+  },
+  {
+    "counts": {
+      "eligible": 23,
+      "known_mismatch": 477
+    },
+    "scenario_id": "AT32C1-4-25"
+  },
+  {
+    "counts": {
+      "eligible": 102,
+      "known_mismatch": 398
+    },
+    "scenario_id": "AT32C1-3-01"
+  },
+  {
+    "counts": {
+      "eligible": 17,
+      "known_mismatch": 483
+    },
+    "scenario_id": "AT32C1-3-02"
+  },
+  {
+    "counts": {
+      "eligible": 14,
+      "known_mismatch": 486
+    },
+    "scenario_id": "AT32C1-3-03"
+  },
+  {
+    "counts": {
+      "eligible": 102,
+      "known_mismatch": 398
+    },
+    "scenario_id": "AT32C1-3-04"
+  },
+  {
+    "counts": {
+      "eligible": 3,
+      "known_mismatch": 497
+    },
+    "scenario_id": "AT32C1-3-05"
+  },
+  {
+    "counts": {
+      "eligible": 17,
+      "known_mismatch": 483
+    },
+    "scenario_id": "AT32C1-3-06"
+  },
+  {
+    "counts": {
+      "eligible": 53,
+      "known_mismatch": 447
+    },
+    "scenario_id": "AT32C1-3-07"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-3-08"
+  },
+  {
+    "counts": {
+      "known_mismatch": 398,
+      "unverified_constraint": 102
+    },
+    "scenario_id": "AT32C1-3-09"
+  },
+  {
+    "counts": {
+      "eligible": 102,
+      "known_mismatch": 398
+    },
+    "scenario_id": "AT32C1-3-10"
+  },
+  {
+    "counts": {
+      "eligible": 7,
+      "known_mismatch": 493
+    },
+    "scenario_id": "AT32C1-3-11"
+  },
+  {
+    "counts": {
+      "eligible": 102,
+      "known_mismatch": 398
+    },
+    "scenario_id": "AT32C1-3-12"
+  },
+  {
+    "counts": {
+      "eligible": 102,
+      "known_mismatch": 398
+    },
+    "scenario_id": "AT32C1-3-13"
+  },
+  {
+    "counts": {
+      "eligible": 23,
+      "known_mismatch": 477
+    },
+    "scenario_id": "AT32C1-3-14"
+  },
+  {
+    "counts": {
+      "eligible": 14,
+      "known_mismatch": 486
+    },
+    "scenario_id": "AT32C1-3-15"
+  },
+  {
+    "counts": {
+      "eligible": 8,
+      "known_mismatch": 492
+    },
+    "scenario_id": "AT32C1-3-16"
+  },
+  {
+    "counts": {
+      "eligible": 102,
+      "known_mismatch": 398
+    },
+    "scenario_id": "AT32C1-3-17"
+  },
+  {
+    "counts": {
+      "eligible": 14,
+      "known_mismatch": 486
+    },
+    "scenario_id": "AT32C1-3-18"
+  },
+  {
+    "counts": {
+      "eligible": 1,
+      "known_mismatch": 499
+    },
+    "scenario_id": "AT32C1-3-19"
+  },
+  {
+    "counts": {
+      "known_mismatch": 500
+    },
+    "scenario_id": "AT32C1-3-20"
+  },
+  {
+    "counts": {
+      "eligible": 102,
+      "known_mismatch": 398
+    },
+    "scenario_id": "AT32C1-3-21"
+  },
+  {
+    "counts": {
+      "known_mismatch": 398,
+      "unverified_constraint": 102
+    },
+    "scenario_id": "AT32C1-3-22"
+  },
+  {
+    "counts": {
+      "known_mismatch": 398,
+      "unverified_constraint": 102
+    },
+    "scenario_id": "AT32C1-3-23"
+  },
+  {
+    "counts": {
+      "known_mismatch": 398,
+      "unverified_constraint": 102
+    },
+    "scenario_id": "AT32C1-3-24"
+  },
+  {
+    "counts": {
+      "eligible": 23,
+      "known_mismatch": 477
+    },
+    "scenario_id": "AT32C1-3-25"
+  }
+]

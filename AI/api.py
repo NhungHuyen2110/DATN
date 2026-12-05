@@ -28,6 +28,14 @@ async def lifespan(app):
                 logging.getLogger('uvicorn.error').info('Optional model warmup: %s',type(exc).__name__)
         threading.Thread(target=warm_model,name='lumiere-model-warmup',daemon=True).start()
     yield
+    from atelier_retrieval import close_atelier_sources
+    close_atelier_sources()
+    from atelier_rag_retrieval import close_rag_sources
+    close_rag_sources()
+    from atelier_generation import _gate as atelier_generation_gate
+    atelier_generation_gate.close()
+    from atelier_persistence import _image_gate
+    _image_gate.close()
     from rag.natural_dialogue import _gate as dialogue_gate
     dialogue_gate.close()
     from rag.product_dialogue import _gate as discussion_gate
@@ -56,6 +64,14 @@ app = FastAPI(
     lifespan=lifespan
 )
 install_observability(app, 'ai-api')
+from atelier_retrieval import router as atelier_router
+app.include_router(atelier_router)
+from atelier_rag_retrieval import router as atelier_rag_router
+app.include_router(atelier_rag_router)
+from atelier_generation import router as atelier_generation_router
+app.include_router(atelier_generation_router)
+from atelier_persistence import router as atelier_persistence_router
+app.include_router(atelier_persistence_router)
 
 
 @app.get("/recommendations/v2")

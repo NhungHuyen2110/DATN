@@ -17,6 +17,7 @@ from qdrant_client import QdrantClient
 
 from neo4j import GraphDatabase
 from shared.retrieval_limits import SourceGate
+from shared.observability import measure
 from shared.verified_attributes import reviews_enabled, REVIEW_OWNER, CATALOG_OWNER
 
 _dense_timeout = float(os.getenv('LUMIERE_DENSE_TIMEOUT_SECONDS', '3'))
@@ -35,8 +36,10 @@ def semantic_model_status():
             'warming':_model_warming.is_set(),'dense_admission':dense,'graph_admission':graph,**_warm_state}
 
 
-def _bounded_source(gate, function, *args, **kwargs):
+def _bounded_source(gate, function, *args, wait_for_slot=False, **kwargs):
     if os.getenv('LUMIERE_RETRIEVAL_LIMITS_ENABLED', 'false').lower() == 'true':
+        if wait_for_slot:
+            return gate.call_with_admission(function, *args, **kwargs)
         return gate.call(function, *args, **kwargs)
     return function(*args, **kwargs)
 
@@ -236,8 +239,8 @@ def _graph_expand_candidates(anchor_ids, top_k, *, driver=None,eligible_ids=None
             eligible_ids=eligible_ids)]
 
 
-def graph_search_candidates(query, understanding):
-    return _bounded_source(_graph_gate, _graph_search_candidates, query, understanding)
+def graph_search_candidates(query, understanding, *, wait_for_slot=False):
+    return _bounded_source(_graph_gate, _graph_search_candidates, query, understanding, wait_for_slot=wait_for_slot)
 
 
 def _graph_search_candidates(query, understanding, *, driver=None):
@@ -305,9 +308,9 @@ def _graph_search_candidates(query, understanding, *, driver=None):
 # QDRANT SEARCH
 # ============================================================
 
-def search_qdrant(query, top_k=5, eligible_ids=None, *, request_embedding=None):
+def search_qdrant(query, top_k=5, eligible_ids=None, *, request_embedding=None, wait_for_slot=False):
     return _bounded_source(_dense_gate, _search_qdrant, query, top_k=top_k, eligible_ids=eligible_ids,
-                           request_embedding=request_embedding)
+                           request_embedding=request_embedding, wait_for_slot=wait_for_slot)
 
 
 def _search_qdrant(query, top_k=5, eligible_ids=None, *, services=None, request_embedding=None):
@@ -335,7 +338,8 @@ def _search_qdrant(query, top_k=5, eligible_ids=None, *, services=None, request_
     if request_embedding is not None and request_embedding.matches(query, model):
         vector = list(request_embedding.vector)
     else:
-        vector = model.encode(query).tolist()
+        with measure('embedding'):
+            vector = model.encode(query).tolist()
     if (len(vector) != dimension or not all(math.isfinite(float(x)) for x in vector)
             or not any(float(x) for x in vector)):
         raise ValueError('Invalid query vector for the current embedding contract')
@@ -344,13 +348,14 @@ def _search_qdrant(query, top_k=5, eligible_ids=None, *, services=None, request_
     if eligible_ids is not None:
         from qdrant_client.models import Filter, HasIdCondition
         query_filter = Filter(must=[HasIdCondition(has_id=eligible_ids)])
-    results = client.query_points(
-        collection_name=QDRANT_COLLECTION,
-        query=vector,
-        query_filter=query_filter,
-        limit=top_k,
-        with_payload=True
-    ).points
+    with measure('vector'):
+        results = client.query_points(
+            collection_name=QDRANT_COLLECTION,
+            query=vector,
+            query_filter=query_filter,
+            limit=top_k,
+            with_payload=True
+        ).points
 
     products = []
 

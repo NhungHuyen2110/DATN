@@ -29,12 +29,27 @@
     paid: "Đã thanh toán",
     refunded: "Đã hoàn tiền",
   };
+  // Match the existing server transition graph; the server remains authoritative.
+  const orderTransitions = {
+    pending: ["confirmed", "cancelled"],
+    confirmed: ["packing", "cancelled"],
+    packing: ["shipping"], shipping: ["delivered"], delivered: [], cancelled: [],
+  };
+  function visibleOrderTransitions(order) {
+    return (orderTransitions[order.status] || []).filter((next) => {
+      if (next === "cancelled" && order.payment_status !== "unpaid") return false;
+      if (order.payment_method === "sepay" && order.payment_status !== "paid" && next !== "cancelled") return false;
+      if (order.payment_method === "vnpay" && order.payment_status !== "paid" && ["packing", "shipping", "delivered"].includes(next)) return false;
+      return true;
+    });
+  }
 
   function shell(mount, section, role) {
     const labels = {
       dashboard: "Tổng quan",
       products: "Sản phẩm",
       orders: "Đơn hàng",
+      designs: "Thiết kế riêng",
       customers: "Khách hàng",
       marketing: "Email Marketing",
       staff: "Nhân viên",
@@ -47,6 +62,7 @@
     };
 
     const icons = {
+      designs: `<path d="m12 3 9 6-9 12L3 9Z"/><path d="M3 9h18M8 4l4 17 4-17"/>`,
       dashboard: `
       <rect x="3" y="3" width="7" height="7" rx="1"/>
       <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -457,6 +473,7 @@
                     <strong class="order-code"
                       title="${esc(code)}">
                       ${esc(shortCode)}
+                      ${order.source === 'custom' ? ' · Thiết kế riêng' : ''}
                     </strong>
 
                     <small class="order-secondary">
@@ -478,14 +495,16 @@
                     <select
                       class="order-status-select status-${esc(order.status)}"
                       data-status="${order.id}"
-                      aria-label="Trạng thái ${esc(code)}">
+                      aria-label="Trạng thái ${esc(code)}"
+                      ${visibleOrderTransitions(order).length ? "" : "disabled"}>
 
                       ${Object.entries(statusNames)
+                        .filter(([value]) => value === order.status || visibleOrderTransitions(order).includes(value))
                         .map(
                           ([value, label]) =>
                             `<option value="${value}"
                           ${order.status === value ? "selected" : ""}>
-                          ${label}
+                          ${order.source==='custom'&&value==='packing'?'Đang chế tác và hoàn thiện':order.source==='custom'&&value==='confirmed'?'Đã tiếp nhận':label}
                         </option>`,
                         )
                         .join("")}
@@ -766,9 +785,10 @@
 
           <div>
             <h3>Thông tin đơn hàng</h3>
+            <p>${order.source === 'custom' ? 'Thiết kế riêng' : 'Sản phẩm'}${order.custom_quote ? ' · Báo giá duyệt: '+money(order.custom_quote.amount_vnd)+' · Phiên '+esc(order.custom_quote.submission_revision) : ''}</p>
 
             <p>
-              ${esc(statusNames[status] || status || "—")}
+              ${esc(order.source==='custom'&&status==='packing'?'Đang chế tác và hoàn thiện':order.source==='custom'&&status==='confirmed'?'Đã tiếp nhận':statusNames[status] || status || "—")}
             </p>
 
             <p>
@@ -781,6 +801,7 @@
 
             <p>
               ${esc(paymentNames[paymentStatus] || paymentStatus || "—")}
+              ${order.source === 'custom' ? ' · Đã xác nhận thu: '+(order.confirmed_paid_amount_vnd == null ? 'Cần đối soát' : money(order.confirmed_paid_amount_vnd)) : ''}
             </p>
           </div>
 
@@ -809,7 +830,7 @@
                   <td>
                     <strong>${esc(item.product_name)}</strong>
                     <small class="staff-order-sku">
-                      ${esc(item.sku)}
+                      ${esc(item.source === 'custom' ? item.custom_reference : item.sku)}
                     </small>
                   </td>
 
@@ -852,6 +873,10 @@
 
           dialog.addEventListener("close", () => dialog.remove());
 
+          if(order.source==='custom'){
+            const {mountOrderDesign}=await import('./atelier-order-detail.js?v=20261204p25');
+            mountOrderDesign(dialog,order);
+          }
           dialog.showModal();
         } catch (error) {
           showErrorToast(error);
@@ -5223,6 +5248,10 @@
         await renderProducts(target, section, role);
       else if (section === "orders" || section === "staff-orders")
         await renderOrders(target, role);
+      else if (section === "designs" && role === "admin") {
+        const module = await import("./admin-designs.js?v=20261204p25");
+        module.mountAdminDesigns(target);
+      }
       else if (section === "customers") await renderCustomers(target);
       else if (section === "marketing" && role === "admin") {
         target.innerHTML = "";

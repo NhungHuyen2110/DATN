@@ -16,6 +16,15 @@ from app.services.product_index_worker import ProjectionBusy, projection_lock
 
 
 class ProductIndexJobTests(unittest.TestCase):
+    def test_snapshot_preserves_explicit_visibility_without_modifying_product(self):
+        with self.factory() as db, db.begin():
+            product = db.get(Product, 1)
+            product.is_visible = False
+        with self.factory() as db:
+            snapshot = current_product(db, 1)
+            self.assertIs(snapshot['IsVisible'], False)
+            self.assertFalse(db.get(Product, 1).is_visible)
+
     def setUp(self):
         self.flags = patch.dict(os.environ, {'PRODUCT_INDEX_SYNC_ENABLED': 'false'})
         self.flags.start()

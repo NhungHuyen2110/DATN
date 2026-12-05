@@ -43,6 +43,7 @@ class ProductProjection:
                                 self.model_revision, digest, reuse_existing=True)
         if not result['pass']:
             raise RuntimeError('VectorVerificationFailed')
+        return result
 
     def known_product_ids(self):
         from knowledge_graph.graph_writer import OWNER

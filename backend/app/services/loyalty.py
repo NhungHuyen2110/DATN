@@ -97,6 +97,8 @@ def reconcile_order(db, order, *, notify=True):
     Current application has no refund execution API. This prepares its safe hook
     without adding a refund operation or exposing manual point mutations.
     """
+    if getattr(order, 'source', 'catalog') == 'custom':
+        return  # No approved custom loyalty policy; no account/rank mutations.
     # Reversal still applies if the customer was later assigned a staff role.
     if order.payment_status != "refunded" and not db.scalar(select(User.id).join(Role).where(User.id == order.user_id, Role.name == "customer")):
         return

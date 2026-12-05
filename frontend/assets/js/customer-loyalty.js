@@ -72,7 +72,7 @@ async function benefits(target, tier) {
     };
   } catch(e) { if (current()) retry(target,Error('Chưa kiểm tra được ưu đãi. ' + e.message),() => benefits(target,tier)); }
 }
-export async function account(target) {
+export async function account(target, loadMembership = () => request('/loyalty/me')) {
   styles();
   let disposeEffects = () => {};
   const section = document.createElement('section'); section.className = 'customer-loyalty'; target.append(section);
@@ -80,7 +80,7 @@ export async function account(target) {
     disposeEffects();
     section.innerHTML = '<p role="status">Đang tải thông tin thành viên…</p>';
     try {
-      const me = await request('/loyalty/me');
+      const me = await loadMembership();
       if (!section.isConnected) return;
       const tier = ['member','vip','pro'].includes(me.tier) ? me.tier : null;
       if (!tier) throw Error('Chưa xác định được hạng thành viên.');

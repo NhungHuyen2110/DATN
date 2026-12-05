@@ -1,0 +1,245 @@
+{
+  "$defs": {
+    "Component": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "category",
+            "material",
+            "gemstone",
+            "labor",
+            "complexity",
+            "surcharge"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "title": "Quantity"
+        },
+        "unit": {
+          "enum": [
+            "item",
+            "gram",
+            "stone",
+            "hour"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "unit_price_vnd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            }
+          ],
+          "title": "Unit Price Vnd"
+        },
+        "evidence": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "quantity",
+        "unit",
+        "unit_price_vnd",
+        "evidence"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "VerifiedInputs": {
+      "additionalProperties": false,
+      "properties": {
+        "design_id": {
+          "format": "uuid",
+          "title": "Design Id",
+          "type": "string"
+        },
+        "requirements_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Requirements Sha256",
+          "type": "string"
+        },
+        "proposal_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proposal Sha256",
+          "type": "string"
+        },
+        "selected_generation_id": {
+          "format": "uuid",
+          "title": "Selected Generation Id",
+          "type": "string"
+        },
+        "category_id": {
+          "exclusiveMinimum": 0,
+          "title": "Category Id",
+          "type": "integer"
+        },
+        "material_id": {
+          "exclusiveMinimum": 0,
+          "title": "Material Id",
+          "type": "integer"
+        },
+        "gemstone_id": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gemstone Id"
+        },
+        "stone_free": {
+          "title": "Stone Free",
+          "type": "boolean"
+        },
+        "verified_by": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Verified By",
+          "type": "string"
+        },
+        "basis": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "limitations": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Limitations",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Components",
+          "type": "array"
+        }
+      },
+      "required": [
+        "design_id",
+        "requirements_sha256",
+        "proposal_sha256",
+        "selected_generation_id",
+        "category_id",
+        "material_id",
+        "stone_free",
+        "verified_by",
+        "basis",
+        "limitations",
+        "components"
+      ],
+      "title": "VerifiedInputs",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "atelier-pricing-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "approved": {
+      "const": true,
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "approved_by": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Approved By",
+      "type": "string"
+    },
+    "approval_evidence": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Approval Evidence",
+      "type": "string"
+    },
+    "approved_at": {
+      "format": "date-time",
+      "title": "Approved At",
+      "type": "string"
+    },
+    "valid_until": {
+      "format": "date-time",
+      "title": "Valid Until",
+      "type": "string"
+    },
+    "currency": {
+      "const": "VND",
+      "title": "Currency",
+      "type": "string"
+    },
+    "rounding": {
+      "const": "component_half_up_whole_vnd",
+      "title": "Rounding",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/VerifiedInputs"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Inputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "version",
+    "approved",
+    "approved_by",
+    "approval_evidence",
+    "approved_at",
+    "valid_until",
+    "currency",
+    "rounding",
+    "inputs"
+  ],
+  "title": "Policy",
+  "type": "object"
+}

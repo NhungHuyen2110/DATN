@@ -41,14 +41,18 @@ def analyze(db, start_date: date, end_date: date):
     counts = Counter()
     names = {}
     quantities = 0
+    custom_units = 0
     for order_id, product_id, product_name, quantity in db.execute(
         select(OrderItem.order_id, OrderItem.product_id, OrderItem.product_name, OrderItem.quantity)
         .join(Order, Order.id == OrderItem.order_id)
         .where(Order.created_at >= start, Order.created_at < end)
     ):
+        quantities += quantity
+        if product_id is None:
+            custom_units += quantity
+            continue
         counts[product_id] += quantity
         names[product_id] = product_name
-        quantities += quantity
 
     days = []
     cursor = start_date
@@ -62,6 +66,8 @@ def analyze(db, start_date: date, end_date: date):
         "total_orders": len(orders), "unique_buyers": len(buyers),
         "repeat_buyers": sum(1 for count in buyers.values() if count > 1),
         "total_units": quantities, "orders_using_coupons": coupons,
+        "catalog_units":quantities-custom_units,"custom_units":custom_units,
+        "orders_by_source":dict(Counter(order.source for order in orders)),
         "average_units_per_order": round(quantities/len(orders),2) if orders else 0,
         "orders_by_status": dict(by_status), "orders_by_payment_method": dict(by_payment),
         "daily_orders": days,

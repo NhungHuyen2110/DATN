@@ -42,6 +42,10 @@ def prepare_rows(records, source_file, source_sha256):
             "source_file": source_file, "source_row": record["source_row"],
             "source_sha256": source_sha256, "extraction_method": "structured",
         }
+        if 'IsVisible' in record:
+            if type(record['IsVisible']) is not bool:
+                raise ValueError('Visibility must be a boolean')
+            row['properties']['is_visible'] = record['IsVisible']
         rows.append(row)
     return rows
 

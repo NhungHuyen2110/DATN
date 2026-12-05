@@ -1,0 +1,69 @@
+{
+  "captured_at_utc": "2026-12-01 13:26:11.202798+00:00",
+  "catalog_category_counts": {
+    "1": 61,
+    "2": 73,
+    "3": 103,
+    "4": 110,
+    "5": 79,
+    "6": 74
+  },
+  "dataset_id": "3e2d6018a941d1e419096f6026b7cc42acaf15919af003e41a38f157a7b2fc04",
+  "evidence_profiles": 4,
+  "evidence_source_counts": {
+    "delivered_paid": 10,
+    "wishlist": 8
+  },
+  "files": {
+    "catalog.csv": "2d8f7fa579d3d5014f5b7577b28f9fe6d319a7e83eb29e8b79a7dfaf44e34d7e",
+    "catalog.json": "f5e4163ea0adb1d18a2c0a583f2fc82fdb2d98ad1a32f553797e9a16c842a320",
+    "eligibility_audit.NOT_GROUND_TRUTH.json": "c0de60d4f5eac699c7a5d3fcc6cfa42c396fe95d86b064928b7d86b42c39f76d",
+    "evidence.json": "cc35a6b579551139480bb912fa96be86fa663a14d39ee5a3c638e201ce5e4ac5",
+    "execution_plan.csv": "80d7bb9789fe4c8302aae873cdf4ae198b5eef106981147a7339bd3f4d82728d",
+    "protocol.json": "aba749865c9c085fca36341cd1291be1de544bd1b57093afcdcc80865806b688",
+    "query_review.csv": "f081cdc688865305f2ee6da11c6d34ed6dc8818e08222a672a13766cf613214e",
+    "relevance.csv": "8f6abb3b21943a3b0fe5784715e1e3669e6bec0f108b46808a9b17f02624704a",
+    "scenarios.csv": "7ef05f57d4f95cd2d873a70e32a32a44834304c2202efd17f139b23ca1eb017b",
+    "scenarios.json": "6dc5ad62ff060f5c4069ba6184af70139ab0191b1d6b4f6106e2f2fa910609ef"
+  },
+  "human_approved_judgments": 0,
+  "judgment_rows": 50000,
+  "products": 500,
+  "quality_evaluated": false,
+  "reviews_enabled": false,
+  "scenario_category_counts": {
+    "1": 25,
+    "2": 25,
+    "3": 25,
+    "4": 25
+  },
+  "scenario_evidence_origin_counts": {
+    "existing_customer_evidence": 36,
+    "simulated_empty_profile": 60,
+    "simulated_explicit_preferences": 4
+  },
+  "scenarios": 100,
+  "source_file_sha256": "e39c0fad5c551e24bdab87789f9e3eaf6bebc778086b110f34fb7780bc34866c",
+  "source_revision": "20261201_0018",
+  "source_snapshot_id": "dfd8c1f3c06ec0a77cb2f213f79df76849979edbe0fa0f7c52d428ca8b2287e0",
+  "split_counts": {
+    "calibration": 40,
+    "final": 60
+  },
+  "tag_counts": {
+    "budget": 24,
+    "cold_history": 4,
+    "cold_start": 60,
+    "conflicting_preferences": 16,
+    "current_intent_precedence": 12,
+    "free_choice": 8,
+    "insufficient_evidence": 16,
+    "simulated_explicit_preferences": 4,
+    "specific_request": 72,
+    "stone_free": 4,
+    "subjective_request": 8,
+    "warm_start": 36
+  },
+  "transaction": "REPEATABLE READ READ ONLY; ROLLBACK",
+  "version": "atelier32c1-v1"
+}

@@ -20,6 +20,32 @@ class Encoder:
 
 
 class QdrantVersionedTests(unittest.TestCase):
+    def test_metadata_changes_reuse_vector_but_text_and_unverifiable_legacy_require_encoding(self):
+        from qdrant_client import QdrantClient
+        rows = validate_csv(ROOT / 'AI/tests/fixtures/products_graph.csv', ROOT / 'data')['records'][:1]
+        row = {**rows[0], 'IsVisible': True}
+        encoder = Encoder()
+        with closing(QdrantClient(location=':memory:')) as client:
+            first = index_products(client, encoder, [row], 'fixture', 'pinned', 'one', reuse_existing=True)
+            original = client.retrieve(first['collection'], ids=[row['ProductID']], with_vectors=True)[0].vector
+            changed = {**row, 'IsVisible': False, 'Stock': 0, 'SalePrice': '123.00'}
+            with patch.object(encoder, 'encode', side_effect=AssertionError('Metadata must not re-encode')):
+                refreshed = index_products(client, encoder, [changed], 'fixture', 'pinned', 'two', reuse_existing=True)
+            point = client.retrieve(first['collection'], ids=[row['ProductID']], with_vectors=True)[0]
+            self.assertEqual(point.vector, original)
+            self.assertEqual(refreshed['encoded_products'], 0)
+            self.assertEqual(point.payload['index_state'], {'is_visible': False, 'stock': 0, 'sale_price': '123.00'})
+            renamed = {**changed, 'ProductName': 'New source name'}
+            with patch.object(encoder, 'encode', wraps=encoder.encode) as encode:
+                result = index_products(client, encoder, [renamed], 'fixture', 'pinned', 'three', reuse_existing=True)
+                self.assertEqual(result['encoded_products'], 1)
+                encode.assert_called_once()
+            client.delete_payload(first['collection'], keys=['embedding_document_sha256'], points=[row['ProductID']])
+            with patch.object(encoder, 'encode', wraps=encoder.encode) as encode:
+                result = index_products(client, encoder, [renamed], 'fixture', 'pinned', 'three', reuse_existing=True)
+                self.assertEqual(result['encoded_products'], 1)
+                encode.assert_called_once()
+
     def test_actual_local_upsert_replay_cosine_and_version_separation(self):
         from qdrant_client import QdrantClient
         from jewelry_agents import retrieval

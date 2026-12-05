@@ -1,13 +1,14 @@
 """Read-only authoritative product snapshot from the existing Business API."""
 import os
 import requests
+import time
 from decimal import Decimal
 from concurrent.futures import ThreadPoolExecutor
-from shared.observability import correlation_headers
+from shared.observability import correlation_headers, log_source_failure
 from shared.verified_attributes import PublicAttribute
-from shared.retrieval_limits import SourceGate
+from shared.retrieval_limits import SharedReadGate
 
-_catalog_gate=SourceGate('business-catalog',timeout=4,cooldown=10)
+_catalog_gate=SharedReadGate('business-catalog',timeout=4,cooldown=10)
 _last_catalog_failure=None
 
 
@@ -36,12 +37,14 @@ def fetch_shipping_policy():
 def fetch_catalog():
     global _last_catalog_failure
     if os.getenv('LUMIERE_RETRIEVAL_LIMITS_ENABLED','false').lower()=='true':
+        started = time.perf_counter()
         try:
             value=_catalog_gate.call(_fetch_catalog)
             _last_catalog_failure=None
             return value
         except Exception as error:
             cause=error.__context__ if isinstance(error,CatalogUnavailable) else error
+            log_source_failure('business-catalog', cause or error, time.perf_counter() - started)
             _last_catalog_failure={'type':type(cause).__name__}
             from shared.retrieval_limits import SourceUnavailable
             if isinstance(error,SourceUnavailable):

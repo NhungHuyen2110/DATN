@@ -36,13 +36,15 @@ class PaymentTests(orders_tests.OrderTests):
             self.addCleanup(mocked.stop)
 
     def online_order(self):
+        # Historical fixture: current checkout and initiation must reject VNPay.
         self.add()
-        body = self.shipping()
-        body["payment_method"] = "vnpay"
-        status, order, _ = self.checkout(body)
+        status, order, _ = self.checkout()
         self.assertEqual(status, 201)
-        status, result, _ = self.cart_call("POST", f"/orders/{order['id']}/payments/vnpay")
-        self.assertEqual(status, 200)
+        from historical_vnpay_fixture import seed_payment
+        with Session(self.engine) as db, db.begin():
+            stored=db.get(self.Order,order['id']);stored.payment_method='vnpay'
+            result=seed_payment(db,stored,self.provider)
+        order['payment_method']='vnpay'
         return order, result
 
     def callback_params(self, result, **changes):
@@ -93,7 +95,7 @@ class PaymentTests(orders_tests.OrderTests):
         self.assertEqual(self.cart_call(path=f"/orders/{order['id']}")[1]["payment_status"], "paid")
         self.assertEqual(self.stock(), 4)
 
-    def test_vnpay_url_canonical_hmac_and_idempotent_creation(self):
+    def test_historical_vnpay_canonical_hmac_and_new_url_rejected(self):
         order, result = self.online_order()
         parsed = urlsplit(result["payment_url"])
         self.assertEqual(parsed.netloc, "sandbox.vnpayment.vn")
@@ -104,8 +106,9 @@ class PaymentTests(orders_tests.OrderTests):
         self.assertEqual(signature, expected)
         self.assertEqual(params["vnp_Amount"], str(int(Decimal(order["total_vnd"]) * 100)))
         self.assertEqual(params["vnp_Version"], "2.1.0")
-        second = self.cart_call("POST", f"/orders/{order['id']}/payments/vnpay")[1]
-        self.assertEqual(second, result)
+        before=self.payment(result['transaction']['id'])
+        self.assertEqual(self.cart_call("POST", f"/orders/{order['id']}/payments/vnpay")[0],409)
+        self.assertEqual(self.payment(result['transaction']['id']),before)
         self.assertNotIn(self.provider.secret, json.dumps(result))
         from app.services.payment_providers import canonical
         self.assertEqual(canonical({"b": "/", "a": "hello world"}), "a=hello+world&b=%2F")
@@ -222,7 +225,7 @@ class PaymentTests(orders_tests.OrderTests):
         body = self.shipping()
         body["payment_method"] = "vnpay"
         with patch("app.services.payment_providers.get_provider", side_effect=HTTPException(status_code=503, detail="Unavailable")):
-            self.assertEqual(self.checkout(body)[0], 503)
+            self.assertEqual(self.checkout(body)[0], 422)
         self.assertEqual(self.order_count(), 0)
         self.assertEqual(self.stock(), 5)
         self.assertEqual(self.cart_call()[1]["total_quantity"], 1)
@@ -247,6 +250,33 @@ class PaymentTests(orders_tests.OrderTests):
         for amount in (Decimal("0"), Decimal("10000000000"), Decimal("1.001")):
             with self.assertRaises(Exception):
                 VNPaySandbox.amount_units(amount)
+
+    def test_new_methods_discovery_and_vnpay_rejected_without_mutations(self):
+        status, methods, _=self.cart_call(path='/checkout/payment-methods')
+        self.assertEqual(status,200);self.assertEqual(set(methods),{'shipping','cod','sepay'})
+        self.assertTrue(methods['cod']['enabled'])
+        self.add();body={**self.shipping(),'payment_method':'vnpay'}
+        self.assertEqual(self.checkout(body)[0],422)
+        from app.schemas.order import CheckoutRequest
+        from app.services.orders import checkout
+        from fastapi import HTTPException
+        # Even a caller bypassing Pydantic's normal validation cannot initiate.
+        crafted=CheckoutRequest.model_construct(**body)
+        with Session(self.engine) as db,self.assertRaises(HTTPException) as error:
+            checkout(db,1,crafted)
+        self.assertEqual(error.exception.status_code,409)
+        self.assertEqual(self.order_count(),0);self.assertEqual(self.stock(),5)
+        self.assertEqual(self.cart_call()[1]['total_quantity'],1)
+
+    def test_historical_order_display_all_roles_and_no_session_reissue(self):
+        order,result=self.online_order();before=self.payment(result['transaction']['id'])
+        self.assertEqual(self.cart_call(path=f"/orders/{order['id']}")[1]['payment_method'],'vnpay')
+        self.assertEqual(self.cart_call(path=f"/orders/{order['id']}",other=True)[0],404)
+        for _ in range(2):
+            self.assertEqual(self.cart_call('POST',f"/orders/{order['id']}/payments/vnpay")[0],409)
+        self.assertEqual(self.payment(result['transaction']['id']),before)
+        with Session(self.engine) as db:
+            self.assertEqual(db.scalar(sa.select(sa.func.count()).select_from(self.Payment)),1)
 
     def test_new_payment_migration_offline(self):
         from alembic import command

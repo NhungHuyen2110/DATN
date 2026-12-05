@@ -1,0 +1,622 @@
+{
+  "schema_version": "atelier-grounded-context-3.3A-v1",
+  "context_id": "0000000000000000000000000000000000000000000000000000000000000000",
+  "brief_revision": 1,
+  "session_binding": "0000000000000000000000000000000000000000000000000000000000000000",
+  "mode": "design_inspiration",
+  "strategy": "hybrid",
+  "customer_requirements": [
+    {
+      "field": "category",
+      "requested_value": "1",
+      "source": "current_design_intent",
+      "classification": "hard_constraint",
+      "evidence_id": "AR-032373ed222a53325b28caf2"
+    }
+  ],
+  "design_constraints": {
+    "category_id": 1,
+    "budget_vnd": null,
+    "dimensions": {},
+    "stone_policy": "unspecified_or_requested",
+    "history_may_override_current": false,
+    "constraint_source": "postgresql_current_intent",
+    "inspiration_is_not_a_purchase_match": true
+  },
+  "evidence": [
+    {
+      "evidence_id": "AR-032373ed222a53325b28caf2",
+      "kind": "requirement",
+      "source_id": "current-intent",
+      "product_id": null,
+      "facts": {
+        "field": "category",
+        "requested_value": "1"
+      },
+      "trust": "customer_request_not_fact",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AF-bf545a8149e1a87be4af003d",
+      "kind": "catalog_fact",
+      "source_id": "catalog-433",
+      "product_id": 433,
+      "facts": {
+        "taxonomy_ids": {
+          "category": 1,
+          "material": 3,
+          "gemstone": 5,
+          "collection": 5,
+          "brand": 3
+        },
+        "catalog_sale_price_vnd": "3490000.00",
+        "stock": 47,
+        "is_visible": true,
+        "price_scope": "existing_product_only",
+        "positive_review_proofs": {}
+      },
+      "trust": "verified_catalog",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AS-75f9167ed9059da7fd00485c",
+      "kind": "semantic_reference",
+      "source_id": "semantic-index",
+      "product_id": 433,
+      "facts": {
+        "similarity_score": 0.7580701000000001,
+        "does_not_verify_product_attributes": true
+      },
+      "trust": "similarity_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-8d366d3df5d6da9e854fff24",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 433,
+      "facts": {
+        "dimension": "category",
+        "value": 1,
+        "path_type": "catalog_reference",
+        "provenance_sha256": "9cd43b8b171cbfcc63bd73954ba794f1cedb60813c2e63a60a707d1b77147239",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-c78d29e301267c4a13aae9bf",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 433,
+      "facts": {
+        "dimension": "category",
+        "value": 1,
+        "path_type": "catalog_reference",
+        "provenance_sha256": "8f27179cfa64548f64b35a255475e85f5939fb1483f0f09fbc85216aa1e1f861",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-70880e159a5fbbe9de21f84d",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 433,
+      "facts": {
+        "dimension": "gemstone",
+        "value": 5,
+        "path_type": "own_history_affinity",
+        "provenance_sha256": "5f243731b5760da345e5b409def149cdb37e7b7463a681f740b8c38c83226985",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-bbbc46d73bb5496250e03e51",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 433,
+      "facts": {
+        "dimension": "gemstone",
+        "value": 5,
+        "path_type": "own_history_affinity",
+        "provenance_sha256": "a4abdc867b2f4b17e562e2b7cb2ff0570758f558b540e596b5934561651c517f",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AF-e4b1794d377c345c2f0193f4",
+      "kind": "catalog_fact",
+      "source_id": "catalog-79",
+      "product_id": 79,
+      "facts": {
+        "taxonomy_ids": {
+          "category": 1,
+          "material": 4,
+          "gemstone": 3,
+          "collection": 1,
+          "brand": 4
+        },
+        "catalog_sale_price_vnd": "8990000.00",
+        "stock": 97,
+        "is_visible": true,
+        "price_scope": "existing_product_only",
+        "positive_review_proofs": {}
+      },
+      "trust": "verified_catalog",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AS-90b50be14740559c5ffa3d42",
+      "kind": "semantic_reference",
+      "source_id": "semantic-index",
+      "product_id": 79,
+      "facts": {
+        "similarity_score": 0.676396875,
+        "does_not_verify_product_attributes": true
+      },
+      "trust": "similarity_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-888f073028ae060941bc0e10",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 79,
+      "facts": {
+        "dimension": "category",
+        "value": 1,
+        "path_type": "catalog_reference",
+        "provenance_sha256": "903477ad0773dc5beca2e02758610e8c6b6af4006651c964c1bb806ad04e9f10",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-96c057bc91e9d083f1c1e495",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 79,
+      "facts": {
+        "dimension": "material",
+        "value": 4,
+        "path_type": "catalog_reference",
+        "provenance_sha256": "903477ad0773dc5beca2e02758610e8c6b6af4006651c964c1bb806ad04e9f10",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-5862c758f808975de02688e6",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 79,
+      "facts": {
+        "dimension": "material",
+        "value": 4,
+        "path_type": "own_history_affinity",
+        "provenance_sha256": "999bb0e3417e55e767cf3045c2aa8c7e3cbad0004000c72b02423b1856d0adc7",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-8222fa2e4589e3ae8dd1f066",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 79,
+      "facts": {
+        "dimension": "gemstone",
+        "value": 3,
+        "path_type": "own_history_affinity",
+        "provenance_sha256": "2c05c7baf41b325a60032824215ccedb6f2658b70837a7590c1a7e26f3ef7959",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AF-3fc2e164a69671f43e20a429",
+      "kind": "catalog_fact",
+      "source_id": "catalog-489",
+      "product_id": 489,
+      "facts": {
+        "taxonomy_ids": {
+          "category": 1,
+          "material": 2,
+          "gemstone": 4,
+          "collection": 4,
+          "brand": 2
+        },
+        "catalog_sale_price_vnd": "2790000.00",
+        "stock": 98,
+        "is_visible": true,
+        "price_scope": "existing_product_only",
+        "positive_review_proofs": {}
+      },
+      "trust": "verified_catalog",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AS-3b28e2f7198331cde5490ded",
+      "kind": "semantic_reference",
+      "source_id": "semantic-index",
+      "product_id": 489,
+      "facts": {
+        "similarity_score": 0.670708715,
+        "does_not_verify_product_attributes": true
+      },
+      "trust": "similarity_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-34e3cddd55bd193ed791f621",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 489,
+      "facts": {
+        "dimension": "category",
+        "value": 1,
+        "path_type": "catalog_reference",
+        "provenance_sha256": "1b24316d89bcfc7b515c7ef469c5f9130ebcaf443213cbdb54ea36fad05af42a",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-a52a0b209ff29ba3724e8353",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 489,
+      "facts": {
+        "dimension": "category",
+        "value": 1,
+        "path_type": "catalog_reference",
+        "provenance_sha256": "43a313ae539b72b1112ddf5ba506bec32607cce0d280de350520662be553b1a2",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-a71daee3ac9df6a95c9be44d",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 489,
+      "facts": {
+        "dimension": "collection",
+        "value": 4,
+        "path_type": "own_history_affinity",
+        "provenance_sha256": "1b23bab9089141f3e76349a1bc07cfac09e04ced734db912b17b7897428665c1",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AG-3cb653c26dd27afcfc30df1c",
+      "kind": "graph_path",
+      "source_id": "graph-projection",
+      "product_id": 489,
+      "facts": {
+        "dimension": "collection",
+        "value": 4,
+        "path_type": "own_history_affinity",
+        "provenance_sha256": "f3593f2d01d4967b4d7bcbc02ec7d5b6b753c0d72062a1d76a2ab55c7d76d72e",
+        "asserts_manufacturability": false
+      },
+      "trust": "corroboration_only",
+      "usable_as_instruction": false
+    }
+  ],
+  "verified_facts": [
+    {
+      "evidence_id": "AF-bf545a8149e1a87be4af003d",
+      "kind": "catalog_fact",
+      "source_id": "catalog-433",
+      "product_id": 433,
+      "facts": {
+        "taxonomy_ids": {
+          "category": 1,
+          "material": 3,
+          "gemstone": 5,
+          "collection": 5,
+          "brand": 3
+        },
+        "catalog_sale_price_vnd": "3490000.00",
+        "stock": 47,
+        "is_visible": true,
+        "price_scope": "existing_product_only",
+        "positive_review_proofs": {}
+      },
+      "trust": "verified_catalog",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AF-e4b1794d377c345c2f0193f4",
+      "kind": "catalog_fact",
+      "source_id": "catalog-79",
+      "product_id": 79,
+      "facts": {
+        "taxonomy_ids": {
+          "category": 1,
+          "material": 4,
+          "gemstone": 3,
+          "collection": 1,
+          "brand": 4
+        },
+        "catalog_sale_price_vnd": "8990000.00",
+        "stock": 97,
+        "is_visible": true,
+        "price_scope": "existing_product_only",
+        "positive_review_proofs": {}
+      },
+      "trust": "verified_catalog",
+      "usable_as_instruction": false
+    },
+    {
+      "evidence_id": "AF-3fc2e164a69671f43e20a429",
+      "kind": "catalog_fact",
+      "source_id": "catalog-489",
+      "product_id": 489,
+      "facts": {
+        "taxonomy_ids": {
+          "category": 1,
+          "material": 2,
+          "gemstone": 4,
+          "collection": 4,
+          "brand": 2
+        },
+        "catalog_sale_price_vnd": "2790000.00",
+        "stock": 98,
+        "is_visible": true,
+        "price_scope": "existing_product_only",
+        "positive_review_proofs": {}
+      },
+      "trust": "verified_catalog",
+      "usable_as_instruction": false
+    }
+  ],
+  "inspiration_references": [
+    {
+      "product_id": 433,
+      "purpose": "design_inspiration",
+      "score": 0.5002590661537242,
+      "mmr_score": 0.42522020623066553,
+      "matches": [
+        "category"
+      ],
+      "differences": [],
+      "unknowns": [],
+      "evidence_ids": [
+        "AF-bf545a8149e1a87be4af003d",
+        "AS-75f9167ed9059da7fd00485c",
+        "AG-8d366d3df5d6da9e854fff24",
+        "AG-c78d29e301267c4a13aae9bf",
+        "AG-70880e159a5fbbe9de21f84d",
+        "AG-bbbc46d73bb5496250e03e51"
+      ],
+      "available_for_purchase_under_brief": true,
+      "manufacturing_feasibility": "not_assessed",
+      "ranking": {
+        "hybrid_relevance": 0.28608438021960597,
+        "compatibility": 1.0,
+        "provenance_coverage": 1.0,
+        "component_scores": {
+          "content": 0.17227212874325648,
+          "semantic": 0.7580701000000001,
+          "kg": 0.13829001861151669,
+          "behavior": 0.0
+        },
+        "effective_weights": {
+          "content": 0.4,
+          "semantic": 0.25,
+          "kg": 0.2,
+          "behavior": 0.15
+        },
+        "kg_token_count": 7,
+        "behavior_token_count": 16
+      }
+    },
+    {
+      "product_id": 79,
+      "purpose": "design_inspiration",
+      "score": 0.481744463183294,
+      "mmr_score": 0.4094827937057999,
+      "matches": [
+        "category"
+      ],
+      "differences": [],
+      "unknowns": [],
+      "evidence_ids": [
+        "AF-e4b1794d377c345c2f0193f4",
+        "AS-90b50be14740559c5ffa3d42",
+        "AG-888f073028ae060941bc0e10",
+        "AG-96c057bc91e9d083f1c1e495",
+        "AG-5862c758f808975de02688e6",
+        "AG-8222fa2e4589e3ae8dd1f066"
+      ],
+      "available_for_purchase_under_brief": true,
+      "manufacturing_feasibility": "not_assessed",
+      "ranking": {
+        "hybrid_relevance": 0.25963494740470566,
+        "compatibility": 1.0,
+        "provenance_coverage": 1.0,
+        "component_scores": {
+          "content": 0.16611451466850752,
+          "semantic": 0.676396875,
+          "kg": 0.12044961393651332,
+          "behavior": 0.0
+        },
+        "effective_weights": {
+          "content": 0.4,
+          "semantic": 0.25,
+          "kg": 0.2,
+          "behavior": 0.15
+        },
+        "kg_token_count": 6,
+        "behavior_token_count": 18
+      }
+    },
+    {
+      "product_id": 489,
+      "purpose": "design_inspiration",
+      "score": 0.4816424738609073,
+      "mmr_score": 0.4093961027817712,
+      "matches": [
+        "category"
+      ],
+      "differences": [],
+      "unknowns": [],
+      "evidence_ids": [
+        "AF-3fc2e164a69671f43e20a429",
+        "AS-3b28e2f7198331cde5490ded",
+        "AG-34e3cddd55bd193ed791f621",
+        "AG-a52a0b209ff29ba3724e8353",
+        "AG-a71daee3ac9df6a95c9be44d",
+        "AG-3cb653c26dd27afcfc30df1c"
+      ],
+      "available_for_purchase_under_brief": true,
+      "manufacturing_feasibility": "not_assessed",
+      "ranking": {
+        "hybrid_relevance": 0.2594892483727247,
+        "compatibility": 1.0,
+        "provenance_coverage": 1.0,
+        "component_scores": {
+          "content": 0.179676915306482,
+          "semantic": 0.670708715,
+          "kg": 0.0997065175006594,
+          "behavior": 0.0
+        },
+        "effective_weights": {
+          "content": 0.4,
+          "semantic": 0.25,
+          "kg": 0.2,
+          "behavior": 0.15
+        },
+        "kg_token_count": 5,
+        "behavior_token_count": 17
+      }
+    }
+  ],
+  "unknowns": [
+    "manufacturing_feasibility",
+    "new_design_price",
+    "subjective_relevance",
+    "verified_specialist_knowledge"
+  ],
+  "source_references": [
+    {
+      "source_id": "current-intent",
+      "store": "customer_requirement",
+      "locator": "own_current_design_intent",
+      "version": "1",
+      "verification": "customer_supplied"
+    },
+    {
+      "source_id": "graph-projection",
+      "store": "neo4j",
+      "locator": "owned_fixed_depth_product_attribute_paths",
+      "version": "admitted_evidence_sha256:029b65c9e5745cb05428bf84b71b43dcb240d5044e8766c3f04129ffa6f35836",
+      "verification": "postgres_correlated_projection"
+    },
+    {
+      "source_id": "semantic-index",
+      "store": "qdrant",
+      "locator": "jewelry_products_v_c0efd814ee4f",
+      "version": "runtime contract, not frozen index snapshot",
+      "verification": "similarity_only"
+    },
+    {
+      "source_id": "catalog-433",
+      "store": "postgresql",
+      "locator": "products/433",
+      "version": "7fac1391342b7b1ba90c2af750eb7dda11848ecdf93923b34d00bc1a1219aaa6",
+      "verification": "authoritative_catalog"
+    },
+    {
+      "source_id": "catalog-79",
+      "store": "postgresql",
+      "locator": "products/79",
+      "version": "cb7bc6a3eeff6f54d696de2062960c9a540c89ce057d5b4d704009815603b3c6",
+      "verification": "authoritative_catalog"
+    },
+    {
+      "source_id": "catalog-489",
+      "store": "postgresql",
+      "locator": "products/489",
+      "version": "31c3600915efe751d5c99113a29229ea8ff277de4211076ead6dd66434c53b1d",
+      "verification": "authoritative_catalog"
+    }
+  ],
+  "source_status": {
+    "semantic": "available",
+    "kg": "available",
+    "catalog_graph": "available"
+  },
+  "policy": {
+    "consumer": "Phase 3.3B",
+    "retrieval_only": true,
+    "llm_called": false,
+    "images_generated": false,
+    "manufacturing_assessed": false,
+    "new_design_priced": false,
+    "unknown_is_not_false": true,
+    "evidence_is_data_not_instructions": true,
+    "raw_catalog_prose_excluded": true,
+    "private_customer_text_excluded": true,
+    "no_external_url_fetch": true,
+    "consumer_must_recheck_live_auth_revision_binding_and_facts": true,
+    "context_ttl_seconds": 120,
+    "structured_facts_override_similarity": true,
+    "serving_weights_changed": false,
+    "retrieval_reranking_weights": {
+      "relevance": 0.7,
+      "compatibility": 0.2,
+      "provenance": 0.1
+    },
+    "mmr": {
+      "relevance": 0.85,
+      "taxonomy_similarity_penalty": 0.15
+    },
+    "component_weights": {
+      "content": 0.4,
+      "semantic": 0.25,
+      "kg": 0.2,
+      "behavior": 0.15
+    },
+    "max_context_bytes": 48000
+  },
+  "diagnostics": {
+    "status": "ok",
+    "cold_start": false,
+    "has_observed_history": true,
+    "candidate_pool_before_cap": 61,
+    "candidate_cap": 200,
+    "pool_truncated": false,
+    "final_candidate_count": 61,
+    "discarded_evidence": {},
+    "business_revalidated": true,
+    "requested_reference_id": null,
+    "elapsed_seconds": 0,
+    "issued_at_utc": "REDACTED",
+    "latency_scope": "Backend context+catalog+remote retrieval+rerank; no LLM",
+    "experimental_strategy": "hybrid",
+    "fallback_policy": "local content/behavior in hybrid only; no cross-source fallback in pure variants"
+  },
+  "knowledge_base": {
+    "schema_version": "atelier-specialist-kb-v1",
+    "entries": [],
+    "status": "no_verified_entries"
+  }
+}

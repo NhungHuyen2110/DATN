@@ -1,6 +1,7 @@
 from datetime import datetime
 from decimal import Decimal
 from typing import Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -30,7 +31,7 @@ class CheckoutRequest(CheckoutScope):
     recipient_name: str = Field(min_length=2, max_length=150)
     phone: str = Field(min_length=10, max_length=20)
     address: str = Field(min_length=5, max_length=1000)
-    payment_method: Literal["cod", "vnpay", "sepay"] = "cod"
+    payment_method: Literal["cod", "sepay"] = "cod"
     coupon_code: CouponCode | None = None
     redeemed_points: int = Field(default=0, ge=0, lt=10**36, strict=True)
 
@@ -82,8 +83,11 @@ class OrderItemResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    product_id: int
-    sku: str
+    source: Literal['catalog','custom'] = 'catalog'
+    custom_design_id: UUID | None = None
+    custom_reference: str | None = None
+    product_id: int | None
+    sku: str | None
     product_name: str
     quantity: int
     unit_price_vnd: Decimal
@@ -94,6 +98,10 @@ class OrderSummary(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    source: Literal['catalog','custom'] = 'catalog'
+    custom_design_id: UUID | None = None
+    custom_quote: dict | None = None
+    confirmed_paid_amount_vnd: Decimal | None = None
     code: str
     user_id: int
     status: OrderStatus
@@ -114,6 +122,7 @@ class OrderSummary(BaseModel):
 
 
 class OrderResponse(OrderSummary):
+    custom_design: dict | None = None
     recipient_name: str
     phone: str
     address: str
@@ -133,6 +142,7 @@ class StaffOrderSummary(OrderSummary):
 
 
 class StaffOrderResponse(StaffOrderSummary):
+    custom_design: dict | None = None
     recipient_name: str
     phone: str
     address: str

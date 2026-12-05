@@ -29,6 +29,21 @@ class Encoder:
 
 
 class RequestEmbeddingTests(unittest.TestCase):
+    def test_embedding_and_vector_timings_preserve_results_without_query_labels(self):
+        from shared import observability
+        metrics = observability.Metrics('fixture-ai')
+        token = observability._current_metrics.set(metrics)
+        try:
+            with closing(QdrantClient(location=':memory:')) as client:
+                rows = self.query(client, Encoder(), 'private fixture query', None)
+        finally:
+            observability._current_metrics.reset(token)
+        self.assertEqual(rows[0]['ProductID'], 2)
+        samples = [s for family in metrics.registry.collect() for s in family.samples
+                   if s.name == 'lumiere_ai_stage_seconds_count']
+        self.assertEqual({s.labels['stage']: s.value for s in samples}, {'embedding': 1, 'vector': 1})
+        self.assertNotIn('private fixture query', repr(samples))
+
     def query(self, client, encoder, text, context):
         collection, _ = index_identity('synthetic', 'test-revision', 2)
         if not client.collection_exists(collection):
